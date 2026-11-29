@@ -1,0 +1,107 @@
+{
+  "name": "ours-meme",
+  "display_name": "OursMeme Perpetual DEX & Launchpad",
+  "description": "Non-custodial BNB Chain perpetual futures DEX and meme launchpad MCP server. Lets AI agents inspect live Pyth BTC, ETH, and 24/7 Gold perp markets, compare 0-fee mode and low-fee mode fee splits, query isolated LP vaults and account positions, and build unsigned on-chain calldata across 48 tools over Streamable HTTP or a zero-dependency stdio bridge.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muranwirebaugh-cmyk/ours-mcp"
+  },
+  "homepage": "https://ours.meme/agent",
+  "author": {
+    "name": "OursMeme",
+    "url": "https://ours.meme"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "mcp",
+    "bnb-chain",
+    "perpetuals",
+    "defi",
+    "dex",
+    "launchpad",
+    "pyth",
+    "gold",
+    "non-custodial",
+    "remote"
+  ],
+  "installations": {
+    "remote": {
+      "type": "http",
+      "url": "https://devapi.ours.meme/api/mcp",
+      "description": "Public Streamable HTTP MCP endpoint exposing 48 non-custodial tools for BNB Chain testnet perp quotes, market discovery, portfolio queries, and unsigned calldata building. A 50-tool Binance Agentic Wallet endpoint is also available at https://devapi.ours.meme/api/baw/mcp.",
+      "recommended": true
+    },
+    "npx": {
+      "type": "npx",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:muranwirebaugh-cmyk/ours-mcp"
+      ],
+      "description": "Zero-dependency Node.js >=18 stdio bridge forwarding MCP requests to https://devapi.ours.meme/api/mcp."
+    }
+  },
+  "tools": [
+    {
+      "name": "get_rules",
+      "description": "Read platform rules covering 0-fee mode and low-fee mode, funding, LP vaults, revenue splits, and agent safety notes."
+    },
+    {
+      "name": "get_overview",
+      "description": "Fetch live Pyth mid prices, pool sizes, and summaries across BTC, ETH, and 24/7 Gold (XAU)."
+    },
+    {
+      "name": "get_stats",
+      "description": "Query historical underlying asset stats and daily time series over 24h, 7d, or 30d."
+    },
+    {
+      "name": "list_markets",
+      "description": "List active perpetual markets with pool size, open interest, funding, max leverage, and fee mode metadata."
+    },
+    {
+      "name": "get_market",
+      "description": "Inspect a single market's contracts, LP vault, token metadata, and live bid/ask quotes."
+    },
+    {
+      "name": "get_price",
+      "description": "Read live execution bid/ask prices backed by Pyth or on-chain DEX TWAP for coin-margined markets."
+    },
+    {
+      "name": "get_candles",
+      "description": "Retrieve OHLCV candlestick data for supported perpetual markets."
+    },
+    {
+      "name": "get_market_economics",
+      "description": "Inspect market fee structure, creator fee split, holder dividend allocation, and buyback settings."
+    },
+    {
+      "name": "get_launch_params",
+      "description": "Read contract parameters for launching a new perpetual market or attaching an existing token in 0-fee or low-fee mode."
+    },
+    {
+      "name": "get_account",
+      "description": "Inspect open positions, margin balances, LP holdings, and claimable rewards for an EVM address."
+    },
+    {
+      "name": "build_open_position",
+      "description": "Build unsigned on-chain calldata to open a leveraged long or short perpetual position."
+    },
+    {
+      "name": "build_close_position",
+      "description": "Build unsigned on-chain calldata to close or reduce an open perpetual position."
+    },
+    {
+      "name": "build_launch_market",
+      "description": "Build unsigned on-chain calldata to launch a permissionless perpetual market with 0-fee or low-fee mode."
+    },
+    {
+      "name": "build_attach_market",
+      "description": "Build unsigned on-chain calldata to attach an existing BNB Chain token to a perpetual market."
+    }
+  ]
+}
