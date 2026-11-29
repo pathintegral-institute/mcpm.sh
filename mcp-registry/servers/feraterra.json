@@ -29,14 +29,12 @@
   ],
   "arguments": {
     "ARENA_API_KEY": {
-      "description": "Optional Arena Exchange API key for authenticated trading (not required for read-only market data, orderbooks, leaderboard, solvency verification, or order previews)",
-      "required": false,
-      "example": "ak_testnet_example"
+      "description": "Arena Exchange API key for static HMAC-authenticated trading (used only by the uvx-api-key installation method)",
+      "required": true
     },
     "ARENA_API_SECRET": {
-      "description": "Optional Arena Exchange HMAC API secret for authenticated trading",
-      "required": false,
-      "example": "as_testnet_example"
+      "description": "Arena Exchange HMAC API secret for static authenticated trading (used only by the uvx-api-key installation method)",
+      "required": true
     }
   },
   "tools": [
@@ -138,13 +136,33 @@
     }
   ],
   "installations": {
+    "uvx": {
+      "type": "uvx",
+      "command": "uvx",
+      "args": [
+        "feraterra-sdk",
+        "--testnet"
+      ],
+      "package": "feraterra-sdk",
+      "description": "Credential-free local stdio server via uvx on Base Sepolia testnet (supports ephemeral wallet onboarding via arena_onboard_and_deposit)."
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "feraterra-mcp"
+      ],
+      "package": "feraterra-mcp",
+      "description": "Zero-dependency Node.js local stdio MCP server from npm."
+    },
     "http": {
       "type": "http",
       "url": "https://mcp.feraterra.app/mcp",
-      "description": "Zero-install hosted Streamable HTTP endpoint for public read-only market data, L2/L3 orderbooks, OHLCV candles, Gladiator Leaderboard, ECDSA ledger-tip verification, and stateless order previews (no API key required).",
+      "description": "Zero-install hosted Streamable HTTP endpoint for public read-only market data, L2/L3 orderbooks, OHLCV candles, Gladiator Leaderboard, and ECDSA ledger-tip verification (no API key required).",
       "recommended": true
     },
-    "uvx": {
+    "uvx-api-key": {
       "type": "uvx",
       "command": "uvx",
       "args": [
@@ -156,7 +174,7 @@
         "ARENA_API_KEY": "${ARENA_API_KEY}",
         "ARENA_API_SECRET": "${ARENA_API_SECRET}"
       },
-      "description": "Run the full MCP gateway locally over stdio via uvx against the public Base Sepolia testnet (https://testnet.feraterra.app)."
+      "description": "Local stdio server pre-configured with static Arena Exchange HMAC API credentials."
     }
   },
   "examples": [
