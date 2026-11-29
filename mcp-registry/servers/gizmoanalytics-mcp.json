@@ -1,0 +1,26 @@
+{
+  "name": "gizmoanalytics-mcp",
+  "display_name": "gizmoanalytics-mcp",
+  "description": "Cookieless web analytics for AI coding agents.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sudomichael/gizmoanalytics-mcp"
+  },
+  "homepage": "https://gizmoanalytics.io/mcp-analytics",
+  "author": {
+    "name": "sudomichael",
+    "url": "https://github.com/sudomichael"
+  },
+  "license": "MIT",
+  "categories": [
+    "Analytics"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://gizmoanalytics.io/mcp",
+      "description": "Hosted Streamable HTTP endpoint",
+      "recommended": true
+    }
+  }
+}
