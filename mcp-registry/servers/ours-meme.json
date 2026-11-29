@@ -37,7 +37,7 @@
       "recommended": true
     },
     "npx": {
-      "type": "npx",
+      "type": "cli",
       "command": "npx",
       "args": [
         "-y",
