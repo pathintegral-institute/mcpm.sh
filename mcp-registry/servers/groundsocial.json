@@ -28,20 +28,24 @@
   ],
   "arguments": {
     "GROUNDSOCIAL_API_KEY": {
-      "description": "Your Groundsocial API key (starts with gs_live_). Clients that support OAuth can sign in instead.",
-      "required": false,
-      "example": "gs_live_..."
+      "description": "Your Groundsocial API key (starts with gs_live_). Only the api-key installation uses it; the default installation signs in with OAuth.",
+      "required": true
     }
   },
   "installations": {
     "http": {
       "type": "http",
       "url": "https://api.groundsocial.dev/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Your MCP client signs in with OAuth on first use; no key or header needed."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://api.groundsocial.dev/mcp",
       "headers": {
         "Authorization": "Bearer ${GROUNDSOCIAL_API_KEY}"
       },
-      "recommended": true,
-      "description": "Hosted Streamable HTTP endpoint. Bearer API key, or OAuth sign-in in clients that support it."
+      "description": "Same endpoint with an API key as a Bearer token, for clients without OAuth. Needs GROUNDSOCIAL_API_KEY."
     }
   },
   "examples": [
