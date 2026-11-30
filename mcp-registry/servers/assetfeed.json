@@ -1,0 +1,53 @@
+{
+  "name": "assetfeed",
+  "display_name": "AssetFeed",
+  "description": "Market data for crypto, stocks, ETFs, forex and commodities, plus AI text detection. Hosted remote server; sign in with OAuth or use an API key.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/assetfeed/assetfeed-mcp"
+  },
+  "homepage": "https://assetfeed.com/mcp",
+  "author": {
+    "name": "AssetFeed",
+    "url": "https://assetfeed.com"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "crypto",
+    "stocks",
+    "market-data",
+    "ai-detection",
+    "remote"
+  ],
+  "arguments": {
+    "ASSETFEED_API_KEY": {
+      "description": "AssetFeed API key from https://assetfeed.com/api-keys. Only needed for the API key installation; OAuth needs no key.",
+      "required": true
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.assetfeed.com/mcp",
+      "description": "Hosted Streamable HTTP. Use an OAuth-capable MCP client and sign in to AssetFeed. Tool calls use credits; free accounts get 100 a month.",
+      "recommended": true
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://api.assetfeed.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ASSETFEED_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP using an AssetFeed API key instead of OAuth."
+    },
+    "http-ai-detection": {
+      "type": "http",
+      "url": "https://api.assetfeed.com/mcp/ai-detection",
+      "description": "Hosted Streamable HTTP endpoint with the AI text detector only (detect_ai_text, detect_ai_url)."
+    }
+  }
+}
