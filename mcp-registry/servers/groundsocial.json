@@ -1,0 +1,69 @@
+{
+  "name": "groundsocial",
+  "display_name": "Groundsocial",
+  "description": "Public social and web data as JSON for agents: Reddit threads with full comment trees, X posts with view counts, TikTok, Instagram and YouTube videos, comments and transcripts, LinkedIn, Bluesky, Hacker News, Google and Bing results, Amazon products, app store reviews and 70+ more platforms. 590 read-only tools, paid per call in prepaid credits (100 free credits on signup, no card). Add ?platforms=reddit,youtube to the URL to load only the tools you need.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shivanshmehendiratta/groundsocial-mcp"
+  },
+  "homepage": "https://groundsocial.dev",
+  "author": {
+    "name": "Groundsocial",
+    "url": "https://groundsocial.dev"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "social-media",
+    "reddit",
+    "twitter",
+    "tiktok",
+    "youtube",
+    "instagram",
+    "serp",
+    "web-scraping"
+  ],
+  "arguments": {
+    "GROUNDSOCIAL_API_KEY": {
+      "description": "Your Groundsocial API key (starts with gs_live_). Only the api-key installation uses it; the default installation signs in with OAuth.",
+      "required": true
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.groundsocial.dev/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Your MCP client signs in with OAuth on first use; no key or header needed."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://api.groundsocial.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GROUNDSOCIAL_API_KEY}"
+      },
+      "description": "Same endpoint with an API key as a Bearer token, for clients without OAuth. Needs GROUNDSOCIAL_API_KEY."
+    }
+  },
+  "examples": [
+    {
+      "title": "Reddit research",
+      "description": "Find and read Reddit threads",
+      "prompt": "Search Reddit for posts about 'best CRM for startups' from the last month and summarise the top 5 threads with their comments."
+    },
+    {
+      "title": "YouTube transcripts",
+      "description": "Pull and compare video transcripts",
+      "prompt": "Get the transcripts of the top 3 YouTube videos for 'n8n tutorial' and list what each one covers."
+    },
+    {
+      "title": "Brand mentions",
+      "description": "Track mentions across platforms",
+      "prompt": "Find mentions of our brand on X, Reddit and Hacker News this week and group them by sentiment."
+    }
+  ],
+  "is_official": true
+}
