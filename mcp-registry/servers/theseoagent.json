@@ -1,0 +1,63 @@
+{
+  "name": "theseoagent-mcp",
+  "display_name": "The SEO Agent",
+  "description": "Official MCP server for The SEO Agent: live keyword research, full-crawl technical SEO and AI-search audits, fact-checked article generation, and native CMS publishing for WordPress, Webflow, and Shopify.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jeremy665/theseoagent-mcp"
+  },
+  "homepage": "https://www.theseoagent.ai/connect/mcp",
+  "author": {
+    "name": "The SEO Agent",
+    "email": "jeremy@theseoagent.ai",
+    "url": "https://www.theseoagent.ai"
+  },
+  "license": "MIT",
+  "categories": [
+    "Analytics",
+    "Web Services",
+    "Productivity"
+  ],
+  "tags": [
+    "seo",
+    "aeo",
+    "keyword-research",
+    "site-audit",
+    "content",
+    "wordpress",
+    "shopify",
+    "webflow"
+  ],
+  "arguments": {
+    "SEOAGENT_API_KEY": {
+      "description": "API key for your The SEO Agent account",
+      "required": true,
+      "example": "seoa_live_xxxxxxxxxxxx"
+    }
+  },
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "theseoagent-mcp"
+      ],
+      "recommended": true,
+      "description": "Run the official MIT-licensed stdio MCP server via npx"
+    }
+  },
+  "examples": [
+    {
+      "title": "Run technical SEO audit",
+      "description": "Crawl a domain and surface technical SEO and AI-citation issues",
+      "prompt": "Run an SEO audit on example.com and list the top technical blockers."
+    },
+    {
+      "title": "Research keywords",
+      "description": "Find ranked keyword opportunities backed by live search volume data",
+      "prompt": "Research commercial buyer keywords for my B2B SaaS product and group them by intent."
+    }
+  ],
+  "is_official": true
+}
