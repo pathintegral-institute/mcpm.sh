@@ -1,0 +1,36 @@
+{
+  "name": "viasocket",
+  "display_name": "viaSocket",
+  "description": "Infrastructure for building apps and AI agents, with integrations, automation and AI capabilities.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/walkover-mcp/viasocket"
+  },
+  "license": "MIT",
+  "homepage": "https://viasocket.com/",
+  "author": {
+    "name": "Walkover"
+  },
+  "categories": [
+    "Dev Tools"
+  ],
+  "tags": [
+    "integrations",
+    "workflow-automation",
+    "ai-agents",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://connect.viasocket.com/mcp",
+      "recommended": true
+    }
+  },
+  "tools": [],
+  "resources": [],
+  "prompts": [],
+  "examples": [],
+  "is_official": true,
+  "is_archived": false
+}
