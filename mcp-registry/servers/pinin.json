@@ -1,0 +1,256 @@
+{
+  "name": "pinin",
+  "display_name": "Pinin Photo Restoration",
+  "description": "Restore old photographs through the Pinin API: repair dust, scratches, tears and fading, colorize black-and-white and sepia scans, and upscale low-resolution images. Queue jobs, read status, list and download results, and check credits and usage.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/UmbertoBiz/pinin-mcp"
+  },
+  "homepage": "https://pinin.ai",
+  "author": {
+    "name": "UmbertoBiz",
+    "url": "https://github.com/UmbertoBiz"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation"
+  ],
+  "tags": [
+    "photo restoration",
+    "photo colorization",
+    "image upscaling",
+    "image editing",
+    "remote mcp",
+    "photography"
+  ],
+  "arguments": {
+    "PININ_API_KEY": {
+      "description": "Pinin API key (starts with pnn_live_), created at https://pinin.ai under Developer → API keys. One credit is charged per restored image.",
+      "required": true,
+      "example": "pnn_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+  },
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "pinin-mcp"
+      ],
+      "package": "pinin-mcp",
+      "env": {
+        "PININ_API_KEY": "${PININ_API_KEY}"
+      },
+      "description": "Run the local stdio bridge with npx; it calls the hosted Pinin API.",
+      "recommended": true
+    },
+    "http": {
+      "type": "http",
+      "url": "https://pinin.ai/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${PININ_API_KEY}"
+      },
+      "description": "Hosted remote server (Streamable HTTP) — no local install."
+    }
+  },
+  "tools": [
+    {
+      "name": "pinin_restore_photo",
+      "description": "Queue photographs for restoration — damage repair, colorization, deblurring, upscaling — on the account behind the key. Send one photo as a public https `image_url` (preferred) or as `image_base64`, or up to 100 with `images`. Costs one credit per image, charged when the job settles and refunded automatically if it fails. Returns the new job in `pending` and does not wait: read the result with pinin_get_restoration. Pass `idempotency_key` when a retry must not charge twice, and `dry_run: true` to price a request without spending. Not for reading, listing or cancelling existing jobs — those are pinin_get_restoration, pinin_list_restorations and pinin_cancel_restoration.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string",
+            "description": "Public https URL of one photograph. Any image format; the URL must be reachable by Pinin, not a private or localhost address."
+          },
+          "images": {
+            "type": "array",
+            "description": "Batch of up to 100 photographs, each a public https URL string or an object with `image_url`. Use this instead of `image_url` for more than one photo; `images` wins if both are given.",
+            "items": {
+              "type": [
+                "string",
+                "object"
+              ]
+            }
+          },
+          "image_base64": {
+            "type": "string",
+            "description": "Inline image as base64 or a data URL. Single image only, and only when the photo cannot be hosted: prefer `image_url` for anything over a few megabytes."
+          },
+          "mime_type": {
+            "type": "string",
+            "description": "Content type of `image_base64`, for example `image/jpeg` or `image/png`. Ignored when the input is a URL."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "all-in-one",
+              "dust-scratch",
+              "colorize",
+              "deblur-upscale",
+              "upscale-only"
+            ],
+            "description": "What to do to the photo. `all-in-one` (default) repairs damage and improves the image in one pass; `dust-scratch` removes specks and scratches only; `colorize` adds colour to black-and-white photos; `deblur-upscale` fixes soft focus and enlarges; `upscale-only` enlarges without other changes. Call pinin_list_modes for the cost of each."
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Deterministic output: the same seed with the same image and mode gives the same result. Omit for a fresh variation."
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Your own JSON object, max 2 KB. Stored on the job, returned by pinin_get_restoration and echoed in webhook payloads — use it to carry your own identifier."
+          },
+          "idempotency_key": {
+            "type": "string",
+            "description": "8–128 printable ASCII characters. A repeat with the same key returns the jobs the first call created instead of queueing and charging again."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "Price the request without spending credits or queueing anything. The answer is a `dry_run` object with `credits_required`, `credits_balance` and `valid` instead of a restoration."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pinin_get_restoration",
+      "description": "Read one restoration by id: status (`pending`, `processing`, `completed`, `failed`), mode, credits charged, the failure detail when it failed, when the files expire, and signed image URLs plus a share link once it completes. Call it after pinin_restore_photo, waiting at least the `retry_after` seconds the response carries; to follow several jobs, sweep pinin_list_restorations with `updated_since` instead of polling each id. Read-only and free. An unchanged pending job may answer from its weak ETag without a body.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Restoration id returned by pinin_restore_photo — the `id` field of the restoration document."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pinin_list_restorations",
+      "description": "List the account's restorations, newest first, one page at a time, with `has_more` and the `next_cursor` / `next_cursor_id` pair for the following page. Filter by `status` or `mode`, or pass `updated_since` to collect every job that changed since the instant your poller last ran — that is the reconciliation sweep, and it replaces tracking ids. Use this instead of pinin_get_restoration when following more than one job; use pinin_get_restoration for the full document of a single id. Read-only and free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "description": "Page size, 1–100. Default 20."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "processing",
+              "completed",
+              "failed"
+            ],
+            "description": "Return only jobs in this state. Omit for every job regardless of state."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "all-in-one",
+              "dust-scratch",
+              "colorize",
+              "deblur-upscale",
+              "upscale-only"
+            ],
+            "description": "Return only jobs queued with this restoration mode. Omit for every mode."
+          },
+          "created_before": {
+            "type": "string",
+            "description": "ISO 8601 cursor: `next_cursor` from the previous page. Pages newest-first, so this walks backwards in time."
+          },
+          "created_before_id": {
+            "type": "string",
+            "description": "Tiebreaker cursor: `next_cursor_id` from the previous page. Send it with `created_before` or the page boundary can repeat a job."
+          },
+          "updated_since": {
+            "type": "string",
+            "description": "ISO 8601 instant; only jobs whose state changed at or after it. The sweep a poller runs instead of remembering ids."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pinin_download_restoration",
+      "description": "Get the signed URL for a finished photograph, valid about an hour, with `expires_at` so you know when it lapses. `image: \"restored\"` (default) is the repaired file; `\"original\"` is the file that was sent in. Call it only once a job is `completed` — a pending, processing or failed job has nothing to download, and re-reading a completed job already returns the same URLs. Read-only and free: it re-signs the link, not the credits, and does not touch the job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Restoration id of a completed job — the `id` field from pinin_restore_photo or pinin_list_restorations."
+          },
+          "image": {
+            "type": "string",
+            "enum": [
+              "restored",
+              "original"
+            ],
+            "description": "Which file to link. `restored` (default) is the repaired photograph; `original` is the submitted file."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pinin_cancel_restoration",
+      "description": "Cancel a restoration that has not started processing. A queued job has not been charged, so cancelling costs nothing and refunds nothing; once the pipeline has picked it up the call fails with `too_late_to_cancel` and the credit stands. Check pinin_get_restoration first when the state is unknown. Writes job state — with pinin_restore_photo it is the only tool that changes anything.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Restoration id to cancel — the `id` field from pinin_restore_photo or pinin_list_restorations."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pinin_get_account",
+      "description": "Read the account behind the key: plan tier and status, credit balance, batch cap, concurrency, the key's requests per minute, the monthly cap and spend so far, and how many keys are active. Read it before queueing a large batch to size the request, and after a plan or balance failure — it stays readable on an empty balance, so a blocked account can see why. Read-only and free. For per-day history use pinin_get_usage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pinin_get_usage",
+      "description": "Read usage analytics for the last `days`: totals for requests, errors, restorations and credits; the current month's credits used and balance; a per-key breakdown; and a per-day series. Use it to explain a spend, a spike in errors or a quiet account; use pinin_get_account for the current limits and balance on their own. Read-only and free.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "Window in days, 1–90. Default 30. The monthly block is calendar-month, not this window."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pinin_list_modes",
+      "description": "List the restoration modes available to this account, each with its id, display name, what it changes in the photograph and its credit cost. Read it before choosing `mode` for pinin_restore_photo, or to explain the options to a user in their own words. Takes no arguments, costs nothing and does not touch any job.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}
