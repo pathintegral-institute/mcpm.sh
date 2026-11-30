@@ -33,8 +33,16 @@
     "remote": {
       "type": "http",
       "url": "https://devapi.ours.meme/api/mcp",
-      "description": "Public Streamable HTTP MCP endpoint exposing 48 non-custodial tools for BNB Chain testnet perp quotes, market discovery, portfolio queries, and unsigned calldata building. A 50-tool Binance Agentic Wallet endpoint is also available at https://devapi.ours.meme/api/baw/mcp.",
+      "description": "Public Streamable HTTP MCP endpoint exposing 48 non-custodial tools for BNB Chain testnet perp quotes, market discovery, and unsigned calldata building without an API key. A 50-tool Binance Agentic Wallet endpoint is also available at https://devapi.ours.meme/api/baw/mcp.",
       "recommended": true
+    },
+    "remote-authenticated": {
+      "type": "http",
+      "url": "https://devapi.ours.meme/api/mcp",
+      "headers": {
+        "X-API-Key": "${OURS_API_KEY}"
+      },
+      "description": "Authenticated Streamable HTTP MCP endpoint passing a wallet-bound mpk_* key via X-API-Key for personal account telemetry and build_launch_market metadata staging."
     },
     "npx": {
       "type": "cli",
@@ -43,7 +51,10 @@
         "-y",
         "github:muranwirebaugh-cmyk/ours-mcp"
       ],
-      "description": "Zero-dependency Node.js >=18 stdio bridge forwarding MCP requests to https://devapi.ours.meme/api/mcp."
+      "env": {
+        "OURS_API_KEY": "${OURS_API_KEY}"
+      },
+      "description": "Zero-dependency Node.js >=18 stdio bridge forwarding MCP requests to https://devapi.ours.meme/api/mcp with optional OURS_API_KEY support."
     }
   },
   "tools": [
@@ -103,5 +114,12 @@
       "name": "build_attach_market",
       "description": "Build unsigned on-chain calldata to attach an existing BNB Chain token to a perpetual market."
     }
-  ]
+  ],
+  "arguments": {
+    "OURS_API_KEY": {
+      "description": "Optional wallet-bound mpk_* API key from https://ours.meme/agent. Required only for personal account telemetry and build_launch_market; public market data and unsigned trading builders work without a key.",
+      "required": false,
+      "example": "mpk_your_wallet_bound_key"
+    }
+  }
 }
