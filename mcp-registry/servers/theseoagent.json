@@ -1,5 +1,5 @@
 {
-  "name": "theseoagent-mcp",
+  "name": "theseoagent",
   "display_name": "The SEO Agent",
   "description": "Official MCP server for The SEO Agent: live keyword research, full-crawl technical SEO and AI-search audits, fact-checked article generation, and native CMS publishing for WordPress, Webflow, and Shopify.",
   "repository": {
@@ -29,10 +29,10 @@
     "webflow"
   ],
   "arguments": {
-    "SEOAGENT_API_KEY": {
+    "THESEOAGENT_API_KEY": {
       "description": "API key for your The SEO Agent account",
       "required": true,
-      "example": "seoa_live_xxxxxxxxxxxx"
+      "example": "sk_live_xxxxxxxxxxxx"
     }
   },
   "installations": {
@@ -43,6 +43,9 @@
         "-y",
         "theseoagent-mcp"
       ],
+      "env": {
+        "THESEOAGENT_API_KEY": "${THESEOAGENT_API_KEY}"
+      },
       "recommended": true,
       "description": "Run the official MIT-licensed stdio MCP server via npx"
     }
