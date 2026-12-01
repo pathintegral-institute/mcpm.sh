@@ -1,0 +1,43 @@
+{
+  "name": "logbrew",
+  "display_name": "LogBrew",
+  "description": "Error monitoring, logs, and APM. Any AI agent can read your issues, logs, and traces through the hosted server and help fix the bug. Sign in with OAuth, nothing to install.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LogBrewCo/mcp"
+  },
+  "homepage": "https://logbrew.co",
+  "author": {
+    "name": "LogBrew",
+    "url": "https://logbrew.co"
+  },
+  "license": "Apache-2.0",
+  "categories": [
+    "Dev Tools",
+    "Analytics"
+  ],
+  "tags": [
+    "monitoring",
+    "errors",
+    "logs",
+    "tracing",
+    "apm",
+    "debugging",
+    "remote"
+  ],
+  "examples": [
+    {
+      "title": "Find why production broke",
+      "description": "Ask the agent to read the newest unresolved issues and the logs and traces around them.",
+      "prompt": "What are the newest unresolved issues in my LogBrew project, and what caused the top one?"
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://logbrew.co/mcp",
+      "description": "Hosted Streamable HTTP. Use an OAuth-capable MCP client, sign in to LogBrew, and pick the projects the agent can read. The free tier needs no card.",
+      "recommended": true
+    }
+  }
+}
