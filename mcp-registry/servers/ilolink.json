@@ -27,11 +27,24 @@
     "oauth"
   ],
   "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.ilolink.com/mcp"
+      ],
+      "recommended": true,
+      "description": "Bridges to the hosted server through mcp-remote, which opens ilolink's OAuth sign-in in the browser on first run. Needs Node.js."
+    },
     "http": {
       "type": "http",
       "url": "https://mcp.ilolink.com/mcp",
-      "recommended": true,
-      "description": "Hosted Streamable HTTP endpoint. OAuth 2.1 sign-in in the browser (dynamic client registration, PKCE), no API key. Requires a free ilolink account."
+      "headers": {
+        "Authorization": "Bearer ${ILOLINK_CONNECTOR_TOKEN}"
+      },
+      "description": "Hosted Streamable HTTP with a connector token instead of OAuth. Create the token at https://ilolink.com/connect (starts with ilo_pat_)."
     }
   },
   "tools": [
@@ -128,5 +141,12 @@
       "description": "Restore an archived artifact."
     }
   ],
-  "is_official": true
+  "is_official": true,
+  "arguments": {
+    "ILOLINK_CONNECTOR_TOKEN": {
+      "description": "ilolink connector token from https://ilolink.com/connect (only for the http installation).",
+      "required": false,
+      "example": "ilo_pat_..."
+    }
+  }
 }
