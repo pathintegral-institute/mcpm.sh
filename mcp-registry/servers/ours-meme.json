@@ -51,10 +51,19 @@
         "-y",
         "github:muranwirebaugh-cmyk/ours-mcp"
       ],
+      "description": "Keyless zero-dependency Node.js >=18 stdio bridge forwarding MCP requests to https://devapi.ours.meme/api/mcp without sending an X-API-Key header."
+    },
+    "npx-authenticated": {
+      "type": "cli",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:muranwirebaugh-cmyk/ours-mcp"
+      ],
       "env": {
         "OURS_API_KEY": "${OURS_API_KEY}"
       },
-      "description": "Zero-dependency Node.js >=18 stdio bridge forwarding MCP requests to https://devapi.ours.meme/api/mcp with optional OURS_API_KEY support."
+      "description": "Authenticated zero-dependency Node.js >=18 stdio bridge passing a wallet-bound mpk_* key via OURS_API_KEY for personal account telemetry and build_launch_market."
     }
   },
   "tools": [
@@ -117,7 +126,7 @@
   ],
   "arguments": {
     "OURS_API_KEY": {
-      "description": "Optional wallet-bound mpk_* API key from https://ours.meme/agent. Required only for personal account telemetry and build_launch_market; public market data and unsigned trading builders work without a key.",
+      "description": "Wallet-bound mpk_* API key from https://ours.meme/agent. Used only by remote-authenticated and npx-authenticated installs for personal account telemetry and build_launch_market; keyless remote and npx installs work without a key.",
       "required": false,
       "example": "mpk_your_wallet_bound_key"
     }
