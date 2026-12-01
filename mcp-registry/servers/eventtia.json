@@ -1,0 +1,33 @@
+{
+  "name": "eventtia",
+  "display_name": "Eventtia",
+  "description": "Official Eventtia MCP server. Manage events, attendees, registrations, agendas, check-ins and payments on Eventtia from any AI assistant.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eventtia-tech/eventtia-mcp-server"
+  },
+  "homepage": "https://www.eventtia.com/mcp-server/",
+  "author": {
+    "name": "Eventtia"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Productivity"
+  ],
+  "tags": [
+    "events",
+    "event management",
+    "registrations",
+    "check-in",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://connect-mcp.eventtia.com/mcp",
+      "description": "Hosted Streamable HTTP endpoint; sign in with an Eventtia account via OAuth 2.1",
+      "recommended": true
+    }
+  },
+  "is_official": true
+}
