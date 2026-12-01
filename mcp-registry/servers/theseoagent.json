@@ -31,8 +31,7 @@
   "arguments": {
     "THESEOAGENT_API_KEY": {
       "description": "API key for your The SEO Agent account",
-      "required": true,
-      "example": "sk_live_xxxxxxxxxxxx"
+      "required": true
     }
   },
   "installations": {
