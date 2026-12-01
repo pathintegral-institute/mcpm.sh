@@ -4,7 +4,7 @@
   "description": "Official Eventtia MCP server. Manage events, attendees, registrations, agendas, check-ins and payments on Eventtia from any AI assistant.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/eventtia-tech/eventtia-mcp-server"
+    "url": "https://github.com/Eventtia/connect-mcp-server"
   },
   "homepage": "https://www.eventtia.com/mcp-server/",
   "author": {
