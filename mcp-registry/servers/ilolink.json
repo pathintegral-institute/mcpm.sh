@@ -1,0 +1,132 @@
+{
+  "name": "ilolink",
+  "display_name": "ilolink",
+  "description": "Official hosted MCP server for ilolink (ilolink.com). Publish documents (Markdown, HTML, PDF, images) to shareable links and see how people read them, and keep a shared team registry of skills, specs, plans, runbooks and decisions that every teammate's agent can read. Works from Claude, ChatGPT, Cursor, Codex, VS Code or any MCP client. OAuth sign-in in the browser, nothing to install. Free for one person; team plans are a one-time payment.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wilsonbright/ilolink-mcp"
+  },
+  "homepage": "https://ilolink.com/mcp",
+  "author": {
+    "name": "ilolink",
+    "url": "https://ilolink.com"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Productivity",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "publishing",
+    "document-sharing",
+    "analytics",
+    "knowledge-management",
+    "agent-skills",
+    "team",
+    "remote",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.ilolink.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. OAuth 2.1 sign-in in the browser (dynamic client registration, PKCE), no API key. Requires a free ilolink account."
+    }
+  },
+  "tools": [
+    {
+      "name": "ping",
+      "description": "Health check for the ilolink MCP server (read-only)."
+    },
+    {
+      "name": "whoami",
+      "description": "Report which ilolink teamspace this connection acts in, and as whom (read-only)."
+    },
+    {
+      "name": "publish_document",
+      "description": "Publish a document (Markdown, HTML, PDF, JSON, CSV, diagram or image) and get a public share URL plus a private analytics link."
+    },
+    {
+      "name": "update_document",
+      "description": "Replace a document's content with a new version; the share URL stays the same."
+    },
+    {
+      "name": "unpublish_document",
+      "description": "Take a document offline so its link stops working; reversible from the dashboard."
+    },
+    {
+      "name": "list_documents",
+      "description": "List documents published from this workspace, newest first, with share URLs and view counts (read-only)."
+    },
+    {
+      "name": "get_analytics",
+      "description": "Views and comment count for one document (read-only)."
+    },
+    {
+      "name": "get_dashboard_url",
+      "description": "Return the workspace's private dashboard link with analytics and heatmaps (read-only)."
+    },
+    {
+      "name": "search",
+      "description": "Search your published documents by title (read-only)."
+    },
+    {
+      "name": "fetch",
+      "description": "Fetch one of your documents by id: full text, share URL and stats (read-only)."
+    },
+    {
+      "name": "skills_list",
+      "description": "List skills in this teamspace (read-only)."
+    },
+    {
+      "name": "skills_get",
+      "description": "Read a skill by name, with a provenance header naming its author (read-only)."
+    },
+    {
+      "name": "skills_put",
+      "description": "Create or update a skill in this teamspace."
+    },
+    {
+      "name": "skills_archive",
+      "description": "Archive a skill; version history is kept."
+    },
+    {
+      "name": "artifacts_list",
+      "description": "List the teamspace's artifacts (skill, agent, spec, design, plan, workflow, session, decision, runbook, eval); doubles as a changefeed (read-only)."
+    },
+    {
+      "name": "artifacts_get",
+      "description": "Read one artifact by kind and name, with a provenance header (read-only)."
+    },
+    {
+      "name": "artifacts_put",
+      "description": "Create or update one artifact."
+    },
+    {
+      "name": "artifacts_push",
+      "description": "Upload up to 50 files from a codebase into the registry in one call."
+    },
+    {
+      "name": "artifacts_contribute",
+      "description": "File knowledge a session produced as a proposal that a human must approve."
+    },
+    {
+      "name": "artifacts_pending",
+      "description": "List proposals waiting for review (read-only)."
+    },
+    {
+      "name": "artifacts_review",
+      "description": "Approve or reject a proposed artifact version (admins and owners)."
+    },
+    {
+      "name": "artifacts_archive",
+      "description": "Archive an artifact; version history is kept."
+    },
+    {
+      "name": "artifacts_unarchive",
+      "description": "Restore an archived artifact."
+    }
+  ],
+  "is_official": true
+}
