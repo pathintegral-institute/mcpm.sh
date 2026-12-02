@@ -1,0 +1,52 @@
+{
+  "name": "improvado",
+  "display_name": "Improvado MCP",
+  "description": "Hosted MCP server for marketing analytics. Lets an AI agent query the marketing data in an Improvado workspace: ad platforms such as Google Ads, Meta Ads and LinkedIn Ads, GA4 and other connected sources. Compare spend or ROAS across channels, find campaigns with the highest cost per conversion, or summarize last week's ad spend. Needs an Improvado account; results depend on the sources the workspace has connected and on the user's permissions.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tekliner/improvado-mcp"
+  },
+  "homepage": "https://improvado.io/docs-section-topic/improvado-mcp",
+  "author": {
+    "name": "Improvado",
+    "url": "https://improvado.io"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Professional Apps",
+    "Analytics"
+  ],
+  "tags": [
+    "marketing",
+    "analytics",
+    "advertising",
+    "google-ads",
+    "meta-ads",
+    "ga4"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/",
+      "description": "Hosted Streamable HTTP server with OAuth sign-in. Needs an Improvado account. Existing customers can use report.improvado.io or their company's own Improvado domain instead."
+    }
+  },
+  "examples": [
+    {
+      "title": "Cross-channel ROAS",
+      "description": "Compare return on ad spend across ad platforms",
+      "prompt": "Compare spend and ROAS across Google Ads, Meta Ads and LinkedIn Ads for the last 30 days."
+    },
+    {
+      "title": "Cost per conversion",
+      "description": "Find the most expensive campaigns",
+      "prompt": "Which campaigns had the highest cost per conversion last month?"
+    },
+    {
+      "title": "Weekly summary",
+      "description": "Summarize recent ad spend",
+      "prompt": "Summarize last week's ad spend and flag any sharp changes by channel."
+    }
+  ],
+  "is_official": true
+}
