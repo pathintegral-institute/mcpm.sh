@@ -1,0 +1,26 @@
+{
+  "name": "mcpserverlist-mcp",
+  "display_name": "mcpserverlist-mcp",
+  "description": "Check if your MCP server is ready for MCP directories, then get it submitted and keep every listing up to date.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sudomichael/mcpserverlist-mcp"
+  },
+  "homepage": "https://mcpserverlist.io",
+  "author": {
+    "name": "sudomichael",
+    "url": "https://github.com/sudomichael"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcpserverlist.io/mcp",
+      "description": "Hosted Streamable HTTP endpoint",
+      "recommended": true
+    }
+  }
+}
