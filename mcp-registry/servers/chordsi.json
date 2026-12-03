@@ -44,7 +44,7 @@
     },
     {
       "name": "add_credit",
-      "description": "Add credit with one signed transfer (x402, EIP-3009): USDC on Monad, Avalanche, Arc or Arbitrum, USDG on Robinhood Chain. Call it with only `amount` to get the payment offer, sign one offer with your wallet, then call it again with `payment` (the base64 x402 PAYMENT-SIGNATURE value). Without an API key the paying wallet's own account is used and its new key is returned once."
+      "description": "Add credit to a ChordSI key with one signed USDC transfer (x402, EIP-3009). Call it with only `amount` to get the payment offer, sign one offer with your wallet, then call it again with `payment` (the base64 x402 PAYMENT-SIGNATURE value). Without an API key the paying wallet's own account is used and its new key is returned once."
     },
     {
       "name": "request_approval",
