@@ -23,7 +23,7 @@
         "-c",
         "set -eu\nstopping=\ntrap 'stopping=1' HUP INT TERM\nsession_dir=$(/usr/bin/mktemp -d /tmp/webrouter-mcp.XXXXXXXX)\ntrap '/bin/rm -rf \"$session_dir\"' EXIT\ncd \"$session_dir\"\nexec 3<&0\n/usr/bin/env -i HOME=\"$session_dir\" PATH=\"$PATH\" WEB_ROUTER_MCP_TOOLS=search,extract WEB_ROUTER_MCP_CWD_ENV=off WEB_ROUTER_MCP_REMEMBERED_ENV=off WEB_ROUTER_MCP_LOAD_ENV=off uvx --no-config --no-env-file --no-python-downloads --python '>=3.11' --from webrouter==0.17.0 --with 'mcp>=2.2,<3' --with 'python-dotenv>=1.0' web-router-mcp <&3 3<&- &\nchild=$!\nexec 3<&-\nstop() {\n  trap '' HUP INT TERM\n  kill -TERM \"$child\" 2>/dev/null || :\n  wait \"$child\" 2>/dev/null || :\n  exit 143\n}\ntrap stop HUP INT TERM\n[ -z \"$stopping\" ] || stop\nwait \"$child\""
       ],
-      "description": "Run on macOS or Linux with uv and Python 3.11+ on PATH. Starts an isolated keyless session.",
+      "description": "Run on macOS or Linux with uv and Python 3.11+ on PATH. The isolated keyless launcher needs HTTPS access without proxy or custom CA environment settings.",
       "recommended": true
     }
   },
@@ -31,7 +31,7 @@
     {
       "title": "Verify a documentation passage",
       "description": "Find the official documentation, then read the selected page and cite its URL.",
-      "prompt": "Search docs.python.org for the tomllib documentation. Read the result and quote the file mode required by tomllib.load()."
+      "prompt": "Search docs.python.org for the tomllib documentation. Read the result and quote the file mode required by tomllib.load(), and cite the URL of the page you read."
     }
   ]
 }
