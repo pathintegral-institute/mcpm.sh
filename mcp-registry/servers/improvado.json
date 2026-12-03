@@ -28,7 +28,7 @@
     "http": {
       "type": "http",
       "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/",
-      "description": "Hosted Streamable HTTP server with OAuth sign-in. Needs an Improvado account. Existing customers can use report.improvado.io or their company's own Improvado domain instead."
+      "description": "Official hosted Streamable HTTP endpoint for ai.improvado.io accounts, as published in the Improvado setup guide. Sign in via OAuth. Existing customers can use report.improvado.io or their company's Improvado domain."
     }
   },
   "examples": [
