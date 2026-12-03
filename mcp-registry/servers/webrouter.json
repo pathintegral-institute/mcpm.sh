@@ -1,0 +1,37 @@
+{
+  "name": "webrouter",
+  "display_name": "WebRouter",
+  "description": "Search across public web providers and read a selected result as Markdown without configuring an API key.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nimbleway/webrouter"
+  },
+  "homepage": "https://docs.webrouter.net/",
+  "license": "Apache-2.0",
+  "categories": [
+    "Web Services"
+  ],
+  "tags": [
+    "web search",
+    "page extraction"
+  ],
+  "installations": {
+    "keyless": {
+      "type": "custom",
+      "command": "/bin/sh",
+      "args": [
+        "-c",
+        "set -eu\nsession_dir=$(/usr/bin/mktemp -d /tmp/webrouter-mcp.XXXXXXXX)\ntrap '/bin/rm -rf \"$session_dir\"' EXIT\ncd \"$session_dir\"\n/usr/bin/env -i HOME=\"$session_dir\" PATH=\"$PATH\" WEB_ROUTER_MCP_TOOLS=search,extract WEB_ROUTER_MCP_CWD_ENV=off WEB_ROUTER_MCP_REMEMBERED_ENV=off WEB_ROUTER_MCP_LOAD_ENV=off uvx --no-config --no-env-file --no-python-downloads --python '>=3.11' --from webrouter==0.17.0 --with 'mcp>=2.2,<3' --with 'python-dotenv>=1.0' web-router-mcp"
+      ],
+      "description": "Run on macOS or Linux with uv and Python 3.11+ on PATH. Starts an isolated keyless session.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Verify a documentation passage",
+      "description": "Find the official documentation, then read the selected page and cite its URL.",
+      "prompt": "Search docs.python.org for the tomllib documentation. Read the result and quote the file mode required by tomllib.load()."
+    }
+  ]
+}
