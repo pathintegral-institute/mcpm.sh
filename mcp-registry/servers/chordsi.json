@@ -1,0 +1,79 @@
+{
+  "name": "chordsi",
+  "display_name": "ChordSI",
+  "description": "Hosted MCP server for ChordSI, Chord's store of web3 Agent Skills: search, read and install skills for token safety checks, holders, trending tokens, charts, live trades, smart money, wallet PnL, approval and scam checks, market maps, yields, swaps and cross-chain moves. Search, read and install need no key and installing is free; usage and credit tools need a ChordSI API key. The skills never sign and never ask for private keys: trade skills prepare an unsigned transaction for the person's own wallet.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tuantqse90/chordsi"
+  },
+  "homepage": "https://chordsi.xyz",
+  "author": {
+    "name": "Chord",
+    "url": "https://getchord.xyz"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "web3",
+    "crypto",
+    "defi",
+    "blockchain",
+    "trading",
+    "agent-skills",
+    "remote"
+  ],
+  "tools": [
+    {
+      "name": "search_skills",
+      "description": "Find Chord's web3 agent skills by what they should do (for example: is this token safe, what smart money buys, swap on Monad). Returns id, summary, category and price per call."
+    },
+    {
+      "name": "get_skill",
+      "description": "One skill: what it does, which Chord endpoints it calls, what a call costs, an example, and its SKILL.md."
+    },
+    {
+      "name": "install_skill",
+      "description": "Always free. Returns every file of the skill (SKILL.md and its script) with the folder to write them to. Write them under your skills folder (for Claude Code: ~/.claude/skills/<id>/). The script reads CHORD_API_KEY from the environment."
+    },
+    {
+      "name": "get_usage",
+      "description": "This key's ChordSI credit, free calls and questions left in the trailing 30 days, the owner's limits, and approvals waiting. Needs the API key."
+    },
+    {
+      "name": "add_credit",
+      "description": "Add credit to a ChordSI key with one signed USDC transfer (x402, EIP-3009). Call it with only `amount` to get the payment offer, sign one offer with your wallet, then call it again with `payment` (the base64 x402 PAYMENT-SIGNATURE value). Without an API key the paying wallet's own account is used and its new key is returned once."
+    },
+    {
+      "name": "request_approval",
+      "description": "Before a task you estimate above the owner's per-task limit (get_usage shows it), ask. Returns a link the owner opens to approve or decline; read the answer with check_approval."
+    },
+    {
+      "name": "check_approval",
+      "description": "The owner's answer to a request: pending, approved or declined."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://chordsi.xyz/mcp",
+      "description": "Hosted Streamable HTTP endpoint. Search, read and install need no key; get_usage and add_credit need a ChordSI API key.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Find a skill",
+      "description": "Search the store by task",
+      "prompt": "Find a ChordSI skill that checks whether a token is safe to buy, and install it."
+    },
+    {
+      "title": "Smart money",
+      "description": "Install a wallet skill",
+      "prompt": "Install the ChordSI skill for smart-money buys and show me what it does."
+    }
+  ],
+  "is_official": true
+}
