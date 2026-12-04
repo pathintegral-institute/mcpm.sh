@@ -1,0 +1,108 @@
+{
+  "name": "kling-ai",
+  "display_name": "Kling AI (Global)",
+  "description": "Official Kling AI Global hosted MCP server for AI image and video creation, including text-to-image, image-to-image, text-to-video, image-to-video, Omni reference video, motion control, reusable character/subject Elements, and task/credit tracking. Authenticates via OAuth with a Global Kling account (kling.ai); accounts, tasks, and credits are separate from the China service.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klingai-tech/claude-plugin"
+  },
+  "homepage": "https://kling.ai/app/mcp/guide",
+  "author": {
+    "name": "KLING AI Pte Ltd",
+    "email": "chenweibiao@kling.ai",
+    "url": "https://kling.ai"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation",
+    "Productivity"
+  ],
+  "tags": [
+    "kling",
+    "kling-ai",
+    "video-generation",
+    "image-generation",
+    "text-to-video",
+    "image-to-video",
+    "motion-control",
+    "oauth",
+    "remote"
+  ],
+  "tools": [
+    {
+      "name": "who_am_i",
+      "description": "Inspect the connected Global Kling account identity, supported models, and parameter schemas (read-only)."
+    },
+    {
+      "name": "query_membership_and_credits",
+      "description": "Check membership status and remaining credit balance for the connected Global Kling account (read-only)."
+    },
+    {
+      "name": "text_to_image",
+      "description": "Generate images from text prompts with configurable aspect ratio, resolution, and model selection. Consumes Global account credits."
+    },
+    {
+      "name": "image_to_image",
+      "description": "Generate controlled image variants from reference images and text prompts. Consumes Global account credits."
+    },
+    {
+      "name": "text_to_video",
+      "description": "Generate single-shot or multi-shot videos from text prompts and storyboard descriptions. Consumes Global account credits."
+    },
+    {
+      "name": "image_to_video",
+      "description": "Animate start/end keyframe or reference images into cinematic or product showcase videos. Consumes Global account credits."
+    },
+    {
+      "name": "omni_ref_video",
+      "description": "Generate videos combining multiple visual references and reusable Elements for cross-shot subject consistency. Consumes Global account credits."
+    },
+    {
+      "name": "motion_control",
+      "description": "Generate videos guided by motion presets or reference motion trajectories. Consumes Global account credits."
+    },
+    {
+      "name": "element_create",
+      "description": "Create reusable character, product, or style Elements for consistent multi-shot generation."
+    },
+    {
+      "name": "element_list",
+      "description": "List reusable Elements saved in the connected Global Kling account (read-only)."
+    },
+    {
+      "name": "file_upload",
+      "description": "Upload reference images or media assets for image-to-image, image-to-video, or Element workflows."
+    },
+    {
+      "name": "query_tasks",
+      "description": "Poll generation progress and retrieve final image or video URLs by generationId (read-only)."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://kling.ai/mcp/plugin",
+      "description": "Official Global hosted Streamable HTTP MCP endpoint. Sign in via browser OAuth with your Global Kling account (kling.ai). Generation consumes Global account credits; do not enable alongside kling-ai-cn in the same client session.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Check Global account and credit balance",
+      "description": "Verify the connected Kling Global account, available models, and remaining credits before submitting a generation task.",
+      "prompt": "Check my connected Kling AI account and remaining credit balance."
+    },
+    {
+      "title": "Generate a cinematic hero image",
+      "description": "Create a high-detail concept image using text_to_image and track the task until the final asset URL is ready.",
+      "prompt": "Draw a red panda in a vintage spacesuit floating by a space station window, Earth's blue glow lighting its face, richly detailed and cinematic."
+    },
+    {
+      "title": "Create a product marketing short video",
+      "description": "Plan a multi-shot storyboard and generate a 15-second e-commerce product video with consistent visual framing.",
+      "prompt": "Create a 15-second sneaker marketing clip: open with a street hook, cut to product close-ups and on-foot action, and end on a shoe detail close-up."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}

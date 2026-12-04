@@ -1,0 +1,109 @@
+{
+  "name": "kling-ai-cn",
+  "display_name": "Kling AI China (可灵 AI)",
+  "description": "Official Kling AI China (可灵 AI) hosted MCP server for AI image and video creation, including text-to-image, image-to-image, text-to-video, image-to-video, Omni reference video, motion control, reusable Elements, and task/credit tracking. Authenticates via OAuth with a China Kling account (klingai.com); accounts, tasks, and credits are separate from the Global service.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klingai-tech/claude-plugin-cn"
+  },
+  "homepage": "https://klingai.com/app/mcp/guide",
+  "author": {
+    "name": "KLING AI",
+    "email": "chenweibiao@kling.ai",
+    "url": "https://klingai.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation",
+    "Productivity"
+  ],
+  "tags": [
+    "kling",
+    "kling-ai",
+    "klingai-cn",
+    "video-generation",
+    "image-generation",
+    "text-to-video",
+    "image-to-video",
+    "motion-control",
+    "oauth",
+    "remote"
+  ],
+  "tools": [
+    {
+      "name": "who_am_i",
+      "description": "查询当前已连接的国内版可灵账号身份、可用模型及参数规格（只读）。"
+    },
+    {
+      "name": "query_membership_and_credits",
+      "description": "查询当前国内版可灵账号的会员状态与剩余灵感值额度（只读）。"
+    },
+    {
+      "name": "text_to_image",
+      "description": "文生图：根据提示词、画幅比例与模型生成高品质图片，消耗国内版账号灵感值。"
+    },
+    {
+      "name": "image_to_image",
+      "description": "参考图生图：结合参考图与文本指令生成受控变体图片，消耗国内版账号灵感值。"
+    },
+    {
+      "name": "text_to_video",
+      "description": "文生视频：支持单镜头与多镜头分镜提示词生成创意或营销视频，消耗国内版账号灵感值。"
+    },
+    {
+      "name": "image_to_video",
+      "description": "图生视频：基于首尾帧或商品参考图生成动态展示视频，消耗国内版账号灵感值。"
+    },
+    {
+      "name": "omni_ref_video",
+      "description": "全能参考生视频：融合多张参考图与可复用主体 Element 保持跨镜头角色与商品一致性，消耗国内版账号灵感值。"
+    },
+    {
+      "name": "motion_control",
+      "description": "动作控制生视频：结合动作库或运动参考控制镜头与主体动态，消耗国内版账号灵感值。"
+    },
+    {
+      "name": "element_create",
+      "description": "创建可复用的角色、商品或风格主体 Element。"
+    },
+    {
+      "name": "element_list",
+      "description": "列出当前国内版可灵账号下的可复用主体 Element（只读）。"
+    },
+    {
+      "name": "file_upload",
+      "description": "上传参考图片或素材用于图生图、图生视频及主体创建。"
+    },
+    {
+      "name": "query_tasks",
+      "description": "按 generationId 轮询生成任务状态并获取最终图片或视频链接（只读）。"
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://klingai.com/mcp/plugin",
+      "description": "可灵 AI 中国区官方 Streamable HTTP 远程 MCP 端点。首次连接通过浏览器 OAuth 登录国内版可灵账号（klingai.com），生成任务消耗国内版账号灵感值；请勿在同一客户端会话中与海外版 kling-ai 同时启用。",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "查询国内版账号与剩余灵感值",
+      "description": "在发起生图或生视频任务前确认当前连接的国内版可灵账号与可用额度。",
+      "prompt": "帮我检查当前连接的可灵账号状态和剩余灵感值额度。"
+    },
+    {
+      "title": "生成电影感概念海报图",
+      "description": "调用文生图工具生成高细节画面并跟踪任务返回结果链接。",
+      "prompt": "画一只身穿复古宇航服的小熊猫，漂浮在空间站舷窗前，地球蓝光映亮面部，细节丰富，电影级质感"
+    },
+    {
+      "title": "制作电商运动鞋营销短片",
+      "description": "规划分镜并生成 15 秒商品展示与动态特写短视频。",
+      "prompt": "制作一条 15 秒运动鞋营销短片：街头开场抓住注意力，三秒切出产品特写与穿着动态，结尾落在鞋身细节特写"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
