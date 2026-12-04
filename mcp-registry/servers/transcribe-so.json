@@ -1,0 +1,74 @@
+{
+  "name": "transcribe-so",
+  "display_name": "transcribe.so",
+  "description": "Find who said what and exactly when in YouTube videos, podcasts, meetings and uploaded recordings. transcribe.so turns a media link into a speaker-labelled transcript you can search, question with timestamped citations, split into chapters, export as subtitles and cut into clips. Hosted remote MCP server with 28 tools and OAuth sign-in, plus an MIT agent repo with a plugin, skills, a CLI and a stdio server (npx -y transcribe-so mcp). Free plan, paid plans from $9 a month.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shsunmoonlee/transcribe-agent"
+  },
+  "homepage": "https://transcribe.so",
+  "author": {
+    "name": "transcribe.so",
+    "url": "https://transcribe.so"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation",
+    "Productivity"
+  ],
+  "tags": [
+    "transcription",
+    "speech-to-text",
+    "youtube",
+    "podcasts",
+    "subtitles"
+  ],
+  "arguments": {
+    "TRANSCRIBE_API_KEY": {
+      "description": "transcribe.so API key, only for the local stdio (npm) installation. Create one at https://transcribe.so/settings/api-keys. The recommended hosted endpoint signs in with OAuth and needs no key.",
+      "required": false,
+      "example": "tsk_live_..."
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://transcribe.so/mcp",
+      "recommended": true,
+      "description": "Hosted endpoint. Sign in with OAuth on first connect."
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "transcribe-so@0.3.0",
+        "mcp"
+      ],
+      "package": "transcribe-so",
+      "env": {
+        "TRANSCRIBE_API_KEY": "${TRANSCRIBE_API_KEY}"
+      },
+      "description": "Local stdio server pinned to transcribe-so 0.3.0 (published from github.com/shsunmoonlee/transcribe-agent), needs an API key."
+    }
+  },
+  "examples": [
+    {
+      "title": "Find who said it",
+      "description": "Locate a quote and its speaker in a video",
+      "prompt": "Transcribe the YouTube video at <link> and tell me who first mentions the launch date and at what timestamp."
+    },
+    {
+      "title": "Ask a recording",
+      "description": "Get an answer with timestamped citations",
+      "prompt": "In my latest podcast transcript, what did the guest say about pricing? Cite the timestamps."
+    },
+    {
+      "title": "Subtitles and chapters",
+      "description": "Export subtitles and split a long video into chapters",
+      "prompt": "Split my last transcript into chapters and export it as SRT subtitles."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
