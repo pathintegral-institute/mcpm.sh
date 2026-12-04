@@ -25,8 +25,8 @@
   ],
   "arguments": {
     "TRANSCRIBE_API_KEY": {
-      "description": "transcribe.so API key for the local stdio server. Create one at https://transcribe.so/settings/api-keys. Not needed for the hosted endpoint, which signs in with OAuth.",
-      "required": true,
+      "description": "transcribe.so API key, only for the local stdio (npm) installation. Create one at https://transcribe.so/settings/api-keys. The recommended hosted endpoint signs in with OAuth and needs no key.",
+      "required": false,
       "example": "tsk_live_..."
     }
   },
@@ -42,14 +42,14 @@
       "command": "npx",
       "args": [
         "-y",
-        "transcribe-so",
+        "transcribe-so@0.3.0",
         "mcp"
       ],
       "package": "transcribe-so",
       "env": {
         "TRANSCRIBE_API_KEY": "${TRANSCRIBE_API_KEY}"
       },
-      "description": "Local stdio server, needs an API key."
+      "description": "Local stdio server pinned to transcribe-so 0.3.0 (published from github.com/shsunmoonlee/transcribe-agent), needs an API key."
     }
   },
   "examples": [
