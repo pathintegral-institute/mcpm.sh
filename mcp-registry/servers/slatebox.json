@@ -47,14 +47,14 @@
   },
   "arguments": {
     "SLATEBOX_API_TOKEN": {
-      "description": "Personal access token from Profile > Developer access in your Slatebox account.",
+      "description": "Personal access token from Profile > Developer access in your Slatebox account. Used by the npm (stdio) install only; the http install signs in with OAuth.",
       "required": true,
       "example": "your_slatebox_token"
     },
     "SLATEBOX_BASE_URL": {
-      "description": "Origin of a self-hosted Slatebox. Defaults to https://app.slatebox.com.",
+      "description": "Origin of your Slatebox. Keep https://app.slatebox.com for Slatebox Cloud; set your own origin for a self-hosted Slatebox.",
       "required": false,
-      "example": "https://slatebox.example.com"
+      "example": "https://app.slatebox.com"
     }
   }
 }
