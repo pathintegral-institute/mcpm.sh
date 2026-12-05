@@ -1,0 +1,47 @@
+{
+  "name": "patchlabs",
+  "display_name": "PatchLabs",
+  "description": "Checks apps built with Lovable, Supabase, Bolt or Replit for personal-data leaks. rls_check reads a public GitHub repo's supabase/migrations and lists row-level-security mistakes with the SQL fix; headers_check grades a public site's HTTPS, certificate, security headers and cookies; start_check and get_check request and read a full lab check that writes a tested fix. No account or API key needed.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manra399/patchlabs"
+  },
+  "homepage": "https://patchlabs.dev/docs/mcp",
+  "author": {
+    "name": "PatchLabs",
+    "url": "https://patchlabs.dev"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Dev Tools",
+    "Databases"
+  ],
+  "tags": [
+    "security",
+    "supabase",
+    "row-level-security",
+    "lovable",
+    "security-headers",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.patchlabs.dev/mcp/public",
+      "description": "Hosted streamable-HTTP MCP server. No sign-in; serves rls_check, headers_check, start_check and get_check."
+    }
+  },
+  "examples": [
+    {
+      "title": "RLS check",
+      "description": "Static Supabase row-level-security check of a public repo",
+      "prompt": "Run a PatchLabs RLS check on manra399/patchlabs-demo-app and explain each finding."
+    },
+    {
+      "title": "Security headers",
+      "description": "Grade a live site's HTTPS, certificate, headers and cookies",
+      "prompt": "Check the security headers of https://patchlabs.dev with PatchLabs."
+    }
+  ],
+  "is_official": true
+}
