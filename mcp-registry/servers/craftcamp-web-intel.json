@@ -30,12 +30,27 @@
     "remote",
     "streamable-http"
   ],
+  "arguments": {
+    "APIFY_TOKEN": {
+      "description": "Apify API token from https://console.apify.com/settings/integrations (required only for the http_bearer method; omit for OAuth 2.1).",
+      "required": false,
+      "example": "apify_api_xxxxxxxxxxxxxxxx"
+    }
+  },
   "installations": {
     "http": {
       "type": "http",
       "url": "https://mcp.apify.com/?tools=salmon_chaparral/ats-career-jobs-mcp,salmon_chaparral/domain-contact-tech-enricher,salmon_chaparral/shopify-store-intel,salmon_chaparral/seo-llms-auditor,salmon_chaparral/mobile-app-store-intel,salmon_chaparral/news-rss-article-mcp,salmon_chaparral/prediction-markets-mcp,salmon_chaparral/sec-edgar-filings-mcp,salmon_chaparral/substack-podcast-intel,salmon_chaparral/extension-plugin-intel",
       "recommended": true,
-      "description": "Hosted Streamable HTTP endpoint on Apify for CraftCamp1's salmon_chaparral Actors (OAuth 2.1 or Bearer token; $0 Actor start fee, $5/mo free credit)."
+      "description": "Hosted Streamable HTTP endpoint on Apify using native OAuth 2.1 (no API key required; $0 Actor start fee, $5/mo free credit)."
+    },
+    "http_bearer": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=salmon_chaparral/ats-career-jobs-mcp,salmon_chaparral/domain-contact-tech-enricher,salmon_chaparral/shopify-store-intel,salmon_chaparral/seo-llms-auditor,salmon_chaparral/mobile-app-store-intel,salmon_chaparral/news-rss-article-mcp,salmon_chaparral/prediction-markets-mcp,salmon_chaparral/sec-edgar-filings-mcp,salmon_chaparral/substack-podcast-intel,salmon_chaparral/extension-plugin-intel",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      },
+      "description": "Hosted Streamable HTTP endpoint using an Apify Bearer API token for MCP clients without OAuth 2.1."
     }
   },
   "examples": [
