@@ -1,0 +1,59 @@
+{
+  "name": "craftcamp-web-intel",
+  "display_name": "CraftCamp Web Intelligence MCP (10 Hosted Apify Servers)",
+  "description": "Ten hosted pure-HTTP web intelligence MCP servers on Apify ($0 Actor start fee, pay per result only, $5/mo free Apify credit): multi-ATS career jobs (Greenhouse/Lever/Ashby/Workable), B2B domain contacts & DNS MX/SPF/DMARC hygiene, Shopify store & 130+ app detector, llms.txt & AI crawler SEO/GEO auditor, iOS/Google Play reviews & charts, Google News/RSS/Markdown, Polymarket/Kalshi odds & orderbooks, SEC EDGAR 10-K/XBRL/Form 4/Form D, Substack/Apple Podcasts, and Chrome/VS Code/WP extensions.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CraftCamp1/apify-mcp-servers"
+  },
+  "homepage": "https://craftcamp1.github.io/apify-mcp-servers/",
+  "author": {
+    "name": "CraftCamp1",
+    "url": "https://github.com/CraftCamp1"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Analytics",
+    "Dev Tools"
+  ],
+  "tags": [
+    "apify",
+    "web-scraping",
+    "jobs",
+    "seo",
+    "shopify",
+    "sec-edgar",
+    "prediction-markets",
+    "rss",
+    "app-store",
+    "remote",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=salmon_chaparral/ats-career-jobs-mcp,salmon_chaparral/domain-contact-tech-enricher,salmon_chaparral/shopify-store-intel,salmon_chaparral/seo-llms-auditor,salmon_chaparral/mobile-app-store-intel,salmon_chaparral/news-rss-article-mcp,salmon_chaparral/prediction-markets-mcp,salmon_chaparral/sec-edgar-filings-mcp,salmon_chaparral/substack-podcast-intel,salmon_chaparral/extension-plugin-intel",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint on Apify with OAuth 2.1 or Bearer token ($0 Actor start fee, $5/mo free credit)."
+    }
+  },
+  "examples": [
+    {
+      "title": "Audit llms.txt and AI crawlers",
+      "description": "Check GPTBot/ClaudeBot robots.txt rules and llms.txt readiness on a domain",
+      "prompt": "Run an AI search readiness and technical SEO audit on https://example.com"
+    },
+    {
+      "title": "Extract live ATS job postings",
+      "description": "Auto-detect a company's ATS (Greenhouse/Lever/Ashby) and list engineering jobs",
+      "prompt": "Find all open engineering roles at stripe.com using the ATS jobs MCP tool"
+    },
+    {
+      "title": "Query SEC EDGAR filings",
+      "description": "Fetch recent 10-K/10-Q filings and Form 4 insider trades for a public ticker",
+      "prompt": "Pull the latest 10-K summary and recent Form 4 insider trades for AAPL"
+    }
+  ],
+  "is_official": true
+}
