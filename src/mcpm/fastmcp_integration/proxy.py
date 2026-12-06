@@ -2,10 +2,12 @@
 FastMCP proxy factory for MCPM server aggregation.
 """
 
+import asyncio
 import logging
 from typing import Dict, List, Optional
 
 from fastmcp import FastMCP
+from fastmcp.client.transports import StdioTransport
 from fastmcp.mcp_config import MCPConfig, RemoteMCPServer, StdioMCPServer
 
 from mcpm.core.schema import CustomServerConfig, RemoteServerConfig, ServerConfig, STDIOServerConfig
@@ -17,6 +19,41 @@ from mcpm.monitor.sqlite import SQLiteAccessMonitor
 from .middleware import MCPMAuthMiddleware, MCPMUnifiedTrackingMiddleware
 
 logger = logging.getLogger(__name__)
+
+
+class _InitializeOnceStdioTransport(StdioTransport):
+    """Stdio transport that sends `initialize` to its subprocess only once.
+
+    FastMCP keeps the subprocess and its MCP session alive between requests, but every client
+    that connects runs the handshake again on that same session. Servers that accept
+    `initialize` once per connection reject the repeat, so the first result is reused.
+    """
+
+    async def connect(self, **session_kwargs):
+        session = await super().connect(**session_kwargs)
+        if session is not None:
+            # A session is only returned for a new subprocess connection
+            initialize = session.initialize
+            handshake = None
+
+            async def initialize_once():
+                nonlocal handshake
+                # All callers await one shared handshake task. The shield keeps a cancelled caller
+                # (e.g. an init timeout) from cancelling it, so `initialize` is never sent again
+                # while the first one is in flight. Only a handshake that failed is started anew.
+                if handshake is None or (handshake.done() and (handshake.cancelled() or handshake.exception())):
+                    handshake = asyncio.ensure_future(initialize())
+                return await asyncio.shield(handshake)
+
+            setattr(session, "initialize", initialize_once)
+        return session
+
+
+class _InitializeOnceStdioMCPServer(StdioMCPServer):
+    """Stdio server config whose transport runs the MCP handshake once per subprocess."""
+
+    def to_transport(self) -> StdioTransport:
+        return _InitializeOnceStdioTransport(command=self.command, args=self.args, env=self.env, cwd=self.cwd)
 
 
 class MCPMProxyFactory:
@@ -86,7 +123,7 @@ class MCPMProxyFactory:
                     # Ensure all environment values are strings (server.env is Dict[str, str])
                     env_config.update(server.env)
 
-                server_configs[server.name] = StdioMCPServer(
+                server_configs[server.name] = _InitializeOnceStdioMCPServer(
                     command=server.command,
                     args=server.args or [],
                     env=env_config,
