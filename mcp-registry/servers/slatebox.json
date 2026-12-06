@@ -48,7 +48,7 @@
   "arguments": {
     "SLATEBOX_API_TOKEN": {
       "description": "Personal access token from Profile > Developer access in your Slatebox account. Used by the npm (stdio) install only; the http install signs in with OAuth.",
-      "required": true,
+      "required": false,
       "example": "your_slatebox_token"
     },
     "SLATEBOX_BASE_URL": {
