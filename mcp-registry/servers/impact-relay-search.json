@@ -1,0 +1,76 @@
+{
+  "name": "impact-relay-search",
+  "display_name": "Impact Relay Search",
+  "description": "Hosted Streamable HTTP server from Impact Relay with web search that returns short cited answers, search over X posts and profiles, and multi-agent research reports with linked sources. Requires an Impact Relay API key; tool calls are paid from the account balance.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/impact-tools/cli"
+  },
+  "homepage": "https://impact-relay.com/docs/mcp",
+  "author": {
+    "name": "Impact Relay",
+    "email": "support@impact-relay.com",
+    "url": "https://impact-relay.com"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Web Services"
+  ],
+  "tags": [
+    "search",
+    "web search",
+    "x",
+    "twitter",
+    "research",
+    "remote"
+  ],
+  "arguments": {
+    "IMPACT_API_KEY": {
+      "description": "Impact Relay API key, sent as a bearer token. Tool calls are paid from the account balance; connecting and listing tools are free.",
+      "required": true,
+      "example": "YOUR_IMPACT_API_KEY"
+    }
+  },
+  "tools": [
+    {
+      "name": "web_search",
+      "description": "Search the web and get a short answer with the pages it drew on. Optional `recency` limits results to the last day, week, month or year."
+    },
+    {
+      "name": "x_search",
+      "description": "Search X (formerly Twitter) posts, threads and profiles. Can be narrowed by handles and by date range."
+    },
+    {
+      "name": "research",
+      "description": "Research a question across the web and X with several agents in parallel and get one report with links to its sources. Returns the report, or a job_id when the run takes longer."
+    },
+    {
+      "name": "research_result",
+      "description": "Fetch the report of a research run by its job_id."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.impact-relay.com/mcp/search",
+      "headers": {
+        "Authorization": "Bearer ${IMPACT_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP endpoint, authenticated with an Impact Relay API key.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Recent release notes",
+      "description": "Look up a current fact with cited pages",
+      "prompt": "Use web_search to find what changed in the latest stable release of Node.js and list the sources."
+    },
+    {
+      "title": "Sourced report",
+      "description": "Run a multi-source research job",
+      "prompt": "Use research to compare the current pricing of three managed Postgres providers and link every claim to its source."
+    }
+  ],
+  "is_official": true
+}
