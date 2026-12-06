@@ -1,0 +1,76 @@
+{
+  "name": "socialmediascraper",
+  "display_name": "SocialMediaScraper local planner",
+  "description": "MIT local stdio adapter to search a dated social-data operation catalog, inspect parameters and preview unsent requests. This profile disables paid execution. Live retrieval needs your own prepaid API key and opt-in; estimated process budgets are not account billing caps. See homepage documentation and pricing.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aistudio12/socialmediascraper-mcp-node"
+  },
+  "homepage": "https://socialmediascraper.org/",
+  "author": {
+    "name": "SocialMediaScraper",
+    "url": "https://socialmediascraper.org/"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Web Services"
+  ],
+  "tags": [
+    "social-data",
+    "api-planning",
+    "stdio",
+    "prepaid-api"
+  ],
+  "arguments": {},
+  "tools": [
+    {
+      "name": "search_operations",
+      "description": "Search bundled dated operation metadata without a provider request"
+    },
+    {
+      "name": "inspect_operation",
+      "description": "Inspect operation parameters and snapshot price/version metadata"
+    },
+    {
+      "name": "preview_request",
+      "description": "Validate synthetic inputs and prepare an unsent request plan"
+    },
+    {
+      "name": "execute_request",
+      "description": "Optional paid request, disabled by this profile; host approval must be enforced separately"
+    }
+  ],
+  "installations": {
+    "github-development-archive": {
+      "type": "custom",
+      "command": "npm",
+      "args": [
+        "exec",
+        "--yes",
+        "--package=https://github.com/aistudio12/socialmediascraper-mcp-node/releases/download/v0.1.1/socialmediascraper-mcp-0.1.1.tgz",
+        "--",
+        "socialmediascraper-mcp"
+      ],
+      "env": {
+        "SOCIALMEDIASCRAPER_API_KEY": "",
+        "SOCIALMEDIASCRAPER_ENABLE_PAID_REQUESTS": "false",
+        "SOCIALMEDIASCRAPER_PROCESS_BUDGET_USD": "0"
+      },
+      "recommended": true,
+      "description": "Local Node stdio via real GitHub development v0.1.1 TGZ; not an npm package-name release. Node>=20 declared; only Node22.22.3/macOS previously protocol-tested. Paid false/budget0/no key for offline planning."
+    }
+  },
+  "examples": [
+    {
+      "title": "Inspect social profile request metadata",
+      "description": "Offline catalog/schema planning only; no profile data retrieved",
+      "prompt": "Find tiktok_profile with search_operations, then inspect its inputs and dated price/version metadata. Do not execute any request."
+    },
+    {
+      "title": "Prepare a synthetic unsent request",
+      "description": "Example uses a synthetic handle; preview must remain unsent",
+      "prompt": "Use preview_request with operation_id tiktok_profile, parameters handle synthetic_example and idempotency_key mcpm-preview-001. Explain request_sent:false as a plan, not profile data. Keep paid requests disabled."
+    }
+  ]
+}
