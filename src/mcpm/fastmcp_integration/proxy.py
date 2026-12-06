@@ -34,15 +34,16 @@ class _InitializeOnceStdioTransport(StdioTransport):
         if session is not None:
             # A session is only returned for a new subprocess connection
             initialize = session.initialize
-            lock = asyncio.Lock()
-            result = None
+            handshake = None
 
             async def initialize_once():
-                nonlocal result
-                async with lock:
-                    if result is None:
-                        result = await initialize()
-                    return result
+                nonlocal handshake
+                # All callers await one shared handshake task. The shield keeps a cancelled caller
+                # (e.g. an init timeout) from cancelling it, so `initialize` is never sent again
+                # while the first one is in flight. Only a handshake that failed is started anew.
+                if handshake is None or (handshake.done() and (handshake.cancelled() or handshake.exception())):
+                    handshake = asyncio.ensure_future(initialize())
+                return await asyncio.shield(handshake)
 
             setattr(session, "initialize", initialize_once)
         return session
