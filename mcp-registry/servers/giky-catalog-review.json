@@ -1,0 +1,61 @@
+{
+  "name": "giky-catalog-review",
+  "display_name": "Giky API Catalog Review",
+  "description": "Compare conditional image and video model rates and separate input-image fees in two saved Giky API catalog snapshots using a local, read-only MCP server.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shisan12323/giky-api-desktop-catalog-review"
+  },
+  "homepage": "https://gikyapi.com/",
+  "author": {
+    "name": "Giky API",
+    "url": "https://gikyapi.com/"
+  },
+  "license": "Not declared",
+  "categories": ["Dev Tools", "Media Creation"],
+  "tags": ["image", "video", "pricing", "offline", "catalog"],
+  "arguments": {
+    "GIKY_REVIEW_ENTRY": {
+      "description": "Absolute path to server/index.mjs after extracting the unsigned giky-catalog-review-0.1.0.mcpb ZIP from the publisher’s v0.1.0 release.",
+      "required": true
+    },
+    "GIKY_REVIEW_CURRENT": {
+      "description": "Absolute path to a current saved Giky catalog JSON file or the synthetic current.json example in the publisher repository.",
+      "required": true
+    },
+    "GIKY_REVIEW_PREVIOUS": {
+      "description": "Absolute path to an earlier saved Giky catalog JSON file or the synthetic previous.json example in the publisher repository.",
+      "required": true
+    }
+  },
+  "installations": {
+    "extracted-mcpb": {
+      "type": "custom",
+      "command": "node",
+      "args": ["${GIKY_REVIEW_ENTRY}"],
+      "env": {
+        "GIKY_REVIEW_CURRENT": "${GIKY_REVIEW_CURRENT}",
+        "GIKY_REVIEW_PREVIOUS": "${GIKY_REVIEW_PREVIOUS}"
+      },
+      "description": "Requires Node.js 20+ on PATH and the extracted publisher archive. Runs over stdio with two user-selected JSON files. No API key, hosted request, or generation is used.",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "inspect_catalog_model",
+      "description": "Read conditional price rows for one model from the configured current snapshot."
+    },
+    {
+      "name": "compare_catalog_model",
+      "description": "Compare matching price rows and identify changes between the two configured snapshots."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check a sample video budget",
+      "description": "The synthetic example changes the standard rate from 0.250000 to 0.280000 USD per second. It reports the input-image fee separately.",
+      "prompt": "Compare the saved prices for synthetic-product-demo, and report the rate change and any separate input-image fee."
+    }
+  ]
+}
