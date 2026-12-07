@@ -1,0 +1,100 @@
+{
+  "name": "iafri-x402",
+  "display_name": "iAfri x402 APIs",
+  "description": "Hosted Streamable HTTP MCP server providing 125 pay-per-call x402 v2 / MPP micro-API tools ($0.001-$0.05 USDC on Base or Solana, no accounts or API keys): Base wallet/tx state, pre-tx security guard, OFAC SDN screening, DEX token prices, Base/Solana swap quotes, Hyperliquid funding & L2 spreads, keyless AI endpoints, plus domain/WHOIS/RDAP/SSL/IP/GitHub intelligence.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hpower2/iafri-x402-mcp"
+  },
+  "homepage": "https://x402.iafri.com",
+  "author": {
+    "name": "iAfri",
+    "url": "https://x402.iafri.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "x402",
+    "usdc",
+    "base",
+    "solana",
+    "crypto",
+    "defi",
+    "osint",
+    "hyperliquid",
+    "micropayments",
+    "remote-mcp"
+  ],
+  "tools": [
+    {
+      "name": "base_wallet_state",
+      "description": "Inspect live Base mainnet ETH/USDC balances and nonce for an EVM address."
+    },
+    {
+      "name": "tx_guard",
+      "description": "Pre-transaction security screening for EVM addresses and calldata."
+    },
+    {
+      "name": "ofac_screen",
+      "description": "Screen wallet addresses and entities against OFAC SDN sanctions lists."
+    },
+    {
+      "name": "dex_token_price",
+      "description": "Live cross-DEX token price, 24h volume, liquidity, and FDV via DexScreener."
+    },
+    {
+      "name": "base_swap_quote",
+      "description": "Aggregated Base mainnet swap quote with route and slippage data."
+    },
+    {
+      "name": "solana_swap_quote",
+      "description": "Live Solana token swap quote with routing and price impact."
+    },
+    {
+      "name": "hl_funding_alpha",
+      "description": "Real-time Hyperliquid 235-perp extreme funding-rate and open-interest feed."
+    },
+    {
+      "name": "hl_l2_spreads",
+      "description": "Live Hyperliquid L2 orderbook best bid/ask spread and top-of-book depth."
+    },
+    {
+      "name": "domain_intel",
+      "description": "Live DNS resolution, TLS certificate issuer/expiry, and HTTP header audit."
+    },
+    {
+      "name": "whois_rdap",
+      "description": "Structured WHOIS/RDAP domain and IP registration lookup."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://x402.iafri.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP MCP endpoint. Connects directly with no local install; individual tool calls settle pay-per-call via x402 v2 or MPP USDC on Base (eip155:8453) or Solana (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp) ($0.001-$0.05/call)."
+    }
+  },
+  "examples": [
+    {
+      "title": "Screen a wallet and inspect Base balances",
+      "description": "Check Base ETH/USDC state and OFAC sanctions status for an address",
+      "prompt": "Check the Base wallet state and OFAC sanctions screening for 0x294c85D85ce548c43a66849dFCa589816f799d4a."
+    },
+    {
+      "title": "Hyperliquid funding-rate scan",
+      "description": "Find top extreme funding-rate markets on Hyperliquid",
+      "prompt": "Fetch the top 10 extreme funding-rate markets on Hyperliquid right now."
+    },
+    {
+      "title": "Domain intelligence audit",
+      "description": "Run DNS, TLS, and RDAP checks on a domain",
+      "prompt": "Run domain_intel and whois_rdap on iafri.com."
+    }
+  ],
+  "is_official": true
+}
