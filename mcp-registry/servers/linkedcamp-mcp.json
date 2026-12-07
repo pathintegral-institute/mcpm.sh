@@ -29,7 +29,15 @@
       "type": "http",
       "url": "https://mcp.linkedcamp.com/mcp",
       "recommended": true,
-      "description": "Hosted Streamable HTTP endpoint. Sign in with OAuth 2.1 or send a LinkedCamp API key."
+      "description": "Hosted Streamable HTTP endpoint. Sign in with OAuth 2.1 in an OAuth-capable MCP client."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://mcp.linkedcamp.com/mcp",
+      "headers": {
+        "X-Api-Key": "${LINKEDCAMP_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP using a LinkedCamp API key instead of OAuth. Requires a plan with API access (Pro or Agency)."
     }
   },
   "examples": [
