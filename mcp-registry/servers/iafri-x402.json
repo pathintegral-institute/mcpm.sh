@@ -1,7 +1,7 @@
 {
   "name": "iafri-x402",
   "display_name": "iAfri x402 APIs",
-  "description": "Hosted Streamable HTTP MCP server providing 34 pay-per-call x402 v2 micro-API tools ($0.001-$0.02 USDC on Base or Solana, no accounts or API keys): Base wallet/tx state, pre-tx security guard, OFAC SDN screening, DEX token prices, Base/Solana swap quotes, Hyperliquid funding & L2 spreads, plus domain/WHOIS/RDAP/SSL/IP/GitHub intelligence.",
+  "description": "Hosted Streamable HTTP MCP server providing 125 pay-per-call x402 v2 / MPP micro-API tools ($0.001-$0.05 USDC on Base or Solana, no accounts or API keys): Base wallet/tx state, pre-tx security guard, OFAC SDN screening, DEX token prices, Base/Solana swap quotes, Hyperliquid funding & L2 spreads, keyless AI endpoints, plus domain/WHOIS/RDAP/SSL/IP/GitHub intelligence.",
   "repository": {
     "type": "git",
     "url": "https://github.com/hpower2/iafri-x402-mcp"
@@ -76,7 +76,7 @@
       "type": "http",
       "url": "https://x402.iafri.com/mcp",
       "recommended": true,
-      "description": "Hosted Streamable HTTP MCP endpoint. Connects directly with no local install; individual tool calls settle pay-per-call via x402 USDC on Base or Solana ($0.001-$0.02/call)."
+      "description": "Hosted Streamable HTTP MCP endpoint. Connects directly with no local install; individual tool calls settle pay-per-call via x402 v2 or MPP USDC on Base (eip155:8453) or Solana (solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp) ($0.001-$0.05/call)."
     }
   },
   "examples": [
