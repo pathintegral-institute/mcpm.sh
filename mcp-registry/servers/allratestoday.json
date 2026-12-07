@@ -1,0 +1,64 @@
+{
+  "name": "allratestoday",
+  "display_name": "AllRatesToday Exchange Rates",
+  "description": "Currency exchange rates for AI agents: latest rates for 160+ currencies and the official rate tables of central banks and tax authorities (ECB, RBI, Bank of England, SAMA and others), with each table's publication date.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AllRates-Today/mcp-server"
+  },
+  "homepage": "https://allratestoday.com/mcp/",
+  "author": {
+    "name": "AllRatesToday",
+    "url": "https://allratestoday.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance"
+  ],
+  "tags": [
+    "exchange-rates",
+    "currency",
+    "forex",
+    "central-bank"
+  ],
+  "arguments": {
+    "ALLRATES_API_KEY": {
+      "description": "AllRatesToday API key for the npm server's keyed tools (optional)",
+      "required": false,
+      "example": "art_live_xxxxx"
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://allratestoday.com/api/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. An API key is optional and is sent as a Bearer token."
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@allratestoday/mcp-server"
+      ],
+      "env": {
+        "ALLRATES_API_KEY": "${ALLRATES_API_KEY}"
+      },
+      "description": "Run locally via stdio"
+    }
+  },
+  "examples": [
+    {
+      "title": "Latest rate",
+      "description": "Convert with the current rate",
+      "prompt": "What is the USD to EUR exchange rate right now?"
+    },
+    {
+      "title": "Official central bank rate",
+      "description": "Read a central bank's published table",
+      "prompt": "What is the Reserve Bank of India's reference rate for USD today?"
+    }
+  ],
+  "is_official": true
+}
