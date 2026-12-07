@@ -1,0 +1,48 @@
+{
+  "display_name": "LinkedCamp MCP",
+  "license": "MIT (public docs and manifests repo); hosted service",
+  "tags": [
+    "linkedin",
+    "email",
+    "outreach",
+    "sales",
+    "lead-generation",
+    "crm",
+    "remote"
+  ],
+  "name": "linkedcamp-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LinkedCamp/linkedcamp-mcp"
+  },
+  "homepage": "https://www.linkedcamp.com/mcp",
+  "author": {
+    "name": "LinkedCamp",
+    "url": "https://www.linkedcamp.com"
+  },
+  "description": "Run LinkedIn and email outreach from an AI assistant: build campaigns, triage replies in the unified inbox, manage leads and pull reports through 133 tools. Hosted Streamable HTTP server with OAuth 2.1 (PKCE) or API key sign-in. Requires a LinkedCamp plan with API access (Pro or Agency).",
+  "categories": [
+    "Professional Apps"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.linkedcamp.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Sign in with OAuth 2.1 or send a LinkedCamp API key."
+    }
+  },
+  "examples": [
+    {
+      "title": "Campaign performance",
+      "description": "Compare active campaigns",
+      "prompt": "List my active campaigns and tell me which one has the best reply rate."
+    },
+    {
+      "title": "Inbox triage",
+      "description": "Classify replies and draft responses for approval",
+      "prompt": "Go through unread replies, classify them and draft responses for me to approve."
+    }
+  ],
+  "is_official": true
+}
