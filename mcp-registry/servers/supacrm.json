@@ -1,0 +1,55 @@
+{
+  "name": "supacrm",
+  "display_name": "supacrm",
+  "description": "Open-source CRM an AI assistant reads and writes: one row per person, everything said with them, and the reminders you set. Two tools, ask and log. It never sends a message.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/alexandre-sarfati/supacrm"
+  },
+  "homepage": "https://supacrm.ai",
+  "author": {
+    "name": "alexandre-sarfati"
+  },
+  "license": "AGPL-3.0",
+  "categories": [
+    "Professional Apps"
+  ],
+  "tags": [
+    "crm",
+    "contacts",
+    "sales",
+    "memory",
+    "remote"
+  ],
+  "tools": [
+    {
+      "name": "supacrm_ask",
+      "description": "Reads the CRM: one person with everything said and done with them and the reminder set, who needs attention today, or a read-only query."
+    },
+    {
+      "name": "supacrm_log",
+      "description": "Writes one dated, signed line about one person: what happened, a note, or a reminder. It never sends a message."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.supacrm.ai/mcp",
+      "description": "Hosted server over Streamable HTTP; sign in with OAuth when the client opens the page",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Brief on a person",
+      "description": "Read everything known about one person before a call",
+      "prompt": "Brief me on Maya before my 3pm."
+    },
+    {
+      "title": "Log what happened",
+      "description": "Write one line on a person and set a reminder",
+      "prompt": "I just called Sara, she wants a proposal, remind me tomorrow."
+    }
+  ],
+  "is_official": true
+}
