@@ -23,9 +23,8 @@
   ],
   "arguments": {
     "ALLRATES_API_KEY": {
-      "description": "AllRatesToday API key for the npm server's keyed tools (optional)",
-      "required": false,
-      "example": "art_live_xxxxx"
+      "description": "AllRatesToday API key for the npm installation. The hosted http installation needs no key.",
+      "required": true
     }
   },
   "installations": {
@@ -33,7 +32,7 @@
       "type": "http",
       "url": "https://allratestoday.com/api/mcp",
       "recommended": true,
-      "description": "Hosted Streamable HTTP endpoint. An API key is optional and is sent as a Bearer token."
+      "description": "Hosted Streamable HTTP endpoint, no API key"
     },
     "npm": {
       "type": "npm",
@@ -45,7 +44,7 @@
       "env": {
         "ALLRATES_API_KEY": "${ALLRATES_API_KEY}"
       },
-      "description": "Run locally via stdio"
+      "description": "Run locally via stdio with an API key, for the keyed tools"
     }
   },
   "examples": [
