@@ -40,6 +40,13 @@
       "description": "Hosted Streamable HTTP using a LinkedCamp API key instead of OAuth. Requires a plan with API access (Pro or Agency)."
     }
   },
+  "arguments": {
+    "LINKEDCAMP_API_KEY": {
+      "description": "LinkedCamp API key, sent as the X-Api-Key header. Only needed for the http-api-key installation; the OAuth http installation does not use it. Requires a plan with API access (Pro or Agency).",
+      "required": true,
+      "example": "YOUR_LINKEDCAMP_API_KEY"
+    }
+  },
   "examples": [
     {
       "title": "Campaign performance",
