@@ -1,0 +1,47 @@
+{
+  "name": "sf-tech-events",
+  "display_name": "SF Tech Events (Luma)",
+  "description": "Remote, read-only MCP server to search upcoming San Francisco tech events from Luma (AI meetups, hackathons, founder and investor events) by keyword, topic, date and price. No API key.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KishSiva/luma-events-mcp"
+  },
+  "homepage": "https://rynelabs.com/luma",
+  "author": {
+    "name": "Ryne Labs",
+    "url": "https://rynelabs.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services"
+  ],
+  "tags": [
+    "events",
+    "san-francisco",
+    "luma",
+    "search",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://rynelabs.com/luma/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. No account or API key needed."
+    }
+  },
+  "tools": [
+    {
+      "name": "search_events",
+      "description": "Search upcoming San Francisco tech events by keyword, topic, date range and price"
+    },
+    {
+      "name": "get_event",
+      "description": "Get full details for one event"
+    },
+    {
+      "name": "list_categories",
+      "description": "List the event categories and topics available"
+    }
+  ]
+}
