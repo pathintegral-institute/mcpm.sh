@@ -1,0 +1,97 @@
+{
+  "name": "cocomem",
+  "display_name": "cocomem",
+  "description": "Local full-text search over Claude Code, Codex, Gemini CLI, opencode and Cursor session logs: SQLite FTS5 over the logs already on disk, nothing uploaded. CLI and stdio MCP server.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cocoindex-io/cocomem"
+  },
+  "homepage": "https://cocoindex.io/blogs/cocomem/",
+  "author": {
+    "name": "CocoIndex",
+    "email": "hi@cocoindex.io",
+    "url": "https://cocoindex.io"
+  },
+  "license": "Apache-2.0",
+  "categories": [
+    "Knowledge Base",
+    "Dev Tools"
+  ],
+  "tags": [
+    "agent-memory",
+    "session-history",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "opencode",
+    "cursor",
+    "sqlite",
+    "fts5"
+  ],
+  "installations": {
+    "uvx": {
+      "type": "uvx",
+      "command": "uvx",
+      "args": [
+        "cocomem",
+        "mcp"
+      ],
+      "package": "cocomem",
+      "description": "Stdio MCP server from PyPI. The index must exist first: run `uv tool install cocomem` and then `cocomem init` once; init finds the agents' session folders, builds the index and starts the process that keeps it current.",
+      "recommended": true
+    },
+    "cli": {
+      "type": "cli",
+      "command": "cocomem",
+      "args": [
+        "mcp"
+      ],
+      "package": "cocomem",
+      "description": "Stdio MCP server from the installed CLI, after `uv tool install cocomem` and `cocomem init`."
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Full-text search over past agent sessions. Returns snippets with a session address, kind, time, project and session title; filters by kind, file, time range and project; counts and full lists on request."
+    },
+    {
+      "name": "read",
+      "description": "Read the records of one session verbatim, by address, turn or record range; raw returns the original log lines."
+    },
+    {
+      "name": "sessions",
+      "description": "List past sessions, newest first: id, time, agent, branch, counts, pull requests and title."
+    },
+    {
+      "name": "query",
+      "description": "Read-only SQL over the session index: sessions, events, turns, file_touches, commands and links."
+    },
+    {
+      "name": "describe",
+      "description": "The schema of the session index: tables, columns, event kinds, what the data does not cover, and example queries."
+    },
+    {
+      "name": "brief",
+      "description": "A short overview of a project's past sessions: recent sessions, unfinished work, most-edited files, commands that work and commands that fail."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Find earlier work",
+      "description": "Search past sessions for how something was done",
+      "prompt": "Search my past sessions for how we fixed the retry logic in the uploader."
+    },
+    {
+      "title": "Resume unfinished work",
+      "description": "An overview of a project's recent sessions",
+      "prompt": "Give me a brief of this project's recent sessions and where unfinished work stopped."
+    },
+    {
+      "title": "Read a session",
+      "description": "Read the records of one session",
+      "prompt": "Read the session where I asked about the migration script and show the commands that worked."
+    }
+  ],
+  "is_official": true
+}
