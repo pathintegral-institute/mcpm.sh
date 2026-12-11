@@ -28,12 +28,7 @@
     "cursor",
     "opencode"
   ],
-  "arguments": {
-    "COCOINDEX_CODE_ROOT_PATH": {
-      "description": "Root directory of the codebase to index. Set it when the client does not start the server inside the codebase; leave it empty to use the server's working directory.",
-      "required": false
-    }
-  },
+  "arguments": {},
   "installations": {
     "uvx": {
       "type": "uvx",
@@ -45,10 +40,7 @@
         "serve"
       ],
       "package": "cocoindex-code",
-      "env": {
-        "COCOINDEX_CODE_ROOT_PATH": "${COCOINDEX_CODE_ROOT_PATH}"
-      },
-      "description": "Stdio MCP server from PyPI with the full extra, which adds sentence-transformers for the default local embedding model (about 1 GB). The first search builds the index; later searches update it incrementally.",
+      "description": "Stdio MCP server from PyPI with the full extra, which adds sentence-transformers for the default local embedding model (about 1 GB). The first search builds the index; later searches update it incrementally. Start it inside the codebase: it finds the project from its working directory.",
       "recommended": true
     },
     "cli": {
@@ -58,10 +50,7 @@
         "mcp"
       ],
       "package": "cocoindex-code",
-      "env": {
-        "COCOINDEX_CODE_ROOT_PATH": "${COCOINDEX_CODE_ROOT_PATH}"
-      },
-      "description": "Stdio MCP server from the installed CLI, after `uv tool install --upgrade 'cocoindex-code[full]'`. Start it in the repository root, or set COCOINDEX_CODE_ROOT_PATH."
+      "description": "Stdio MCP server from the installed CLI, after `uv tool install --upgrade 'cocoindex-code[full]'`. Run `ccc init` in the repository first, then start the server there."
     }
   },
   "tools": [
