@@ -40,7 +40,7 @@
         "serve"
       ],
       "package": "cocoindex-code",
-      "description": "Stdio MCP server from PyPI with the full extra, which adds sentence-transformers for the default local embedding model (about 1 GB). The first search builds the index; later searches update it incrementally. Start it inside the codebase: it finds the project from its working directory.",
+      "description": "Stdio MCP server from PyPI with the full extra, which adds sentence-transformers for the default local embedding model (about 1 GB). The first search builds the index; later searches update it incrementally. Start it at the repository root the first time: it creates the project settings in its working directory, and later starts anywhere inside the repository find them.",
       "recommended": true
     },
     "cli": {
