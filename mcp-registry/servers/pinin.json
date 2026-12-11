@@ -4,12 +4,12 @@
   "description": "Restore old photographs through the Pinin API: repair dust, scratches, tears and fading, colorize black-and-white and sepia scans, and upscale low-resolution images. Queue jobs, read status, list and download results, and check credits and usage.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/UmbertoBiz/pinin-mcp"
+    "url": "https://github.com/Pinin-ai/pinin-mcp"
   },
   "homepage": "https://pinin.ai",
   "author": {
-    "name": "UmbertoBiz",
-    "url": "https://github.com/UmbertoBiz"
+    "name": "Pinin-ai",
+    "url": "https://github.com/Pinin-ai"
   },
   "license": "MIT",
   "categories": [
