@@ -1,0 +1,72 @@
+{
+  "name": "gmv-mcp",
+  "display_name": "GMV Ecommerce Tools Directory MCP",
+  "description": "Free, zero-auth remote Streamable HTTP MCP server providing read-only search across 456+ verified e-commerce AI tools, 59 store MCP servers, 65 Agent Skills, checked pricing tiers, alternatives, and merchant task guides.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gmvdotdev/mcp"
+  },
+  "homepage": "https://gmv.dev/mcp",
+  "author": {
+    "name": "GMV",
+    "email": "hello@gmv.dev",
+    "url": "https://gmv.dev"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "ecommerce",
+    "shopify",
+    "woocommerce",
+    "amazon",
+    "tiktok-shop",
+    "ai-tools",
+    "agent-skills",
+    "remote-mcp"
+  ],
+  "tools": [
+    {
+      "name": "search_tools",
+      "description": "Search verified ecommerce tools and merchant tasks by natural-language description, task slug, store platforms, tool type, and pricing."
+    },
+    {
+      "name": "get_tool",
+      "description": "Retrieve verified facts for a single ecommerce tool or Agent Skill, including pricing tiers, price history, platform evidence URLs, store access permissions, and agent readiness."
+    },
+    {
+      "name": "get_alternatives",
+      "description": "Compare verified alternatives to a specific ecommerce tool with structured pricing differences, free plan availability, platform overlap, and editorial notes."
+    },
+    {
+      "name": "list_tasks",
+      "description": "List ecommerce operating tasks in GMV optionally filtered by domain slug (orders, marketing, storefront, conversion, content, data, sourcing, customers)."
+    },
+    {
+      "name": "get_task",
+      "description": "Retrieve a merchant task page including evaluation checklist, primary tools built for the task, secondary tools, and related tasks."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.gmv.dev",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Zero authentication or API key required."
+    }
+  },
+  "examples": [
+    {
+      "title": "Find free or low-cost Shopify AI support tools",
+      "description": "Search verified Shopify tools by task and pricing filter without affiliate bias",
+      "prompt": "Use GMV MCP to search for Shopify order-tracking and customer support tools that have a free plan or free trial."
+    },
+    {
+      "title": "Compare verified alternatives to Klaviyo",
+      "description": "Fetch structured alternatives with checked pricing tiers and platform overlap",
+      "prompt": "Use GMV MCP to get verified alternatives to Klaviyo for WooCommerce and compare their free tiers."
+    }
+  ]
+}
