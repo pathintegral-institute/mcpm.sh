@@ -1,0 +1,108 @@
+{
+  "name": "postgale",
+  "display_name": "Postgale",
+  "description": "Hosted MCP server and REST API for AI agents to publish and schedule posts to Instagram, Facebook Pages, Threads, TikTok, LinkedIn, Bluesky, Mastodon, Telegram, Discord and WhatsApp Business, with optional human approval.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/postgale/postgale-mcp"
+  },
+  "homepage": "https://postgale.com",
+  "author": {
+    "name": "Logic Minds LLC",
+    "url": "https://postgale.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Messaging"
+  ],
+  "tags": [
+    "social-media",
+    "publishing",
+    "scheduling",
+    "human-approval",
+    "oauth",
+    "remote"
+  ],
+  "tools": [
+    {
+      "name": "get_api_key_info",
+      "description": "Show the organization and permissions of the current API key or connected app"
+    },
+    {
+      "name": "list_accounts",
+      "description": "List the connected social accounts"
+    },
+    {
+      "name": "get_account_health",
+      "description": "Check whether a connected account is working"
+    },
+    {
+      "name": "connect_account",
+      "description": "Get a link to connect a new social account"
+    },
+    {
+      "name": "upload_media",
+      "description": "Upload media for use in posts"
+    },
+    {
+      "name": "list_media",
+      "description": "List uploaded media"
+    },
+    {
+      "name": "validate_post",
+      "description": "Check a post against a platform's rules before publishing"
+    },
+    {
+      "name": "create_post",
+      "description": "Create, schedule or publish a post; held for approval when review is on"
+    },
+    {
+      "name": "get_post",
+      "description": "Get a post and its status"
+    },
+    {
+      "name": "list_posts",
+      "description": "List posts"
+    },
+    {
+      "name": "list_platform_posts",
+      "description": "List posts as they exist on the social network"
+    },
+    {
+      "name": "get_analytics",
+      "description": "Read post performance numbers"
+    },
+    {
+      "name": "list_actions",
+      "description": "List actions waiting for approval"
+    },
+    {
+      "name": "search_tools",
+      "description": "Find other Postgale tools by keyword or group"
+    },
+    {
+      "name": "describe_tool",
+      "description": "Read the input schema and annotations of a tool"
+    },
+    {
+      "name": "call_tool",
+      "description": "Run any Postgale tool by name"
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://postgale.com/mcp",
+      "description": "Hosted Streamable HTTP endpoint. Sign in with OAuth 2.1, or send an API key as 'Authorization: Bearer sk_...'. Paid after a 3-day free trial.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Post with review",
+      "description": "Create a post that waits for human approval",
+      "prompt": "Schedule this photo to my Instagram and Threads accounts for tomorrow at 9am and leave it pending for my approval."
+    }
+  ]
+}
