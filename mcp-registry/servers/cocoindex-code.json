@@ -1,0 +1,81 @@
+{
+  "name": "cocoindex-code",
+  "display_name": "CocoIndex Code",
+  "description": "AST-based semantic code search for coding agents: tree-sitter chunks, embeddings in sqlite-vec from a local model or a cloud provider, incremental re-indexing. `ccc` CLI, agent skill and stdio MCP server.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cocoindex-io/cocoindex-code"
+  },
+  "homepage": "https://cocoindex.io/",
+  "author": {
+    "name": "CocoIndex",
+    "email": "hi@cocoindex.io",
+    "url": "https://cocoindex.io"
+  },
+  "license": "Apache-2.0",
+  "categories": [
+    "Dev Tools"
+  ],
+  "tags": [
+    "code-search",
+    "semantic-search",
+    "tree-sitter",
+    "sqlite-vec",
+    "embeddings",
+    "coding-agents",
+    "claude-code",
+    "codex",
+    "cursor",
+    "opencode"
+  ],
+  "arguments": {},
+  "installations": {
+    "uvx": {
+      "type": "uvx",
+      "command": "uvx",
+      "args": [
+        "--with",
+        "cocoindex-code[full]",
+        "cocoindex-code",
+        "serve"
+      ],
+      "package": "cocoindex-code",
+      "description": "Stdio MCP server from PyPI with the full extra, which adds sentence-transformers for the default local embedding model (about 1 GB). The first search builds the index; later searches update it incrementally. Start it at the repository root the first time: it creates the project settings in its working directory, and later starts anywhere inside the repository find them.",
+      "recommended": true
+    },
+    "cli": {
+      "type": "cli",
+      "command": "ccc",
+      "args": [
+        "mcp"
+      ],
+      "package": "cocoindex-code",
+      "description": "Stdio MCP server from the installed CLI, after `uv tool install --upgrade 'cocoindex-code[full]'`. Run `ccc init` in the repository first, then start the server there."
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Semantic code search across the codebase from a natural language query or a code snippet. Returns matching chunks with file path, language, line numbers and a similarity score; optional language and path filters, pagination, and an incremental index refresh before the query."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Find an implementation",
+      "description": "Search the codebase by meaning",
+      "prompt": "Find where authentication tokens are validated in this codebase."
+    },
+    {
+      "title": "Locate related code",
+      "description": "Search with a code snippet",
+      "prompt": "Search the codebase for code similar to this retry loop and list the files."
+    },
+    {
+      "title": "Filter by language and path",
+      "description": "Narrow a search",
+      "prompt": "Search for the database connection pool setup, Python files under src/ only."
+    }
+  ],
+  "is_official": true,
+  "docker_url": "https://hub.docker.com/r/cocoindex/cocoindex-code"
+}
