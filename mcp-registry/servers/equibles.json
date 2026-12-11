@@ -27,6 +27,13 @@
     "market-data",
     "remote-mcp"
   ],
+  "arguments": {
+    "EQUIBLES_API_KEY": {
+      "description": "Equibles API key for Bearer authentication (create a free key at https://equibles.com, 100 requests/day).",
+      "required": true,
+      "example": "YOUR_EQUIBLES_API_KEY"
+    }
+  },
   "tools": [
     {
       "name": "SearchDocuments",
@@ -66,7 +73,15 @@
       "type": "http",
       "url": "https://mcp.equibles.com/mcp",
       "recommended": true,
-      "description": "Hosted Streamable HTTP endpoint supporting OAuth 2.1 and Bearer API keys (free tier of 100 requests/day, no card required)."
+      "description": "Hosted Streamable HTTP endpoint using OAuth 2.1 sign-in in OAuth-capable MCP clients (free tier of 100 requests/day, no card required)."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://mcp.equibles.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${EQUIBLES_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP endpoint authenticating with an Equibles API key via Authorization: Bearer (free tier of 100 requests/day, no card required)."
     }
   },
   "examples": [
