@@ -30,8 +30,7 @@
   "arguments": {
     "EQUIBLES_API_KEY": {
       "description": "Equibles API key for Bearer authentication (create a free key at https://equibles.com, 100 requests/day).",
-      "required": true,
-      "example": "YOUR_EQUIBLES_API_KEY"
+      "required": true
     }
   },
   "tools": [
