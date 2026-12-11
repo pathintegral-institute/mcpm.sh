@@ -9,12 +9,13 @@ from fastmcp import FastMCP
 from fastmcp.mcp_config import MCPConfig, RemoteMCPServer, StdioMCPServer
 
 from mcpm.core.schema import CustomServerConfig, RemoteServerConfig, ServerConfig, STDIOServerConfig
+from mcpm.core.secrets import MissingSecretError, SecretResolver, get_default_resolver, resolve_server_references
 from mcpm.monitor.base import AccessMonitor, SessionTransport
 from mcpm.monitor.sqlite import SQLiteAccessMonitor
 
 # FastMCP config models are available if needed in the future
 # from .config import create_mcp_config, create_stdio_server_config, create_remote_server_config
-from .middleware import MCPMAuthMiddleware, MCPMUnifiedTrackingMiddleware
+from .middleware import MCPMAuthMiddleware, MCPMRedactionMiddleware, MCPMUnifiedTrackingMiddleware
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +28,7 @@ class MCPMProxyFactory:
         auth_enabled: bool = False,
         api_key: Optional[str] = None,
         access_monitor: Optional[AccessMonitor] = None,
+        secret_resolver: Optional[SecretResolver] = None,
     ):
         """
         Initialize the proxy factory.
@@ -35,9 +37,12 @@ class MCPMProxyFactory:
             auth_enabled: Whether authentication is enabled.
             api_key: The API key to use for authentication.
             access_monitor: Access monitor for tracking. If None, creates DuckDBMonitor.
+            secret_resolver: Resolves ${NAME} references in server env, headers and url.
+                If None, looks in the process environment, then the secrets file.
         """
         self.auth_enabled = auth_enabled
         self.api_key = api_key
+        self.secret_resolver = secret_resolver or get_default_resolver()
 
         if access_monitor is None:
             access_monitor = SQLiteAccessMonitor()
@@ -69,8 +74,17 @@ class MCPMProxyFactory:
 
         # Create FastMCP server configurations as plain dictionaries
         server_configs: Dict[str, StdioMCPServer | RemoteMCPServer] = {}
+        # Servers left out because a ${NAME} reference had no value; the others still start
+        skipped: List[str] = []
 
         for server in servers:
+            try:
+                server = resolve_server_references(server, self.secret_resolver)
+            except MissingSecretError as err:
+                logger.error(f"Skipping server '{server.name}': {err}")
+                skipped.append(server.name)
+                continue
+
             # Handle different server transport types with proper type checking
             if isinstance(server, STDIOServerConfig):
                 # STDIOServerConfig - command must be a list of strings
@@ -109,7 +123,10 @@ class MCPMProxyFactory:
 
         # Check if we have any servers to proxy after filtering
         if not server_configs:
-            raise ValueError("No supported servers to proxy (all servers were skipped or unsupported)")
+            message = "No supported servers to proxy (all servers were skipped or unsupported)"
+            if skipped:
+                message += f"; skipped because of unresolved secret references: {', '.join(skipped)}"
+            raise ValueError(message)
 
         # Create the proxy configuration dictionary directly
         proxy_config = MCPConfig(mcpServers=server_configs)
@@ -171,6 +188,10 @@ class MCPMProxyFactory:
         # Add authentication middleware (only for HTTP/network operations, not stdio)
         if self.auth_enabled and not stdio_mode and self.api_key:
             proxy.add_middleware(MCPMAuthMiddleware(self.api_key))
+
+        # Added last so it sits innermost: errors are redacted before the tracking
+        # middleware stores them and before they are returned to the client
+        proxy.add_middleware(MCPMRedactionMiddleware())
 
 
 async def create_mcpm_proxy(

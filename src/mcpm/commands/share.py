@@ -11,6 +11,7 @@ from typing import Optional
 from rich.console import Console
 from rich.panel import Panel
 
+from mcpm.core.redaction import redact
 from mcpm.core.tunnel import Tunnel
 from mcpm.fastmcp_integration.proxy import create_mcpm_proxy
 from mcpm.global_config import GlobalConfigManager
@@ -255,7 +256,7 @@ async def _share_async(server_config, server_name, port, remote_host, remote_por
     except (KeyboardInterrupt, asyncio.CancelledError):
         console.print("\n[yellow]Stopping...[/]")
     except Exception as e:
-        console.print(f"[bold red]Error: {e}[/]")
+        console.print(f"[bold red]Error: {redact(str(e))}[/]")
         logger.exception("Detailed error information")
     finally:
         if tunnel:
