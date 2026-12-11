@@ -32,6 +32,24 @@ config:
 
 **Note**: CustomServerConfig is used for parsing non-standard MCP configs from client configuration files (like Claude Desktop, Goose, etc.) and is **not processed by MCPM's proxy system**. These are client-specific configurations that don't go through the proxy.
 
+## Secret References
+
+Write `${NAME}` instead of a literal API key or token, so `servers.json` never holds the secret itself. MCPM resolves the references each time it starts a server through its proxy (`mcpm run`, `mcpm profile run`, `mcpm share`, `mcpm profile share`, `mcpm inspect`).
+
+- **Where references work**: stdio `env` values, the remote `url`, and string values in remote `headers`. Other fields, including `command` and `args`, are passed through unchanged. A reference can be the whole value or part of it, as in `Bearer ${TOKEN}`.
+- **Lookup order**: the environment of the `mcpm` process first, then the secrets file. An environment variable set to an empty string counts as unset.
+- **Secrets file**: `~/.config/mcpm/secrets.env` by default; set `MCPM_SECRETS_FILE` to use another path. Write one `NAME=value` per line. Blank lines, `#` comments, an optional `export ` prefix and one pair of surrounding quotes are allowed; values are otherwise taken literally. Make it readable only by you with `chmod 600 ~/.config/mcpm/secrets.env` (MCPM warns when other users can read it).
+- **Literal `${`**: write `$${` to keep a literal `${` in a value. Names must match `[A-Za-z_][A-Za-z0-9_]*`; anything else, such as `${foo bar}`, is left as written.
+- **Missing values**: a server with a reference that cannot be resolved is skipped, and the error names the missing variables (never any values). The other servers in the profile still start; if no server is left, the command fails.
+- **Redaction**: resolved values of 8 characters or more are replaced with `***` in everything the MCPM process logs (including fastmcp's and uvicorn's logs), in its error messages, in errors the proxy returns to MCP clients, and in the access log.
+- **Limitation**: output written by the server processes themselves is not redacted.
+
+```bash
+# ~/.config/mcpm/secrets.env
+MY_API_KEY=your-api-key
+export TOKEN="your-token"
+```
+
 ## Example: Mixed Profile
 
 You can create a profile that combines servers with different transports:

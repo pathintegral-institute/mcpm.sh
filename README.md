@@ -108,6 +108,16 @@ mcpm share SERVER_NAME        # Share a server through secure tunnel for remote 
 mcpm usage                    # Display comprehensive analytics and usage data
 ```
 
+### 🔐 Secret references
+
+Keep API keys out of `servers.json` by writing `${NAME}` in stdio `env` values or in a remote server's `url` and `headers`:
+
+```bash
+mcpm edit myserver --env 'API_KEY=${MY_API_KEY}' --force
+```
+
+When MCPM starts the server, it looks up `MY_API_KEY` in its own environment first, then in `~/.config/mcpm/secrets.env` (one `NAME=value` per line; run `chmod 600` on it; set `MCPM_SECRETS_FILE` to use another path). A server whose references cannot be resolved is skipped, with an error that names the missing variables. Resolved values are replaced with `***` in MCPM's logs and in errors returned to MCP clients, but output from the server processes themselves is not. Write `$${` for a literal `${`. See [Secret References](examples/proxy_transport_types.md#secret-references) for details.
+
 ### 📂 Profile Management
 
 Profiles are virtual tags that organize servers into logical groups for different workflows:
@@ -263,6 +273,7 @@ mcpm profile run [PROFILE_NAME] --http --host 0.0.0.0 --port 8080
 # Server management
 mcpm new myserver --type stdio --command "python -m server" --force
 mcpm edit myserver --env "API_KEY=secret" --force
+mcpm edit myserver --env 'API_KEY=${MY_API_KEY}' --force   # Resolved at runtime, see Secret references
 
 # Profile management  
 mcpm profile edit web-dev --add-server myserver --force
