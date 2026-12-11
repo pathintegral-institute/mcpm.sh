@@ -1,7 +1,7 @@
 {
   "name": "cocomem",
   "display_name": "cocomem",
-  "description": "Local full-text search over Claude Code, Codex, Gemini CLI, opencode and Cursor session logs: SQLite FTS5 over the logs already on disk, nothing uploaded. CLI and stdio MCP server.",
+  "description": "Local full-text search over Claude Code, Codex, Gemini CLI, opencode and Cursor session logs: SQLite FTS5 over the logs already on disk, nothing uploaded. CLI and stdio MCP server. Setup: uv tool install cocomem, then cocomem init once.",
   "repository": {
     "type": "git",
     "url": "https://github.com/cocoindex-io/cocomem"
