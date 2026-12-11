@@ -20,6 +20,24 @@ from mcpm.clients.managers.windsurf import WindsurfManager
 from mcpm.utils.config import ConfigManager
 
 
+@pytest.fixture(autouse=True)
+def _reset_secret_state():
+    """Keep registered secret values, the cached resolver and the redacting log record
+    factory (installed when a secret is registered) from leaking between tests."""
+    import logging
+
+    from mcpm.core.redaction import clear_registered_secrets
+    from mcpm.core.secrets import reset_default_resolver
+
+    saved_factory = logging.getLogRecordFactory()
+    clear_registered_secrets()
+    reset_default_resolver()
+    yield
+    clear_registered_secrets()
+    reset_default_resolver()
+    logging.setLogRecordFactory(saved_factory)
+
+
 @pytest.fixture
 def temp_config_file():
     """Create a temporary Windsurf config file for testing"""

@@ -9,7 +9,9 @@ from typing import Any
 
 import mcp.types as mt
 from fastmcp.server.middleware import CallNext, Middleware, MiddlewareContext
+from mcp import McpError
 
+from mcpm.core.redaction import redact
 from mcpm.monitor.base import AccessEventType, AccessMonitor, SessionSource, SessionTransport
 
 # MCPMMonitoringMiddleware removed - functionality moved to MCPMUnifiedTrackingMiddleware
@@ -531,3 +533,44 @@ class MCPMUnifiedTrackingMiddleware(Middleware):
 
         # Everything else is public internet
         return "public_internet"
+
+
+class MCPMRedactionMiddleware(Middleware):
+    """Replace resolved secret values in errors before they leave the proxy.
+
+    HTTP client errors quote the full request URL, so a secret in a remote server's query
+    string would otherwise be returned to the MCP client and written to the access log by
+    MCPMUnifiedTrackingMiddleware. Add this middleware after the tracking middleware so it
+    runs closer to the handler and the tracker records the redacted error.
+    """
+
+    async def on_message(self, context, call_next):
+        try:
+            return await call_next(context)
+        except Exception as error:
+            redacted = _redact_exception(error)
+            if redacted is error:
+                raise
+            # Drop the original from the chain so no later traceback prints it
+            raise redacted from None
+
+
+def _redact_exception(error: Exception) -> Exception:
+    """Return error itself if it holds no registered value, otherwise an equivalent error without them."""
+    if isinstance(error, McpError):
+        message = redact(error.error.message)
+        data = "" if error.error.data is None else repr(error.error.data)
+        if message == error.error.message and redact(data) == data and redact(str(error)) == str(error):
+            return error
+        # Keep the JSON-RPC error code; drop the optional data, which may repeat the value
+        return McpError(mt.ErrorData(code=error.error.code, message=message))
+
+    text = str(error)
+    redacted_text = redact(text)
+    if redacted_text == text:
+        return error
+    try:
+        return type(error)(redacted_text)
+    except Exception:
+        # Exception types that need more than a message, such as httpx.HTTPStatusError
+        return RuntimeError(redacted_text)

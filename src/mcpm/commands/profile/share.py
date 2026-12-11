@@ -7,6 +7,7 @@ import secrets
 from rich.console import Console
 from rich.panel import Panel
 
+from mcpm.core.redaction import redact
 from mcpm.core.tunnel import Tunnel
 from mcpm.fastmcp_integration.proxy import create_mcpm_proxy
 from mcpm.profile.profile_config import ProfileConfigManager
@@ -166,7 +167,7 @@ async def share_profile_fastmcp(profile_servers, profile_name, port, address, ht
         console.print("\n[yellow]Stopping...[/]")
         return 130
     except Exception as e:
-        console.print(f"[red]Error: {e}[/]")
+        console.print(f"[red]Error: {redact(str(e))}[/]")
         logger.exception("Detailed error information")
         return 1
 
