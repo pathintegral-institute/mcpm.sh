@@ -1,0 +1,84 @@
+{
+  "name": "equibles",
+  "display_name": "Equibles",
+  "description": "US and global stock market and financial data MCP server with 130 tools: SEC filings, XBRL financial statements, earnings call transcripts, 13F institutional holdings, insider and congressional trades, options chains, live quotes, short interest, macroeconomic indicators, and account portfolio and watchlist tracking. Free tier of 100 requests/day.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/daniel3303/stock-market-mcp-server"
+  },
+  "homepage": "https://equibles.com",
+  "author": {
+    "name": "Equibles",
+    "url": "https://equibles.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "finance",
+    "stocks",
+    "sec-filings",
+    "earnings-transcripts",
+    "13f",
+    "insider-trading",
+    "options",
+    "market-data",
+    "remote-mcp"
+  ],
+  "tools": [
+    {
+      "name": "SearchDocuments",
+      "description": "Search SEC filings and earnings call transcripts across US public companies or within a single ticker."
+    },
+    {
+      "name": "GetFinancialStatement",
+      "description": "Retrieve standardized XBRL income statements, balance sheets, and cash flow statements by fiscal year and period."
+    },
+    {
+      "name": "GetEarningsCallTranscript",
+      "description": "Fetch full speaker-attributed earnings call transcripts by ticker, fiscal year, and quarter."
+    },
+    {
+      "name": "GetTopHolders",
+      "description": "List institutional 13F holders and position changes for a stock."
+    },
+    {
+      "name": "GetInsiderTransactions",
+      "description": "Query Form 4 and Form 5 insider purchases and sales for a public company."
+    },
+    {
+      "name": "GetStockPrices",
+      "description": "Retrieve daily historical OHLCV price bars for stocks and ETFs."
+    },
+    {
+      "name": "ScreenStocks",
+      "description": "Filter equities across valuation, fundamentals, short interest, and institutional ownership rules."
+    },
+    {
+      "name": "GetOptionChain",
+      "description": "Fetch option chain strikes, open interest, volume, and implied volatility by expiration."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.equibles.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint supporting OAuth 2.1 and Bearer API keys (free tier of 100 requests/day, no card required)."
+    }
+  },
+  "examples": [
+    {
+      "title": "Compare quarterly revenue and operating margins",
+      "description": "Pull XBRL income statement figures across fiscal quarters with filing dates",
+      "prompt": "Use Equibles to compare NVDA and AMD quarterly revenue and operating income over the last four fiscal quarters, citing each 10-Q or 10-K filing date."
+    },
+    {
+      "title": "Read management commentary from the latest earnings call",
+      "description": "Retrieve speaker turns and Q&A exchanges from a recent earnings call transcript",
+      "prompt": "Fetch the latest Broadcom (AVGO) earnings call transcript on Equibles and summarize management commentary on AI semiconductor backlog in Q&A."
+    }
+  ]
+}
