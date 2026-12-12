@@ -1,0 +1,75 @@
+{
+  "name": "property-how-much",
+  "display_name": "Property How Much",
+  "description": "Sale prices of Singapore private condos and executive condos, from URA's caveat records. Five read-only tools search, price, compare and analyze condos, stations, planning areas and districts. Hosted remote server: sign in through your MCP client (OAuth). A free account gets 12 lookups; Lite and Premium have no limit.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/how-much-issit/property-how-much-mcp"
+  },
+  "homepage": "https://www.propertyhowmuch.sg/mcp",
+  "author": {
+    "name": "Property How Much",
+    "email": "hello@propertyhowmuch.sg",
+    "url": "https://www.propertyhowmuch.sg/mcp"
+  },
+  "license": "MIT (client config and plugins; the server is hosted)",
+  "categories": [
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "real-estate",
+    "singapore",
+    "condo",
+    "property-prices",
+    "ura"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.propertyhowmuch.sg/mcp",
+      "description": "Hosted Streamable HTTP server. Your MCP client opens a one-time sign-in (OAuth 2.1, dynamic client registration); no API key is needed.",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Find a Singapore condo or EC by name, or a set of them in words (near an MRT station, in a planning area or postal district, freehold, EC), or the choices for a place name, each with an id."
+    },
+    {
+      "name": "get",
+      "description": "Sale prices of one id from search: a condo's median price and $psf by bedroom count, $psf by year and resale record, or a place's summary and its condos."
+    },
+    {
+      "name": "compare",
+      "description": "Two condos, or two groups (stations, planning places, districts, TOP years or lists), side by side."
+    },
+    {
+      "name": "analyze",
+      "description": "Any set of condos and ECs, filtered and ranked by $psf, price, profit, annualized return, loss share or sales, or summed up by area, station, year bought or sold, years held or bedrooms."
+    },
+    {
+      "name": "history",
+      "description": "Every recorded sale of one unit (block and unit number), with the profit or loss between its sales. Needs the Premium plan."
+    }
+  ],
+  "examples": [
+    {
+      "title": "One condo's prices",
+      "description": "The recent prices of one condo",
+      "prompt": "What did units at The Petals sell for in the last 12 months?"
+    },
+    {
+      "title": "Compare two condos",
+      "description": "Two condos side by side",
+      "prompt": "Compare the $psf of Clavon and The Petals."
+    },
+    {
+      "title": "A set near a station",
+      "description": "Rank the condos near an MRT station",
+      "prompt": "Which freehold condos near Bukit Batok MRT have the lowest $psf?"
+    }
+  ],
+  "is_official": true
+}
