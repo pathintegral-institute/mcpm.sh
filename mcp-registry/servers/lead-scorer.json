@@ -1,0 +1,35 @@
+{
+  "name": "lead-scorer",
+  "display_name": "Lead Scorer MCP",
+  "description": "Connects an AI agent to a shared B2B marketing and sales workspace. Monitor posts and comments, schedule approved LinkedIn content, qualify prospects, prepare outreach, and track opportunities through closing. Some enrichment tools consume credits.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nymphar-ai/lead-scorer-plugin"
+  },
+  "homepage": "https://lead-scorer.com/mcp-server",
+  "author": {
+    "name": "NYMPHAR.AI",
+    "url": "https://lead-scorer.com/"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Professional Apps",
+    "Productivity"
+  ],
+  "tags": [
+    "marketing",
+    "sales",
+    "crm",
+    "linkedin",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.lead-scorer.com/mcp",
+      "description": "Hosted Streamable HTTP. Add the endpoint to an OAuth-capable MCP client and sign in to a Lead Scorer workspace. Setup guide: https://lead-scorer.com/docs/mcp",
+      "recommended": true
+    }
+  },
+  "is_official": true
+}
