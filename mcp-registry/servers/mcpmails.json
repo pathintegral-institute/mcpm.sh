@@ -1,0 +1,103 @@
+{
+  "name": "mcpmails",
+  "display_name": "MCPMails",
+  "description": "Remote Streamable HTTP MCP server (85+ tools) for sending real physical USPS mail (4x6/6x9 photo postcards from $1.49, First-Class letters from $1.87, USPS Certified Mail + Electronic Return Receipt $12.99, MICR checks, bulk CSV, EDDM street drops) and managing bare-metal custom-domain email fleets with Stripe Checkout or HTTP x402 Base Mainnet USDC.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlicLabs/mcpmails-mcp"
+  },
+  "homepage": "https://mcpmails.com",
+  "author": {
+    "name": "MCPMails",
+    "url": "https://mcpmails.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Messaging",
+    "Web Services"
+  ],
+  "tags": [
+    "physical-mail",
+    "usps",
+    "postcards",
+    "certified-mail",
+    "eddm",
+    "email",
+    "x402",
+    "remote-mcp"
+  ],
+  "arguments": {
+    "MCPMAILS_API_KEY": {
+      "description": "MCPMails Bearer API key (or free 1-click 24h mcm_sbx_ sandbox key from https://mcpmails.com/docs#mcp-sandbox) for full workspace operations, sending, Certified Mail, EDDM, and managed email fleets. Never commit your key; not required for the zero-auth http method.",
+      "required": false,
+      "example": "mcm_your_agent_key_here"
+    }
+  },
+  "tools": [
+    {
+      "name": "physical_list_products",
+      "description": "List physical USPS mail SKUs (4x6 and 6x9 postcards, First-Class letters, Certified Mail with Electronic Return Receipt, checks, EDDM) with live all-in pricing."
+    },
+    {
+      "name": "physical_estimate_postage",
+      "description": "Estimate exact USPS postage and print totals for postcards, letters, Certified Mail, or bulk batches."
+    },
+    {
+      "name": "physical_verify_address",
+      "description": "Validate and standardize U.S. postal addresses via USPS CASS/DPV verification."
+    },
+    {
+      "name": "physical_create_postcard",
+      "description": "Create and proof a 4x6 or 6x9 full-bleed USPS photo postcard."
+    },
+    {
+      "name": "physical_create_letter",
+      "description": "Create and proof a First-Class or USPS Certified Mail letter with Electronic Return Receipt."
+    },
+    {
+      "name": "physical_lookup_eddm_routes",
+      "description": "Search USPS Every Door Direct Mail (EDDM) carrier routes by ZIP code with household and demographic counts."
+    },
+    {
+      "name": "physical_create_crypto_payment",
+      "description": "Generate an HTTP x402 Base Mainnet USDC payment intent for autonomous physical mail settlement."
+    },
+    {
+      "name": "physical_create_qr_landing",
+      "description": "Generate a tracked QR landing page for physical direct mail attribution and scan monitoring."
+    },
+    {
+      "name": "managed_provision_domain",
+      "description": "Provision a bare-metal custom-domain email workspace with DNS records and deliverability monitoring."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcpmails.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Zero-auth for read-only physical quotes, USPS EDDM carrier routes, and $5 agent vouchers."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://mcpmails.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCPMAILS_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP with Bearer authentication (workspace API key or free 1-click 24h mcm_sbx_ sandbox key from https://mcpmails.com/docs#mcp-sandbox) for full workspace operations, sending, Certified Mail, EDDM, and managed email fleets."
+    }
+  },
+  "examples": [
+    {
+      "title": "Estimate USPS postcard or Certified Mail pricing",
+      "description": "Check live all-in pricing for USPS postcards, First-Class letters, and Certified Mail without authentication",
+      "prompt": "Use MCPMails to list physical mail products and estimate the cost of sending a 6x9 postcard and a USPS Certified Mail letter with Electronic Return Receipt."
+    },
+    {
+      "title": "Look up USPS EDDM carrier routes",
+      "description": "Search neighborhood carrier routes by ZIP code for Every Door Direct Mail drops",
+      "prompt": "Use MCPMails to look up USPS EDDM carrier routes in ZIP code 94107 and summarize residential delivery counts."
+    }
+  ],
+  "is_official": true
+}
