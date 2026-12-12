@@ -1,0 +1,156 @@
+{
+  "name": "domainsense",
+  "display_name": "DomainSense",
+  "description": "Zero-auth remote Streamable HTTP MCP server for live IANA RDAP and Cloudflare DoH (NS, A, AAAA, MX, TXT, CAA) domain lookups, side-by-side comparison of up to 4 domains, 1,435+ delegated IANA TLDs, Verisign DNIB quarterly global market pulse data, and programmatic Stripe Checkout for Concierge Domain Acquisition ($149 one-time) or Pro Monitoring ($19/mo).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlicLabs/domainsense-mcp"
+  },
+  "homepage": "https://domainsense.org",
+  "author": {
+    "name": "DomainSense",
+    "email": "jack@domainsense.org",
+    "url": "https://domainsense.org"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Dev Tools"
+  ],
+  "tags": [
+    "domains",
+    "rdap",
+    "dns",
+    "tld",
+    "iana",
+    "domain-lookup",
+    "domain-acquisition",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://domainsense.org/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Free, zero authentication required."
+    }
+  },
+  "tools": [
+    {
+      "name": "domainsense_lookup_domain",
+      "description": "Look up any domain name live via authoritative IANA RDAP, Cloudflare DNS-over-HTTPS (NS, A, AAAA, MX, TXT, CAA), HTTPS probing, retained change-ledger history, and factual registration/acquisition status."
+    },
+    {
+      "name": "domainsense_compare_domains",
+      "description": "Run parallel live RDAP, DNS, nameserver, mail, DNSSEC, HTTPS, and acquisition-status checks for 1 to 4 candidate domains side by side."
+    },
+    {
+      "name": "domainsense_search_tlds",
+      "description": "Search and filter every delegated top-level domain in the live IANA DNS root zone (1,435+ extensions) by substring, category, or HTTPS RDAP availability."
+    },
+    {
+      "name": "domainsense_get_tld_info",
+      "description": "Retrieve the authoritative IANA root-zone classification, ASCII label length, dataset version, and HTTPS RDAP bootstrap URLs for a single top-level domain."
+    },
+    {
+      "name": "domainsense_market_pulse",
+      "description": "Retrieve source-linked Verisign Domain Name Industry Brief (DNIB) quarterly registration figures, category shares, renewal rates, YoY/QoQ growth, and top-10 TLD rankings."
+    },
+    {
+      "name": "domainsense_list_plans",
+      "description": "Return structured USD pricing, deliverables, escrow terms, and checkout instructions for Pro Intelligence ($19/mo), Concierge Domain Acquisition ($149 one-time), and Agency Desk ($99/mo)."
+    },
+    {
+      "name": "domainsense_create_checkout",
+      "description": "Create a live, pre-filled Stripe Checkout URL for Concierge Domain Acquisition ($149 one-time), Pro Intelligence ($19/mo), or Agency Desk ($99/mo) when the user explicitly wants to check out."
+    },
+    {
+      "name": "domainsense_check_order_status",
+      "description": "Verify a DomainSense Stripe Checkout session_id live against Stripe and return paid status, DS-XXXXXXXX order reference, amount, and recorded target domain/budget brief."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "domainsense://llms",
+      "name": "DomainSense llms.txt Agent Guide",
+      "description": "When-to-use guide, MCP tool index, REST endpoints, pricing, and checkout protocol.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "domainsense://plans",
+      "name": "DomainSense Plans & Pricing JSON",
+      "description": "Live USD pricing, deliverables, and risk-reversal terms for Pro, Concierge Acquisition, and Agency Desk.",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "domainsense://market-pulse",
+      "name": "Global Domain Market Pulse (DNIB)",
+      "description": "Source-linked quarterly registration counts, category shares, and renewal rates.",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "domainsense://skill",
+      "name": "DomainSense Agent Skill (SKILL.md)",
+      "description": "Installable Agent Skill markdown instructions for Claude Code, Codex, Cursor, OpenClaw, and Antigravity.",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "evaluate-domain-acquisition",
+      "description": "Inspect a taken domain via RDAP/DNS/HTTPS, assess whether it is parked or active, and prepare a DomainSense concierge acquisition checkout if the user wants to buy it.",
+      "arguments": [
+        {
+          "name": "domain",
+          "description": "Target domain name to evaluate (e.g., brand.ai)",
+          "required": true
+        },
+        {
+          "name": "budget_ceiling",
+          "description": "Optional max purchase budget in USD",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "compare-brand-domains",
+      "description": "Compare up to 4 candidate brand domains side by side across registration status, registrar, age, DNSSEC, HTTPS, and acquirability.",
+      "arguments": [
+        {
+          "name": "domains",
+          "description": "Comma-separated list of up to 4 domains",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "choose-tld-extension",
+      "description": "Research an extension in the IANA TLD Atlas, check RDAP support, and evaluate market registration context.",
+      "arguments": [
+        {
+          "name": "tld",
+          "description": "Top-level domain to research (e.g., ai, org, app, dev)",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "title": "Inspect live RDAP and DNS records",
+      "description": "Check authoritative registration status, registrar, DNSSEC, and DNS records for a domain",
+      "prompt": "Look up openai.ai with DomainSense and summarize its registrar, nameservers, MX records, and HTTPS status."
+    },
+    {
+      "title": "Compare candidate brand domains",
+      "description": "Evaluate up to 4 candidate domains side by side",
+      "prompt": "Compare acme.ai, acme.dev, and acme.org side by side across registration status, age, and live hosting."
+    },
+    {
+      "title": "Search IANA TLDs and market data",
+      "description": "Filter delegated IANA extensions and inspect global domain registration trends",
+      "prompt": "Find IANA delegated TLDs matching 'ai' with HTTPS RDAP support and show the latest Verisign DNIB market pulse."
+    }
+  ],
+  "is_official": true
+}
