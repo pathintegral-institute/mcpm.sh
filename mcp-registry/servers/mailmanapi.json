@@ -1,0 +1,102 @@
+{
+  "name": "mailmanapi",
+  "display_name": "MailmanAPI",
+  "description": "Send real US mail from an MCP client: letters, USPS Certified Mail and postcards. Quote a piece, verify an address, draft from text or a PDF, then a person reviews the preview and price and approves and pays on a private link. An account owner can instead let a key approve within a spending cap. Tracking and status come back through the same tools.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mailmanapi/mailmanapi-js"
+  },
+  "homepage": "https://mailmanapi.com/",
+  "author": {
+    "name": "MailmanAPI"
+  },
+  "license": "MIT",
+  "categories": [
+    "Messaging",
+    "Web Services"
+  ],
+  "tags": [
+    "postal mail",
+    "certified mail",
+    "usps",
+    "human approval",
+    "remote"
+  ],
+  "arguments": {
+    "MAILMANAPI_KEY": {
+      "description": "Optional API key from mailmanapi.com/account. Without one you can quote and draft, and a person approves and pays on the draft's link.",
+      "required": false,
+      "example": "mm_test_..."
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mailmanapi.com/mcp",
+      "description": "Hosted streamable-HTTP server. No sign-in needed to quote and draft.",
+      "recommended": true
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mailmanapi",
+        "mcp"
+      ],
+      "env": {
+        "MAILMANAPI_KEY": "${MAILMANAPI_KEY}"
+      },
+      "description": "Local stdio bridge to the hosted server, from the mailmanapi npm package."
+    }
+  },
+  "tools": [
+    {
+      "name": "list_mail_types",
+      "description": "Services and what each includes: First-Class, Certified, Certified with electronic return receipt, Priority, Priority Express letters, and postcards"
+    },
+    {
+      "name": "quote_mail",
+      "description": "Price a piece by service and page count"
+    },
+    {
+      "name": "verify_address",
+      "description": "Check a US address and say in plain words what to fix"
+    },
+    {
+      "name": "send_mail",
+      "description": "Draft a letter or postcard from text or a PDF and return the preview, price and approval link"
+    },
+    {
+      "name": "approve_mail",
+      "description": "Approve a draft from prepaid balance, for keys whose owner enabled auto-send with a cap"
+    },
+    {
+      "name": "bundle_approvals",
+      "description": "One approval link for several drafts"
+    },
+    {
+      "name": "get_mail",
+      "description": "Status, timeline and tracking for a piece"
+    },
+    {
+      "name": "list_mail",
+      "description": "Pieces on the account, or only those changed since a time"
+    },
+    {
+      "name": "cancel_mail",
+      "description": "Cancel a piece before it prints"
+    },
+    {
+      "name": "get_balance",
+      "description": "Prepaid balance on the account"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Send a Certified letter",
+      "description": "Draft a USPS Certified Mail letter and get the preview, price and approval link",
+      "prompt": "Send this letter by Certified Mail with an electronic return receipt to the address below, and show me the preview, price and approval link."
+    }
+  ]
+}
