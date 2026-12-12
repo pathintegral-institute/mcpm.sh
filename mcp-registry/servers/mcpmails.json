@@ -26,6 +26,13 @@
     "x402",
     "remote-mcp"
   ],
+  "arguments": {
+    "MCPMAILS_API_KEY": {
+      "description": "MCPMails Bearer API key (or free 1-click 24h mcm_sbx_ sandbox key from https://mcpmails.com/docs#mcp-sandbox) for full workspace operations, sending, Certified Mail, EDDM, and managed email fleets. Never commit your key; not required for the zero-auth http method.",
+      "required": false,
+      "example": "mcm_your_agent_key_here"
+    }
+  },
   "tools": [
     {
       "name": "physical_list_products",
@@ -69,7 +76,15 @@
       "type": "http",
       "url": "https://mcpmails.com/mcp",
       "recommended": true,
-      "description": "Hosted Streamable HTTP MCP endpoint. Zero-auth for quotes, USPS carrier routes, and $5 agent vouchers; Bearer key (or free 1-click sandbox at https://mcpmails.com/docs#mcp-sandbox) for full workspace operations."
+      "description": "Hosted Streamable HTTP endpoint. Zero-auth for read-only physical quotes, USPS EDDM carrier routes, and $5 agent vouchers."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://mcpmails.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MCPMAILS_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP with Bearer authentication (workspace API key or free 1-click 24h mcm_sbx_ sandbox key from https://mcpmails.com/docs#mcp-sandbox) for full workspace operations, sending, Certified Mail, EDDM, and managed email fleets."
     }
   },
   "examples": [
