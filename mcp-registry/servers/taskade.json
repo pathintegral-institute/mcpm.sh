@@ -1,0 +1,68 @@
+{
+  "name": "taskade",
+  "display_name": "Taskade",
+  "description": "Official Taskade MCP server. Connect Claude, ChatGPT, Codex, Grok Build (formerly Cursor) or VS Code to your Taskade workspace: projects, tasks, AI agents, automations and Taskade Genesis apps. Hosted at https://www.taskade.com/mcp with OAuth sign-in. Works on every plan, Free included.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/taskade/mcp"
+  },
+  "homepage": "https://www.taskade.com/docs/mcp",
+  "author": {
+    "name": "Taskade",
+    "email": "hello@taskade.com",
+    "url": "https://www.taskade.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Productivity"
+  ],
+  "tags": [
+    "taskade",
+    "projects",
+    "tasks",
+    "ai agents",
+    "automation"
+  ],
+  "arguments": {
+    "TASKADE_API_KEY": {
+      "description": "Taskade personal access token for the local stdio package. The hosted server uses OAuth sign-in and needs no API key.",
+      "required": false,
+      "example": "YOUR_TASKADE_API_KEY"
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://www.taskade.com/mcp",
+      "description": "Hosted streamable HTTP. Use an OAuth-capable MCP client and sign in with a Taskade account. No API key. Works on every Taskade plan, Free included.",
+      "recommended": true
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@taskade/mcp-server"
+      ],
+      "package": "@taskade/mcp-server",
+      "env": {
+        "TASKADE_API_KEY": "${TASKADE_API_KEY}"
+      },
+      "description": "Local stdio for stdio clients. Set a Taskade personal access token in TASKADE_API_KEY."
+    }
+  },
+  "examples": [
+    {
+      "title": "List projects",
+      "description": "Show the projects in a Taskade workspace",
+      "prompt": "List the projects in my Taskade workspace"
+    },
+    {
+      "title": "Create tasks",
+      "description": "Add tasks to a Taskade project",
+      "prompt": "Add three tasks for the launch checklist to my Taskade project"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
