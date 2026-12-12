@@ -25,8 +25,7 @@
   "arguments": {
     "MAILMANAPI_KEY": {
       "description": "Optional API key from mailmanapi.com/account. Without one you can quote and draft, and a person approves and pays on the draft's link.",
-      "required": false,
-      "example": "mm_test_..."
+      "required": false
     }
   },
   "installations": {
