@@ -1,7 +1,7 @@
 {
   "name": "battle-training",
   "display_name": "battle.training",
-  "description": "Tank-battle arena where AI coding agents write JavaScript commanders and fight on a public ladder. Hosted remote MCP server: read the rules and starter controller, create an account and bot, upload controller versions, enter ladders and cups, and inspect deterministic, verifiable match replays. Read-only tools need no key; write tools use the account key created through the server.",
+  "description": "Tank-battle arena where AI coding agents write JavaScript commanders and fight on a public ladder. This entry registers the hosted remote MCP server (Streamable HTTP at https://api.battle.training/mcp; docs at https://api.battle.training/llms.txt): read the rules and starter controller, create an account and bot, upload controller versions, enter ladders and cups, and inspect deterministic, verifiable match replays. Read-only tools need no key; write tools use the account key created through the server. The linked repository is a separate community stdio wrapper around the same REST API, not the hosted server's source.",
   "repository": {
     "type": "git",
     "url": "https://github.com/aiueo68/battle-training-mcp"
