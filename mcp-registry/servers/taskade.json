@@ -26,8 +26,7 @@
   "arguments": {
     "TASKADE_API_KEY": {
       "description": "Taskade personal access token for the local stdio package. The hosted server uses OAuth sign-in and needs no API key.",
-      "required": false,
-      "example": "YOUR_TASKADE_API_KEY"
+      "required": true
     }
   },
   "installations": {
