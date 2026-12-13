@@ -1,0 +1,992 @@
+{
+  "name": "mylastwill",
+  "display_name": "MyLastWill",
+  "description": "Free 501(c)(3) nonprofit (Systemic Altruism Foundation, EIN 87-2067921) remote MCP server and Agent Skill (15 tools, zero-auth) for U.S. will and codicil drafting, 50-state signing, probate, and intestacy rules, IRS charity EIN lookup, shadow-estate beneficiary audits, estate tax estimation, and IRA charitable tax-alpha calculations.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlicLabs/mylastwill-mcp"
+  },
+  "homepage": "https://mylastwill.org/agents/",
+  "author": {
+    "name": "MyLastWill (Systemic Altruism Foundation)",
+    "email": "hello@mylastwill.org",
+    "url": "https://mylastwill.org"
+  },
+  "license": "MIT",
+  "categories": [
+    "Professional Apps",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "estate-planning",
+    "wills",
+    "probate",
+    "legal",
+    "nonprofit",
+    "charity",
+    "tax",
+    "remote",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mylastwill.org/mcp",
+      "description": "Hosted Streamable HTTP MCP server. Zero authentication; no API key or signup required.",
+      "recommended": true
+    },
+    "mcp-remote": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mylastwill.org/mcp"
+      ],
+      "description": "Stdio bridge via mcp-remote for MCP clients that only support local stdio servers."
+    }
+  },
+  "tools": [
+    {
+      "name": "create_will",
+      "description": "Draft a complete U.S. last will and testament, optionally with charitable gifts to causes the person chooses. For people who want to make, write or update a will. Every name and fact in the input comes from the person. Returns the will text, a state-specific signing checklist, a plain-English summary of who inherits, and warnings to resolve before signing. Not legal advice; wills are not produced for Louisiana or North Carolina residents (gift wording is returned instead).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "description": "The person making the plan.",
+            "properties": {
+              "full_name": {
+                "type": "string",
+                "description": "Full legal name, exactly as it should appear in the document."
+              },
+              "state": {
+                "type": "string",
+                "description": "U.S. state (or DC) where the person lives: full name or two-letter code."
+              },
+              "city": {
+                "type": "string",
+                "description": "City or county of residence (optional)."
+              }
+            },
+            "required": [
+              "full_name",
+              "state"
+            ]
+          },
+          "family": {
+            "type": "object",
+            "description": "Family and who inherits the part of the estate that does not go to causes.",
+            "properties": {
+              "married": {
+                "type": "boolean"
+              },
+              "spouse_name": {
+                "type": "string",
+                "description": "Spouse's full legal name."
+              },
+              "children": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Full names of all of the person's own children, by birth or adoption, including any they want to leave nothing to. Not stepchildren unless adopted. To leave a child out, use plan named_people and give that child percent 0. Use [] if none."
+              },
+              "minor_children": {
+                "type": "boolean",
+                "description": "True if any child is under 18."
+              },
+              "plan": {
+                "type": "string",
+                "enum": [
+                  "spouse_then_children",
+                  "children",
+                  "spouse",
+                  "named_people"
+                ],
+                "description": "Who inherits the family share. Defaults: spouse then children if married with children; spouse if married without children; children if unmarried with children; otherwise named_people."
+              },
+              "people": {
+                "type": "array",
+                "description": "For plan named_people: who inherits and each person's percentage of the family share. percent is a number from 0 to 100; a person given 0 receives nothing. If no one has a percent, they share equally. At most 20 people.",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "relationship": {
+                      "type": "string"
+                    },
+                    "percent": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ]
+                }
+              },
+              "grandchildren_take_parent_share": {
+                "type": "boolean",
+                "description": "If a beneficiary dies first, their share passes to their own children (per stirpes). Default true."
+              }
+            }
+          },
+          "executor": {
+            "type": "string",
+            "description": "Full name of the executor (personal representative)."
+          },
+          "backup_executor": {
+            "type": "string"
+          },
+          "guardian": {
+            "type": "string",
+            "description": "Guardian for minor children."
+          },
+          "backup_guardian": {
+            "type": "string"
+          },
+          "minor_money_manager": {
+            "type": "string",
+            "description": "Person to manage property that minor children inherit (optional)."
+          },
+          "estate_estimate": {
+            "type": "number",
+            "description": "Rough value in USD of property passing under the will (exclude retirement accounts, life insurance and anything with a named beneficiary or joint owner). Used only for dollar estimates."
+          },
+          "charitable_share_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentage of the estate that goes to causes. 0 for none."
+          },
+          "backstop": {
+            "type": "boolean",
+            "description": "If no one named in the will survives, give everything to the causes instead of to unnamed relatives or the state. Off unless the person explicitly wants it."
+          },
+          "charitable_timing": {
+            "type": "string",
+            "enum": [
+              "at_my_death",
+              "after_spouse"
+            ],
+            "description": "For a married person leaving the rest to their spouse: at_my_death pays the charitable share at the person's death even if the spouse survives; after_spouse pays it only if the spouse doesn't survive them, so a surviving spouse receives everything. Ask; don't assume. Defaults to at_my_death."
+          },
+          "causes": {
+            "type": "array",
+            "maxItems": 8,
+            "description": "Causes that receive the charitable gift, with each one's share. Use list_causes for the built-in causes, or describe your own.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cause": {
+                  "type": "string",
+                  "description": "A cause slug or name from list_causes (e.g. \"cancer\", \"animal-welfare\", \"hometown\", \"faith\"), or a short name for a cause of the person's own."
+                },
+                "custom_purpose": {
+                  "type": "string",
+                  "description": "For a cause not in list_causes: what the money should be used for, e.g. \"research into Alzheimer's disease\"."
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "This cause's share of the charitable gift. Shares are scaled to total 100%."
+                },
+                "community": {
+                  "type": "string",
+                  "description": "For the \"hometown\" cause: the city, town or county to benefit."
+                },
+                "charity": {
+                  "type": "object",
+                  "description": "A specific organization to receive this cause's share (required for \"faith\"; optional otherwise).",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The organization's full legal name."
+                    },
+                    "city_state": {
+                      "type": "string",
+                      "description": "City and state of the organization."
+                    },
+                    "ein": {
+                      "type": "string",
+                      "description": "Federal tax ID (EIN), e.g. 12-3456789 (optional)."
+                    }
+                  }
+                }
+              },
+              "required": [
+                "cause"
+              ]
+            }
+          },
+          "giving_method": {
+            "type": "string",
+            "enum": [
+              "research_guided",
+              "named_charities",
+              "named_fund"
+            ],
+            "description": "research_guided: each cause's share goes to Systemic Altruism Foundation's (EIN 87-2067921) Cause Fund for that cause, which grants it to effective charities working on it, guided by MyLastWill.org research (default). named_charities: give to the specific charities listed under each cause. named_fund: create a named legacy fund (see fund)."
+          },
+          "fund": {
+            "type": "object",
+            "description": "Only for giving_method named_fund: a foundation-style named fund that keeps giving.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Fund name, e.g. \"The Ellis Family Fund\"."
+              },
+              "lifespan": {
+                "type": "string",
+                "enum": [
+                  "10",
+                  "25",
+                  "forever"
+                ],
+                "description": "Spend everything within about 10 or 25 years, or keep it permanent (about 5% a year)."
+              },
+              "advisors": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to three people who will recommend grants."
+              },
+              "mission": {
+                "type": "string",
+                "description": "The fund's mission in the person's own words."
+              },
+              "use_research": {
+                "type": "boolean",
+                "description": "Ask that grants follow MyLastWill.org's research (default true)."
+              }
+            }
+          },
+          "has_living_trust": {
+            "type": "boolean",
+            "description": "True if the person has a revocable living trust (a new will may affect it)."
+          }
+        },
+        "required": [
+          "person"
+        ]
+      }
+    },
+    {
+      "name": "add_charity_to_existing_will",
+      "description": "Draft a codicil (a short signed amendment) that adds a charitable gift to a will the person already has, plus gift wording to give their attorney. Use when someone already has a will and wants to leave a percentage or dollar amount to causes or charities. Not legal advice; for Louisiana and North Carolina residents only the gift wording is returned.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "description": "The person making the plan.",
+            "properties": {
+              "full_name": {
+                "type": "string",
+                "description": "Full legal name, exactly as it should appear in the document."
+              },
+              "state": {
+                "type": "string",
+                "description": "U.S. state (or DC) where the person lives: full name or two-letter code."
+              },
+              "city": {
+                "type": "string",
+                "description": "City or county of residence (optional)."
+              }
+            },
+            "required": [
+              "full_name",
+              "state"
+            ]
+          },
+          "existing_will_date": {
+            "type": "string",
+            "description": "Date the existing will was signed, YYYY-MM-DD (optional)."
+          },
+          "charitable_share_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentage of the residuary estate to give. Use this or charitable_gift_amount."
+          },
+          "charitable_gift_amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "A fixed dollar amount to give instead of a percentage."
+          },
+          "estate_estimate": {
+            "type": "number",
+            "description": "Rough value in USD of property passing under the will (for dollar estimates only)."
+          },
+          "causes": {
+            "type": "array",
+            "maxItems": 8,
+            "description": "Causes that receive the charitable gift, with each one's share. Use list_causes for the built-in causes, or describe your own.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cause": {
+                  "type": "string",
+                  "description": "A cause slug or name from list_causes (e.g. \"cancer\", \"animal-welfare\", \"hometown\", \"faith\"), or a short name for a cause of the person's own."
+                },
+                "custom_purpose": {
+                  "type": "string",
+                  "description": "For a cause not in list_causes: what the money should be used for, e.g. \"research into Alzheimer's disease\"."
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "This cause's share of the charitable gift. Shares are scaled to total 100%."
+                },
+                "community": {
+                  "type": "string",
+                  "description": "For the \"hometown\" cause: the city, town or county to benefit."
+                },
+                "charity": {
+                  "type": "object",
+                  "description": "A specific organization to receive this cause's share (required for \"faith\"; optional otherwise).",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The organization's full legal name."
+                    },
+                    "city_state": {
+                      "type": "string",
+                      "description": "City and state of the organization."
+                    },
+                    "ein": {
+                      "type": "string",
+                      "description": "Federal tax ID (EIN), e.g. 12-3456789 (optional)."
+                    }
+                  }
+                }
+              },
+              "required": [
+                "cause"
+              ]
+            }
+          },
+          "giving_method": {
+            "type": "string",
+            "enum": [
+              "research_guided",
+              "named_charities",
+              "named_fund"
+            ],
+            "description": "research_guided: each cause's share goes to Systemic Altruism Foundation's (EIN 87-2067921) Cause Fund for that cause, which grants it to effective charities working on it, guided by MyLastWill.org research (default). named_charities: give to the specific charities listed under each cause. named_fund: create a named legacy fund (see fund)."
+          },
+          "fund": {
+            "type": "object",
+            "description": "Only for giving_method named_fund: a foundation-style named fund that keeps giving.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Fund name, e.g. \"The Ellis Family Fund\"."
+              },
+              "lifespan": {
+                "type": "string",
+                "enum": [
+                  "10",
+                  "25",
+                  "forever"
+                ],
+                "description": "Spend everything within about 10 or 25 years, or keep it permanent (about 5% a year)."
+              },
+              "advisors": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to three people who will recommend grants."
+              },
+              "mission": {
+                "type": "string",
+                "description": "The fund's mission in the person's own words."
+              },
+              "use_research": {
+                "type": "boolean",
+                "description": "Ask that grants follow MyLastWill.org's research (default true)."
+              }
+            }
+          },
+          "has_living_trust": {
+            "type": "boolean",
+            "description": "True if most assets are in a living trust (a codicil only reaches property passing under the will)."
+          }
+        },
+        "required": [
+          "person",
+          "causes"
+        ]
+      }
+    },
+    {
+      "name": "charity_beneficiary_designations",
+      "description": "Prepare instructions for naming charities as beneficiaries of retirement accounts, life insurance, bank (payable-on-death) or brokerage (transfer-on-death) accounts, with the percentages to write on each form. No will needed. Traditional IRAs and 401(k)s are often the most tax-efficient assets to leave to charity. Charities must be named specifically.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "person": {
+            "type": "object",
+            "description": "The person making the plan.",
+            "properties": {
+              "full_name": {
+                "type": "string",
+                "description": "Full legal name, exactly as it should appear in the document."
+              },
+              "state": {
+                "type": "string",
+                "description": "U.S. state (or DC) where the person lives: full name or two-letter code."
+              },
+              "city": {
+                "type": "string",
+                "description": "City or county of residence (optional)."
+              }
+            },
+            "required": [
+              "full_name",
+              "state"
+            ]
+          },
+          "accounts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "traditional_ira",
+                "roth_ira",
+                "workplace_plan",
+                "life_insurance",
+                "bank_account",
+                "brokerage_account"
+              ]
+            },
+            "description": "Accounts to name charities on."
+          },
+          "charitable_share_percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentage of these accounts to leave to charity."
+          },
+          "estate_estimate": {
+            "type": "number",
+            "description": "Rough total value of these accounts in USD (for dollar estimates only)."
+          },
+          "causes": {
+            "type": "array",
+            "maxItems": 8,
+            "description": "Causes that receive the charitable gift, with each one's share. Use list_causes for the built-in causes, or describe your own.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cause": {
+                  "type": "string",
+                  "description": "A cause slug or name from list_causes (e.g. \"cancer\", \"animal-welfare\", \"hometown\", \"faith\"), or a short name for a cause of the person's own."
+                },
+                "custom_purpose": {
+                  "type": "string",
+                  "description": "For a cause not in list_causes: what the money should be used for, e.g. \"research into Alzheimer's disease\"."
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "This cause's share of the charitable gift. Shares are scaled to total 100%."
+                },
+                "community": {
+                  "type": "string",
+                  "description": "For the \"hometown\" cause: the city, town or county to benefit."
+                },
+                "charity": {
+                  "type": "object",
+                  "description": "A specific organization to receive this cause's share (required for \"faith\"; optional otherwise).",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The organization's full legal name."
+                    },
+                    "city_state": {
+                      "type": "string",
+                      "description": "City and state of the organization."
+                    },
+                    "ein": {
+                      "type": "string",
+                      "description": "Federal tax ID (EIN), e.g. 12-3456789 (optional)."
+                    }
+                  }
+                }
+              },
+              "required": [
+                "cause"
+              ]
+            }
+          },
+          "giving_method": {
+            "type": "string",
+            "enum": [
+              "research_guided",
+              "named_charities",
+              "named_fund"
+            ],
+            "description": "research_guided: name Systemic Altruism Foundation (501(c)(3), EIN 87-2067921) for its dedicated Cause Funds (default when no specific charity is named). named_charities: list a specific organization under each cause. named_fund: name Systemic Altruism Foundation for a named legacy fund."
+          },
+          "fund": {
+            "type": "object",
+            "description": "Only for giving_method named_fund: a foundation-style named fund that keeps giving.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Fund name, e.g. \"The Ellis Family Fund\"."
+              },
+              "lifespan": {
+                "type": "string",
+                "enum": [
+                  "10",
+                  "25",
+                  "forever"
+                ],
+                "description": "Spend everything within about 10 or 25 years, or keep it permanent (about 5% a year)."
+              },
+              "advisors": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to three people who will recommend grants."
+              },
+              "mission": {
+                "type": "string",
+                "description": "The fund's mission in the person's own words."
+              },
+              "use_research": {
+                "type": "boolean",
+                "description": "Ask that grants follow MyLastWill.org's research (default true)."
+              }
+            }
+          }
+        },
+        "required": [
+          "person",
+          "causes",
+          "charitable_share_percent"
+        ]
+      }
+    },
+    {
+      "name": "get_bequest_language",
+      "description": "Return sample bequest wording for a will or trust that gives a percentage or dollar amount to causes or named charities, for the person or their attorney to adapt. Use for quick questions like \"how do I word a gift to charity in my will?\"",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Percentage of the residuary estate. Use this or amount."
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Fixed dollar amount."
+          },
+          "state": {
+            "type": "string",
+            "description": "U.S. state, if known."
+          },
+          "causes": {
+            "type": "array",
+            "maxItems": 8,
+            "description": "Causes that receive the charitable gift, with each one's share. Use list_causes for the built-in causes, or describe your own.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cause": {
+                  "type": "string",
+                  "description": "A cause slug or name from list_causes (e.g. \"cancer\", \"animal-welfare\", \"hometown\", \"faith\"), or a short name for a cause of the person's own."
+                },
+                "custom_purpose": {
+                  "type": "string",
+                  "description": "For a cause not in list_causes: what the money should be used for, e.g. \"research into Alzheimer's disease\"."
+                },
+                "percent": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100,
+                  "description": "This cause's share of the charitable gift. Shares are scaled to total 100%."
+                },
+                "community": {
+                  "type": "string",
+                  "description": "For the \"hometown\" cause: the city, town or county to benefit."
+                },
+                "charity": {
+                  "type": "object",
+                  "description": "A specific organization to receive this cause's share (required for \"faith\"; optional otherwise).",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "The organization's full legal name."
+                    },
+                    "city_state": {
+                      "type": "string",
+                      "description": "City and state of the organization."
+                    },
+                    "ein": {
+                      "type": "string",
+                      "description": "Federal tax ID (EIN), e.g. 12-3456789 (optional)."
+                    }
+                  }
+                }
+              },
+              "required": [
+                "cause"
+              ]
+            }
+          },
+          "giving_method": {
+            "type": "string",
+            "enum": [
+              "research_guided",
+              "named_charities",
+              "named_fund"
+            ],
+            "description": "research_guided: each cause's share goes to Systemic Altruism Foundation's (EIN 87-2067921) Cause Fund for that cause, which grants it to effective charities working on it, guided by MyLastWill.org research (default). named_charities: give to the specific charities listed under each cause. named_fund: create a named legacy fund (see fund)."
+          },
+          "fund": {
+            "type": "object",
+            "description": "Only for giving_method named_fund: a foundation-style named fund that keeps giving.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Fund name, e.g. \"The Ellis Family Fund\"."
+              },
+              "lifespan": {
+                "type": "string",
+                "enum": [
+                  "10",
+                  "25",
+                  "forever"
+                ],
+                "description": "Spend everything within about 10 or 25 years, or keep it permanent (about 5% a year)."
+              },
+              "advisors": {
+                "type": "array",
+                "maxItems": 3,
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to three people who will recommend grants."
+              },
+              "mission": {
+                "type": "string",
+                "description": "The fund's mission in the person's own words."
+              },
+              "use_research": {
+                "type": "boolean",
+                "description": "Ask that grants follow MyLastWill.org's research (default true)."
+              }
+            }
+          }
+        },
+        "required": [
+          "causes"
+        ]
+      }
+    },
+    {
+      "name": "get_state_will_requirements",
+      "description": "Look up how to sign a valid will in a U.S. state: witnesses, notarization and self-proving affidavits, handwritten (holographic) wills, electronic wills and remote online notarization, plus the state's estate or inheritance tax, with statute links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "U.S. state or DC: full name or two-letter code."
+          }
+        },
+        "required": [
+          "state"
+        ]
+      }
+    },
+    {
+      "name": "lookup_charity",
+      "description": "Find a U.S. charity's exact legal name, EIN (federal tax ID), city and state, and 501(c)(3) status from IRS filings (via ProPublica Nonprofit Explorer), with ready-to-use bequest and beneficiary-form wording. Helpful before a specific charity is named in a will or on a beneficiary form, because many charities have similar names. Search by name (optionally with a state), then look up the chosen organization by EIN. Churches and very small charities may not appear because they don't file Form 990.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Charity name to search for, e.g. \"St. Jude Children's Research Hospital\"."
+          },
+          "ein": {
+            "type": "string",
+            "description": "Federal tax ID (EIN), e.g. 13-1788491. Returns that organization's details and wording."
+          },
+          "state": {
+            "type": "string",
+            "description": "Optional two-letter state code to narrow a name search."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "estimate_estate_tax",
+      "description": "Estimate U.S. federal estate tax for deaths in 2027 and whether the person's state estate or inheritance tax may apply, including how much a charitable gift in the will saves. Federal tax is 40% of the taxable estate above the exemption ($15.48 million per person in 2027). For married couples it assumes everything passes to the spouse first and estimates tax at the second death with both exemptions. State results flag thresholds and top rates rather than computing state tax. General information, not tax advice.",
+      "inputSchema": {
+        "type": "object",
+        "required": [
+          "estate_value"
+        ],
+        "properties": {
+          "estate_value": {
+            "type": "number",
+            "description": "Total value in USD of everything the person owns, including home, investments, retirement accounts and life insurance they own, minus debts."
+          },
+          "married": {
+            "type": "boolean",
+            "description": "True if married to a U.S. citizen."
+          },
+          "state": {
+            "type": "string",
+            "description": "U.S. state (or DC) of residence: full name or two-letter code."
+          },
+          "charitable_gift": {
+            "type": "number",
+            "description": "Dollar amount left to charity at death (optional)."
+          },
+          "lifetime_taxable_gifts": {
+            "type": "number",
+            "description": "Total taxable gifts made during life above the annual exclusion (optional)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_causes",
+      "description": "List the cause areas MyLastWill supports for charitable gifts (e.g. cancer research, rare diseases, education, animal welfare, global health), with what each gift would be used for.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "search",
+      "description": "Search MyLastWill.org's plain-English guides, state will requirements, FAQ and glossary about wills, estates, charitable bequests, estate tax and online signing. Returns result ids for fetch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to search for."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "fetch",
+      "description": "Fetch the full text of a guide, state page, FAQ answer or glossary entry by the id returned from search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Result id from search."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "get_state_intestacy_rules",
+      "description": "Return verified statutory intestacy distribution rules for a U.S. state (who inherits when someone dies without a will, including community property status, spouse/children/blended-family/unmarried-partner outcomes, and official statute citations). General information, not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "U.S. state or DC: full name or two-letter code."
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "audit_shadow_estate",
+      "description": "Deterministic conflict audit for accounts and family situations that bypass or override a written will: joint bank accounts (JTWROS convenience signers), POD/TOD probate liquidity starvation, unfunded living trusts, Inherited IRA rollover traps, SSI/Medicaid benefit loss ($2,000 limit), blended-family disinheritance, unmarried partners, and pre-tax IRA charitable tax-alpha. Nothing sent is stored. General information, not legal or tax advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "Optional U.S. state or DC."
+          },
+          "items": {
+            "type": "array",
+            "description": "Zero or more account/family triggers to audit.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "trad_ira",
+                "roth_ira",
+                "inherited_ira",
+                "joint_bank",
+                "pod_tod",
+                "life_ins",
+                "home_real_estate",
+                "living_trust",
+                "blended",
+                "unmarried",
+                "ssi_medicaid",
+                "minor_beneficiary",
+                "charity_goal",
+                "aging_parent_poa"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_inherited_ira_rules",
+      "description": "Deterministic lookup of federal IRS Publication 590-B rules for an inherited IRA or 401(k): non-spouse rollover prohibition (avoiding immediate 100% taxation), SECURE Act 10-year distribution rules vs. Eligible Designated Beneficiary (EDB) stretch exceptions, annual RMD rules based on required beginning date (RBD), and 0% federal income tax treatment for 501(c)(3) charity beneficiaries. General information, not tax advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "beneficiary_type": {
+            "type": "string",
+            "enum": [
+              "non_spouse_adult",
+              "spouse",
+              "minor_child_of_decedent",
+              "disabled_or_chronically_ill",
+              "within_10_years_of_age",
+              "charity_501c3",
+              "estate_or_non_see_through_trust"
+            ],
+            "description": "Relationship of the beneficiary to the deceased account owner."
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "traditional",
+              "roth"
+            ],
+            "description": "Whether the inherited account is a pre-tax Traditional IRA/401(k) or a Roth IRA (default traditional)."
+          },
+          "owner_reached_rbd": {
+            "type": "boolean",
+            "description": "True if the original account owner died on or after their Required Beginning Date (RBD) for RMDs (optional)."
+          }
+        },
+        "required": [
+          "beneficiary_type"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_state_probate_rules",
+      "description": "Return verified statutory small-estate affidavit / summary probate thresholds, real-property eligibility, waiting periods, and Transfer-on-Death Deed (TODD / Beneficiary Deed) or Enhanced Life Estate (Lady Bird Deed) availability for any U.S. state or DC, with statute citations. General information, not legal advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "U.S. state or DC: full name or two-letter code."
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compare_ira_charitable_tax_alpha",
+      "description": "Compare leaving a charitable gift from cash or property in a will versus naming a 501(c)(3) charity on a pre-tax Traditional IRA or 401(k). Computes federal and state Income in Respect of a Decedent (IRC §691) taxes eliminated for heirs, effective after-tax cost to family, and the exact IRA beneficiary percentage needed (including IRS Pub 590-B September 30 separate-account guidance). General information, not tax advice.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "traditional_ira_balance": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Pre-tax Traditional IRA, 401(k), or 403(b) balance in USD."
+          },
+          "other_assets_balance": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Non-retirement assets going to loved ones (home, Roth IRA, taxable brokerage, cash) in USD."
+          },
+          "charitable_percent_of_estate": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Target share of the total estate to leave to charity (1 to 100, default 10)."
+          },
+          "heir_federal_tax_bracket": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 50,
+            "description": "Estimated heir federal marginal income tax rate percentage (e.g. 22, 24, 32, 35, 37; default 24)."
+          },
+          "heir_state_tax_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "Estimated heir state income tax rate percentage (e.g. 0, 5, 9.3; default 5)."
+          }
+        },
+        "required": [
+          "traditional_ira_balance"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check state will signing and probate rules",
+      "description": "Look up witness, notarization, holographic will, and small-estate probate thresholds for a U.S. state.",
+      "prompt": "What are the witness, notarization, and small-estate probate rules for a valid will in California?"
+    },
+    {
+      "title": "Look up a 501(c)(3) charity EIN",
+      "description": "Find a U.S. charity's verified IRS legal name and EIN with ready-to-use bequest wording.",
+      "prompt": "Look up the verified IRS 501(c)(3) EIN and bequest wording for St. Jude Children's Research Hospital."
+    },
+    {
+      "title": "Compare IRA vs. will charitable tax alpha",
+      "description": "Model whether leaving a charitable bequest from a pre-tax Traditional IRA saves more in heir income taxes than giving cash from a will.",
+      "prompt": "Compare leaving 10% to charity from a $400,000 Traditional IRA versus from $600,000 in cash for an heir in the 24% federal tax bracket."
+    }
+  ],
+  "is_official": true
+}
