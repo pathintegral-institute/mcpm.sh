@@ -1,0 +1,49 @@
+{
+  "name": "quantus-cloud",
+  "display_name": "Quantus Cloud",
+  "description": "Remote MCP server (Streamable HTTP + OAuth) with 18 tools to test stock ideas on real Korean and US market data (backtesting, financials, factors, data coverage checks) and turn order sentences into human-confirmed order cards via your connected Korea Investment & Securities or DB Securities official API. Past results do not guarantee future returns; not investment advice.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/STOA-company/quantus-plugins"
+  },
+  "homepage": "https://www.quantus.kr/mcp",
+  "author": {
+    "name": "Quantus (STOA-company)",
+    "url": "https://www.quantus.kr"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "finance",
+    "stocks",
+    "backtesting",
+    "korean-stocks",
+    "us-stocks",
+    "quant",
+    "remote-mcp"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://vibe-api.quantus.kr/mcp/cloud",
+      "recommended": true,
+      "description": "Connect to Quantus Cloud remote MCP server over Streamable HTTP with browser OAuth sign-in."
+    }
+  },
+  "examples": [
+    {
+      "title": "Korean low-PER backtest",
+      "description": "Backtest a monthly rebalanced Korean equity factor portfolio",
+      "prompt": "Backtest the 10 Korean stocks with the lowest PER, rebalanced monthly, over the longest available period."
+    },
+    {
+      "title": "Data coverage check",
+      "description": "Check available market and financial factor data ranges before testing",
+      "prompt": "Check what Korean and US stock market and financial factor data coverage is available in Quantus Cloud."
+    }
+  ],
+  "is_official": true
+}
