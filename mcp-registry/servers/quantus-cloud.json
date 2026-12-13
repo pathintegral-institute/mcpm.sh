@@ -6,7 +6,7 @@
     "type": "git",
     "url": "https://github.com/STOA-company/quantus-plugins"
   },
-  "homepage": "https://www.quantus.kr/mcp",
+  "homepage": "https://github.com/STOA-company/quantus-plugins",
   "author": {
     "name": "Quantus (STOA-company)",
     "url": "https://www.quantus.kr"
@@ -26,11 +26,22 @@
     "remote-mcp"
   ],
   "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://vibe-api.quantus.kr/mcp/cloud"
+      ],
+      "recommended": true,
+      "description": "Connect via mcp-remote (supports Streamable HTTP and browser OAuth sign-in for stdio MCP clients such as Claude Desktop)."
+    },
     "http": {
       "type": "http",
       "url": "https://vibe-api.quantus.kr/mcp/cloud",
-      "recommended": true,
-      "description": "Connect to Quantus Cloud remote MCP server over Streamable HTTP with browser OAuth sign-in."
+      "recommended": false,
+      "description": "Direct remote Streamable HTTP endpoint for clients with built-in MCP Streamable HTTP + OAuth support."
     }
   },
   "examples": [
