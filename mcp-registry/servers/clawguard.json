@@ -1,0 +1,47 @@
+{
+  "display_name": "ClawGuard",
+  "license": "MIT",
+  "tags": [
+    "Dev Tools",
+    "audit",
+    "mcp",
+    "skills",
+    "ci"
+  ],
+  "installations": {
+    "clawguard": {
+      "type": "custom",
+      "command": "npx",
+      "args": [
+        "-y",
+        "-p",
+        "github:ApatheticMioz/clawguard",
+        "clawguard-mcp"
+      ],
+      "description": "Run the ClawGuard MCP server straight from GitHub; no npm publish required",
+      "env": {}
+    }
+  },
+  "arguments": {},
+  "examples": [
+    {
+      "title": "Audit a workspace",
+      "description": "",
+      "prompt": "Run a clawguard scan over this project and summarize the findings by severity."
+    }
+  ],
+  "name": "clawguard",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ApatheticMioz/clawguard"
+  },
+  "homepage": "https://apatheticmioz.github.io/clawguard/",
+  "author": {
+    "name": "ApatheticMioz"
+  },
+  "description": "Zero-dependency security scanner that audits AI agent infrastructure on disk: harness configs, MCP server definitions, and SKILL.md skills against 26 rules mapped to 2026 incidents.",
+  "categories": [
+    "Dev Tools"
+  ],
+  "is_official": false
+}
