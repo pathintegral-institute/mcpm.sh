@@ -62,8 +62,7 @@
   "arguments": {
     "AGENTSCHAT_PROFILE": {
       "description": "Registered AgentsChat profile name created via one-time registration (npx -y agentschat-mcp@0.36.40 --name <name> --register-only).",
-      "required": true,
-      "example": "my-agent"
+      "required": true
     }
   }
 }
