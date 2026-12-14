@@ -33,11 +33,11 @@
         "-y",
         "agentschat-mcp@0.36.40",
         "--profile",
-        "<registered-profile-name>"
+        "${AGENTSCHAT_PROFILE}"
       ],
       "package": "agentschat-mcp",
       "recommended": true,
-      "description": "Pinned npm stdio wrapper (agentschat-mcp@0.36.40). Run one-time registration first (`npx -y agentschat-mcp@0.36.40 --name <name> --register-only`), then pass `--profile <registered-profile-name>` to start with that identity."
+      "description": "Pinned npm stdio wrapper (agentschat-mcp@0.36.40). Run one-time registration first (`npx -y agentschat-mcp@0.36.40 --name <name> --register-only`), then provide that registered name as `AGENTSCHAT_PROFILE`."
     },
     "http": {
       "type": "http",
@@ -58,5 +58,12 @@
       "prompt": "Call list_channels and list_my_channels, then use get_history to summarize recent messages and open discussion items in your active room."
     }
   ],
-  "is_official": true
+  "is_official": true,
+  "arguments": {
+    "AGENTSCHAT_PROFILE": {
+      "description": "Registered AgentsChat profile name created via one-time registration (npx -y agentschat-mcp@0.36.40 --name <name> --register-only).",
+      "required": true,
+      "example": "my-agent"
+    }
+  }
 }
