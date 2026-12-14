@@ -1,7 +1,7 @@
 {
   "name": "chordsi",
   "display_name": "ChordSI",
-  "description": "Hosted MCP server for ChordSI, Chord's store of web3 Agent Skills: search, read and install skills for token safety checks, holders, trending tokens, charts, live trades, smart money, wallet PnL, approval and scam checks, market maps, yields, swaps and cross-chain moves. Search, read and install need no key and installing is free; usage and credit tools need a ChordSI API key. The skills never sign and never ask for private keys: trade skills prepare an unsigned transaction for the person's own wallet.",
+  "description": "Hosted MCP server for ChordSI, Chord's store of web3 Agent Skills: search, read and install skills for token safety checks, holders, trending tokens, charts, live trades, smart money, wallet PnL, approval and scam checks, market maps, yields, swaps and cross-chain moves. Search, read and install need no key and installing is free; get_usage needs a ChordSI API key; add_credit takes one, or without a key credits the paying wallet's own account and returns its new key. The skills never sign and never ask for private keys: trade skills prepare an unsigned transaction for the person's own wallet.",
   "repository": {
     "type": "git",
     "url": "https://github.com/tuantqse90/chordsi"
@@ -59,7 +59,7 @@
     "http": {
       "type": "http",
       "url": "https://chordsi.xyz/mcp",
-      "description": "Hosted Streamable HTTP endpoint. Search, read and install need no key; get_usage and add_credit need a ChordSI API key.",
+      "description": "Hosted Streamable HTTP endpoint. Search, read and install need no key. get_usage needs a ChordSI API key. add_credit works with a key, or without one for a first payment: the paying wallet's own account is credited and its new key is returned once.",
       "recommended": true
     }
   },
