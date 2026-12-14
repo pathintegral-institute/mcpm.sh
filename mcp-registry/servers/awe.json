@@ -1,0 +1,55 @@
+{
+  "name": "awe",
+  "display_name": "awe",
+  "description": "Personal assistant MCP: memory, calendar, mail, files, browser on your computer.",
+  "license": "MIT",
+  "homepage": "https://awe.run/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/awehq/awe-mcp"
+  },
+  "author": {
+    "name": "awe",
+    "url": "https://awe.run"
+  },
+  "tags": [
+    "personal-assistant",
+    "memory",
+    "calendar",
+    "mail",
+    "files",
+    "browser",
+    "oauth",
+    "remote"
+  ],
+  "categories": [
+    "OS Automation",
+    "Knowledge & Memory"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.awe.run/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Use an OAuth-capable MCP client and sign in to awe."
+    }
+  },
+  "examples": [
+    {
+      "title": "Check calendar",
+      "description": "See upcoming events",
+      "prompt": "What's on my calendar tomorrow?"
+    },
+    {
+      "title": "Search memory",
+      "description": "Recall a saved fact",
+      "prompt": "What do you remember about my preferred airline?"
+    },
+    {
+      "title": "Browser errand",
+      "description": "Ask awe to handle a site task",
+      "prompt": "Log into my account and download last month's invoice."
+    }
+  ],
+  "is_official": true
+}
