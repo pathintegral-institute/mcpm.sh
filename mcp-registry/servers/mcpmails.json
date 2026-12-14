@@ -29,8 +29,7 @@
   "arguments": {
     "MCPMAILS_API_KEY": {
       "description": "MCPMails Bearer API key (or free 1-click 24h mcm_sbx_ sandbox key from https://mcpmails.com/docs#mcp-sandbox) for full workspace operations, sending, Certified Mail, EDDM, and managed email fleets. Never commit your key; not required for the zero-auth http method.",
-      "required": false,
-      "example": "mcm_your_agent_key_here"
+      "required": true
     }
   },
   "tools": [
