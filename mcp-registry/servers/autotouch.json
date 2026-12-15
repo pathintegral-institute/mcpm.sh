@@ -1,0 +1,49 @@
+{
+  "name": "autotouch",
+  "display_name": "Autotouch AI MCP",
+  "description": "Official hosted remote MCP server for Autotouch AI — research accounts, find verified work emails and mobile numbers, build Research Tables, and manage multichannel outreach sequences and tasks from your AI client.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Autotouch-AI/autotouch-mcp"
+  },
+  "homepage": "https://www.autotouch.ai/docs/api/connect-chatgpt-claude",
+  "author": {
+    "name": "Autotouch AI",
+    "url": "https://www.autotouch.ai"
+  },
+  "license": "MIT",
+  "categories": [
+    "Productivity",
+    "Professional Apps"
+  ],
+  "tags": [
+    "sales",
+    "outreach",
+    "enrichment",
+    "crm",
+    "b2b",
+    "sequences",
+    "remote-mcp"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://app.autotouch.ai/api/connected-apps/mcp",
+      "description": "Hosted Streamable HTTP MCP server with OAuth authentication (no API key or local install required; requires an Autotouch account).",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Build a target account list",
+      "description": "Search companies and contacts and save them to a Research Table",
+      "prompt": "Find B2B SaaS companies with 50-200 employees hiring sales leaders, add them to a Research Table, and enrich verified work emails for VPs of Sales."
+    },
+    {
+      "title": "Review outreach sequences and tasks",
+      "description": "Inspect active multichannel sequences and pending follow-up tasks",
+      "prompt": "Show my pending Autotouch outreach tasks for today and list active email and LinkedIn sequences."
+    }
+  ],
+  "is_official": true
+}
