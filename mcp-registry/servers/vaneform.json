@@ -1,0 +1,114 @@
+{
+  "display_name": "Vaneform",
+  "license": "MIT",
+  "tags": [
+    "website-traffic",
+    "domain-intelligence",
+    "seo",
+    "competitor-research",
+    "analytics",
+    "rdap"
+  ],
+  "name": "vaneform",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vaneform/vaneform-mcp"
+  },
+  "homepage": "https://vaneform.com",
+  "author": {
+    "name": "Vaneform",
+    "url": "https://vaneform.com"
+  },
+  "description": "Website traffic and domain intelligence MCP server: estimated monthly visits, traffic sources, top countries, RDAP/WHOIS registry facts, bulk domain comparisons, and keyword briefs. Discovery (initialize, tools/list) is open; tool calls require a free or Pro Vaneform API key (https://vaneform.com/account/api).",
+  "categories": [
+    "Analytics",
+    "Web Services"
+  ],
+  "arguments": {
+    "VANEFORM_API_KEY": {
+      "description": "Vaneform API key (vf_live_...) from https://vaneform.com/account/api (free tier includes 100 credits/month). Required for tools/call when using the local stdio proxy.",
+      "required": true,
+      "example": "vf_live_your_api_key"
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://vaneform.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP MCP server. Send Authorization: Bearer vf_live_... or X-API-Key for tool calls (100 free credits/month)."
+    },
+    "github": {
+      "type": "custom",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:vaneform/vaneform-mcp"
+      ],
+      "env": {
+        "VANEFORM_API_KEY": "${VANEFORM_API_KEY}"
+      },
+      "description": "Local stdio proxy installed directly from GitHub via npx."
+    }
+  },
+  "tools": [
+    {
+      "name": "lookup_domain",
+      "description": "Read a cached Vaneform domain snapshot: scale (full-site or search visits), registry, site profile, and link-rank popularity."
+    },
+    {
+      "name": "compare_bulk",
+      "description": "Compare domains side by side for traffic scale and registry facts (up to 3 domains on Free, 30 on Pro)."
+    },
+    {
+      "name": "compare_tld",
+      "description": "Compare the same registrable name across domain suffixes (default com, ai, io)."
+    },
+    {
+      "name": "get_account",
+      "description": "Read the caller plan, website lookup allowance, and credit balance (0 credits)."
+    },
+    {
+      "name": "lookup_keyword",
+      "description": "Read a US/EN keyword brief: monthly searches, difficulty, CPC, and Google occupancy (Pro-only)."
+    },
+    {
+      "name": "research_site",
+      "description": "Free standalone site research across Google Ads, Meta Ads, AdSense, outbound links, and DR growth (0 credits)."
+    },
+    {
+      "name": "get_research_workspace",
+      "description": "Read saved research, folders, notes, monitors, and notifications (0 credits)."
+    },
+    {
+      "name": "save_research",
+      "description": "Save a standalone site-tool query in the caller workspace (0 credits)."
+    },
+    {
+      "name": "monitor_research",
+      "description": "Monitor a Google Ads or AdSense query daily or weekly (0 credits)."
+    },
+    {
+      "name": "manage_research",
+      "description": "Manage saved research targets, monitors, and change notifications (0 credits)."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check website traffic",
+      "description": "Look up estimated monthly visits and traffic sources for a domain",
+      "prompt": "How much monthly traffic does notion.so get, and what are its top countries and traffic sources?"
+    },
+    {
+      "title": "Compare competitor domains",
+      "description": "Side-by-side traffic and registry comparison",
+      "prompt": "Compare figma.com and canva.com using Vaneform."
+    },
+    {
+      "title": "Compare TLD variants",
+      "description": "Check traffic and registration status across suffixes",
+      "prompt": "Compare vaneform across .com, .ai, and .io."
+    }
+  ],
+  "is_official": true
+}
