@@ -1,0 +1,44 @@
+{
+  "name": "evermail",
+  "display_name": "Evermail",
+  "description": "Search uploaded PST, OST, MBOX, EML and Google Takeout archives, read matching messages, save searches and prepare exports. No tool edits or deletes mail. Requires an Evermail Starter plan or higher.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kallehiitola/evermail-mcp"
+  },
+  "homepage": "https://www.evermail.ai/integrations/mcp",
+  "author": {
+    "name": "Evermail",
+    "url": "https://www.evermail.ai"
+  },
+  "license": "MIT",
+  "categories": ["Messaging", "Productivity"],
+  "tags": ["email", "archives", "pst", "ost", "mbox", "eml", "google-takeout"],
+  "is_official": true,
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.evermail.ai/mcp",
+      "recommended": true,
+      "description": "Connect with a Streamable HTTP client that supports OAuth 2.1 and sign in to Evermail."
+    }
+  },
+  "tools": [
+    { "name": "search_emails", "description": "Search archived messages by text, sender, mailbox or date." },
+    { "name": "get_email", "description": "Read a message by ID." },
+    { "name": "list_mailboxes", "description": "List uploaded mailboxes and message counts." },
+    { "name": "get_mailbox", "description": "Inspect one mailbox." },
+    { "name": "get_archive_analytics", "description": "Summarize archive activity." },
+    { "name": "list_saved_searches", "description": "List saved search filters." },
+    { "name": "get_profile", "description": "Read the connected account profile." },
+    { "name": "create_saved_search", "description": "Save a new search filter." },
+    { "name": "export_emails", "description": "Prepare an EML or MBOX export." }
+  ],
+  "examples": [
+    {
+      "title": "Find a renewal date",
+      "description": "Look up a renewal notice in an uploaded mailbox.",
+      "prompt": "Search my Evermail archive for renewal notices. Read the newest match and give me its subject, sent date and renewal deadline. If the message gives no deadline, say so."
+    }
+  ]
+}
