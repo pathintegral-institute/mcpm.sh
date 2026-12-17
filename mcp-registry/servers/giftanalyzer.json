@@ -30,9 +30,8 @@
   ],
   "arguments": {
     "GIFTANALYZER_API_KEY": {
-      "description": "Optional Bearer API key (gfa_live_...) unlocked via Stripe Checkout ($9+) or Base Mainnet USDC using giftanalyzer_create_checkout and giftanalyzer_verify_payment. Required only for the 3 paid AI tools; the 5 discovery, catalog preview, shipping cutoff, and checkout tools work without a key. Never commit your key.",
-      "required": false,
-      "example": "gfa_live_your_api_key"
+      "description": "Bearer API key (gfa_live_...) minted via Stripe Checkout ($9+) or Base Mainnet USDC using giftanalyzer_create_checkout and giftanalyzer_verify_payment. Required when selecting the http-api-key installation method; not prompted when using the default zero-auth http method. Never commit your key.",
+      "required": true
     }
   },
   "installations": {
