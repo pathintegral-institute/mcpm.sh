@@ -1,0 +1,43 @@
+{
+  "name": "rush",
+  "display_name": "Rush",
+  "description": "Hand a task to a cloud agent from any MCP client: it works in its own sandbox and returns a pull request, a report, files or an answer. Hosted; sign in with OAuth, no API key or local install.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/phnx-labs/rush-mcp"
+  },
+  "homepage": "https://getrush.ai/docs/concepts/mcp-server/",
+  "author": {
+    "name": "Phoenix Horizon, Inc."
+  },
+  "license": "MIT",
+  "categories": [
+    "AI Systems"
+  ],
+  "tags": [
+    "cloud agents",
+    "code review",
+    "pull requests",
+    "remote",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.phoenix.so/mcp"
+    }
+  },
+  "examples": [
+    {
+      "title": "Review a pull request",
+      "description": "A cloud agent reviews the PR and reports back.",
+      "prompt": "Use Rush to review https://github.com/acme/app/pull/42 and post the findings."
+    },
+    {
+      "title": "Fix a bug in the background",
+      "description": "Hand off the fix and keep working; Rush returns a PR.",
+      "prompt": "Hand this bug to Rush: the login page 500s when the email has a plus sign. Open a PR with a test."
+    }
+  ],
+  "is_official": true
+}
