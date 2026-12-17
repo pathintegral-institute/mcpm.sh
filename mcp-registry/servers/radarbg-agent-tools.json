@@ -1,0 +1,52 @@
+{
+  "name": "radarbg-agent-tools",
+  "display_name": "RadarBG Agent Tools",
+  "description": "Hosted Streamable HTTP MCP server with 1,100+ deterministic tools: email/domain auth (SPF/DKIM/DMARC), KYB & EU VAT, SEPA/IBAN, e-invoice & PDF parsing, OSV CVEs, prediction-market odds, crypto safety, web-to-Markdown and AI chat/extract/SERP. Free 100-call key (no card) or pay-per-call via x402 USDC on Base/Arbitrum/Polygon/Avalanche/Solana.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Radarbg/radar-mcp-server"
+  },
+  "homepage": "https://radarbg.com/mcp",
+  "author": {
+    "name": "RadarBG",
+    "url": "https://radarbg.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Web Services",
+    "Finance",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "x402",
+    "mcp",
+    "streamable-http",
+    "kyb",
+    "email-auth",
+    "domain-intel",
+    "pdf",
+    "invoice",
+    "osv",
+    "web-scraping",
+    "pay-per-call"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://radarbg.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP MCP endpoint (1,105 tools). Free 100-call key via POST https://radarbg.com/api/trial-key; pass X-API-Key header, or call x402-priced tools on https://radarbg.com/mcp/x402-core."
+    },
+    "mcp-remote": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://radarbg.com/mcp/x402-core"
+      ],
+      "description": "Keyless stdio bridge to the 27-tool x402 pack (AI chat/extract/SERP/Whisper, email-auth, domain-intel, OSV, DeFi safety)."
+    }
+  }
+}
