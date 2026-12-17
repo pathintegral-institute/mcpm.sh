@@ -103,8 +103,7 @@
   "arguments": {
     "EVERMAIL_API_KEY": {
       "description": "Evermail API key from Settings -> Integrations (Starter plan or higher). Used for header auth on hosted Streamable HTTP or the local stdio bridge. Never commit your key.",
-      "required": true,
-      "example": "YOUR_EVERMAIL_API_KEY"
+      "required": true
     }
   }
 }
