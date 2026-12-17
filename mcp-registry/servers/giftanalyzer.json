@@ -1,0 +1,102 @@
+{
+  "name": "giftanalyzer",
+  "display_name": "GiftAnalyzer",
+  "description": "Remote Streamable HTTP MCP and HTTP x402 server that analyzes public social profiles and curates real shoppable gifts across eBay, Etsy, Amazon, and Open Library. Five discovery, catalog preview, 2026 holiday shipping cutoff, and checkout tools are free without auth; three AI profile analysis, gift curation, and gift-note tools require a Stripe pass ($9+) or per-call Base Mainnet USDC ($0.15-$0.50).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theguysaccount/giftanalyzer-mcp"
+  },
+  "homepage": "https://giftanalyzer.com/mcp-server",
+  "author": {
+    "name": "GiftAnalyzer",
+    "email": "hello@giftanalyzer.com",
+    "url": "https://giftanalyzer.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "AI Systems"
+  ],
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "x402",
+    "gift-finder",
+    "shopping",
+    "ecommerce",
+    "stripe",
+    "usdc"
+  ],
+  "arguments": {
+    "GIFTANALYZER_API_KEY": {
+      "description": "Optional Bearer API key (gfa_live_...) unlocked via Stripe Checkout ($9+) or Base Mainnet USDC using giftanalyzer_create_checkout and giftanalyzer_verify_payment. Required only for the 3 paid AI tools; the 5 discovery, catalog preview, shipping cutoff, and checkout tools work without a key. Never commit your key.",
+      "required": false,
+      "example": "gfa_live_your_api_key"
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://giftanalyzer.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Works with zero auth for the 5 free pricing, catalog preview, 2026 holiday shipping cutoff, checkout, and payment verification tools; paid AI tools require the http-api-key configuration or an HTTP x402 Base Mainnet USDC payment-capable client."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://giftanalyzer.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GIFTANALYZER_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP authenticated with a GiftAnalyzer Bearer API key (gfa_live_...) for all 8 tools including paid AI profile analysis, gift curation, and gift notes."
+    }
+  },
+  "tools": [
+    {
+      "name": "giftanalyzer_get_pricing",
+      "description": "Return live Stripe pass prices ($9 / $29 mo / $49), HTTP x402 Base Mainnet USDC per-call rates ($0.15-$0.50), active AI status, and connected retail sources. Free, zero auth."
+    },
+    {
+      "name": "giftanalyzer_browse_catalog",
+      "description": "Search live connected shops (eBay, Etsy, Open Library, plus tagged Amazon search links) for up to 10 in-stock gift listings filtered by country, budget, gender, and exclusions. Free, zero auth."
+    },
+    {
+      "name": "giftanalyzer_check_shipping_deadline",
+      "description": "Check official 2026 holiday postal cutoffs across US, GB, CA, AU, DE, FR, IE, and NZ and whether to switch to express shipping or digital gifts. Free, zero auth."
+    },
+    {
+      "name": "giftanalyzer_create_checkout",
+      "description": "Generate a 1-click Stripe Checkout URL and Base Mainnet USDC quote for Holiday Pass ($9), Pro Monthly ($29/mo), or Concierge Dossier ($49). Free, zero auth."
+    },
+    {
+      "name": "giftanalyzer_verify_payment",
+      "description": "Verify a completed Stripe Checkout session ID or confirmed Base Mainnet USDC transaction hash and mint a signed gfa_live_ Bearer API key. Free, zero auth."
+    },
+    {
+      "name": "giftanalyzer_analyze_profile",
+      "description": "Paid ($0.25 USDC via HTTP x402 or Bearer pass). Extract structured wishes, recurring interests, and owned-item exclusions from public social profile URLs and notes."
+    },
+    {
+      "name": "giftanalyzer_curate_gifts",
+      "description": "Paid ($0.50 USDC via HTTP x402 or Bearer pass). End-to-end profile analysis, live multi-shop search across eBay, Etsy, Open Library, and Amazon, budget/deadline/exclusion filtering, and AI-ranked gift shortlist with clue citations."
+    },
+    {
+      "name": "giftanalyzer_write_gift_notes",
+      "description": "Paid ($0.15 USDC via HTTP x402 or Bearer pass). Generate three distinct personalized gift card notes in the requested tone, length, and language."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check holiday shipping deadlines and preview gifts",
+      "description": "Verify postal cutoffs and browse live listings under a budget without an API key.",
+      "prompt": "Check 2026 US Christmas shipping cutoffs and preview handmade ceramic matcha bowls under $60 excluding candles."
+    },
+    {
+      "title": "Curate gifts from public profile clues",
+      "description": "Analyze public profile links and curate a budget-matched shortlist with clue citations.",
+      "prompt": "Analyze these public Pinterest and Goodreads links for my sister who loves film photography and trail running, and curate 5 gift ideas under $80 that arrive before December 24."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
