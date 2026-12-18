@@ -51,8 +51,7 @@
   "arguments": {
     "SCRAPINGRABBIT_API_KEY": {
       "description": "Your ScrapingRabbit API key from scrapingrabbit.com (new accounts get 1,000 free credits, failed calls are not charged)",
-      "required": true,
-      "example": "sr_live_your_key"
+      "required": true
     }
   },
   "is_official": true
