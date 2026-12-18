@@ -1,0 +1,118 @@
+{
+  "name": "geminilaunch",
+  "display_name": "GeminiLaunch",
+  "description": "Publish HTML, React (JSX), and static ZIP websites directly to live HTTPS URLs from AI clients via remote Streamable HTTP MCP. Free plan includes up to 3 live HTTPS sites, 20 MCP publishes/day, 5 MB uploads/site, and free SSL; optional paid custom domains start on Lite ($4/mo annual / $5/mo monthly).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlicLabs/agent-skills"
+  },
+  "homepage": "https://www.geminilaunch.com/mcp",
+  "author": {
+    "name": "GeminiLaunch",
+    "url": "https://www.geminilaunch.com/mcp"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Web Services"
+  ],
+  "tags": [
+    "mcp",
+    "remote-mcp",
+    "streamable-http",
+    "website-hosting",
+    "static-sites",
+    "react",
+    "html",
+    "deployment",
+    "domains",
+    "seo"
+  ],
+  "arguments": {
+    "GEMINILAUNCH_API_KEY": {
+      "description": "GeminiLaunch dashboard API key used as a Bearer token when selecting the http-api-key installation method instead of OAuth 2.1.",
+      "required": false
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://www.geminilaunch.com/api/mcp",
+      "description": "Hosted Streamable HTTP authenticated with OAuth 2.1 (one-click browser login). Free tier includes 3 live HTTPS websites, 20 MCP publishes/day, 5 MB uploads/site, and free SSL.",
+      "recommended": true
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://www.geminilaunch.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${GEMINILAUNCH_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP authenticated with a GeminiLaunch Bearer API key instead of OAuth 2.1."
+    }
+  },
+  "tools": [
+    {
+      "name": "publish_site",
+      "description": "Publish an HTML document, React JSX component, or static ZIP archive to a live HTTPS URL."
+    },
+    {
+      "name": "update_site",
+      "description": "Update an existing GeminiLaunch website in place while preserving its live URL."
+    },
+    {
+      "name": "list_sites",
+      "description": "List published GeminiLaunch sites in the authenticated account."
+    },
+    {
+      "name": "get_site",
+      "description": "Read the current source content and metadata of a published GeminiLaunch site."
+    },
+    {
+      "name": "delete_project",
+      "description": "Delete a published GeminiLaunch website project."
+    },
+    {
+      "name": "set_seo_metadata",
+      "description": "Configure page title, meta description, favicon, and Open Graph link preview metadata for a site."
+    },
+    {
+      "name": "list_domains",
+      "description": "List custom domains registered in the authenticated GeminiLaunch account."
+    },
+    {
+      "name": "add_domain",
+      "description": "Add a custom domain to the GeminiLaunch account for DNS verification."
+    },
+    {
+      "name": "check_domain",
+      "description": "Check DNS verification and SSL provisioning status for a custom domain."
+    },
+    {
+      "name": "attach_domain",
+      "description": "Attach a verified custom domain to a published GeminiLaunch site."
+    },
+    {
+      "name": "detach_domain",
+      "description": "Detach a custom domain from a GeminiLaunch site."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Publish a website",
+      "description": "Deploy an HTML or React site directly from chat",
+      "prompt": "Publish this landing page HTML to GeminiLaunch and return the live HTTPS URL."
+    },
+    {
+      "title": "Update SEO and link preview metadata",
+      "description": "Configure title, description, and Open Graph tags for a live site",
+      "prompt": "Update the page title and Open Graph description for my GeminiLaunch site."
+    },
+    {
+      "title": "Connect a custom domain",
+      "description": "Check DNS status and attach a custom domain to a published project",
+      "prompt": "Check DNS status for my custom domain and attach it to my GeminiLaunch landing page."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
