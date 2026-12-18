@@ -36,7 +36,10 @@
       "type": "http",
       "url": "https://radarbg.com/mcp",
       "recommended": true,
-      "description": "Hosted Streamable HTTP MCP endpoint (1,105 tools). Free 100-call key via POST https://radarbg.com/api/trial-key; pass X-API-Key header, or call x402-priced tools on https://radarbg.com/mcp/x402-core."
+      "description": "Hosted Streamable HTTP MCP endpoint (1,105 tools). Get a free 100-call key with `curl -X POST https://radarbg.com/api/trial-key` and enter it as RADARBG_API_KEY (sent as X-API-Key), or leave it blank for the anonymous 5 calls/day per IP; x402-priced tools are on https://radarbg.com/mcp/x402-core.",
+      "headers": {
+        "X-API-Key": "${RADARBG_API_KEY}"
+      }
     },
     "mcp-remote": {
       "type": "npm",
@@ -46,7 +49,14 @@
         "mcp-remote",
         "https://radarbg.com/mcp/x402-core"
       ],
-      "description": "Keyless stdio bridge to the 27-tool x402 pack (AI chat/extract/SERP/Whisper, email-auth, domain-intel, OSV, DeFi safety)."
+      "description": "Keyless stdio bridge to the 27-tool x402 pack (AI chat/extract/SERP/Whisper, email-auth, domain-intel, OSV, DeFi safety). Calls to paid tools return HTTP 402 with a pay-and-retry instruction; pay per call in USDC via x402 (Base/Arbitrum/Polygon/Avalanche/Solana) or use a free 100-call key at https://radarbg.com/mcp instead."
+    }
+  },
+  "arguments": {
+    "RADARBG_API_KEY": {
+      "description": "Free 100-call RadarBG trial key (rk_...) from POST https://radarbg.com/api/trial-key; optional — omit for anonymous 5 calls/day per IP",
+      "required": false,
+      "example": "rk_your_trial_key_here"
     }
   }
 }
