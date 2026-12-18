@@ -1,0 +1,183 @@
+{
+  "name": "radargb-agent-tools",
+  "display_name": "RadarBG Agent Tools",
+  "description": "Hosted Model Context Protocol server with 1,100+ deterministic tools for EU compliance (AI Act, NIS2, e-invoicing), finance/fintech, crypto/x402 payability, OSINT, email auth, domain intel, B2B lead enrichment and live SERP/AI utilities. Keyless x402-core pack exposes 28 tools via Streamable HTTP at https://radarbg.com/mcp/x402-core (free 5 calls/day per IP; $5 USDC prepaid or 100-call trial key via https://radarbg.com/mcp).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Radarbg/radar-mcp-server"
+  },
+  "homepage": "https://radarbg.com/mcp",
+  "author": {
+    "name": "RadarBG",
+    "url": "https://radarbg.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "AI Systems",
+    "Web Services",
+    "Finance",
+    "Dev Tools"
+  ],
+  "tags": [
+    "mcp",
+    "hosted",
+    "streamable-http",
+    "x402",
+    "usdc",
+    "eu-compliance",
+    "ai-act",
+    "nis2",
+    "e-invoice",
+    "finance",
+    "osint",
+    "b2b-leads",
+    "crypto",
+    "defi",
+    "serp",
+    "ai-gateway"
+  ],
+  "arguments": {},
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://radarbg.com/mcp",
+      "description": "Hosted Streamable HTTP MCP (1,100+ tools; anonymous initialize + tools/list, 100-call free trial key, x402 USDC per call)",
+      "recommended": true
+    },
+    "http_x402_core": {
+      "type": "http",
+      "url": "https://radarbg.com/mcp/x402-core",
+      "description": "Keyless 28-tool x402-core pack (finance, EU compliance, crypto, B2B leads, AI utilities); free 5 calls/day per IP, then $0.01-$5 USDC via x402"
+    }
+  },
+  "tools": [
+    {
+      "name": "b2b_lead_enrich_pack",
+      "description": "All-in-one B2B lead enrichment dossier in 1 call: extracts primary/role business emails, phones, 15 socials, EU/CH VAT IDs, verifies MX/SPF/DMARC deliverability, checks RDAP age & TLS certificate, and computes a 0-100 lead_readiness_scor..."
+    },
+    {
+      "name": "ai_chat_completions",
+      "description": "Pay-per-call OpenAI-compatible LLM chat completions (deepseek-v4.1-flash-1214, gpt-oss-20b, gpt-oss-120b, qwen3.8-27b) in <300ms. No subscription, no API key needed via x402 USDC or Radar Trial Key. Free: 5 calls/day per IP. Paid: $5 USD..."
+    },
+    {
+      "name": "ai_structured_extract",
+      "description": "Fetch any public URL or pass raw text and extract strict, validated JSON matching your fields or schema in 1 fast call ($0.004). Replaces Firecrawl Extract + OpenAI. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant k..."
+    },
+    {
+      "name": "serp_live_search",
+      "description": "Real-time web search returning clean ranked titles, URLs, domains, snippets, and optional AI-grounded answer with inline citations ($0.003/call). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarb..."
+    },
+    {
+      "name": "ai_audio_transcribe",
+      "description": "Transcribe any audio URL or base64 audio (mp3, wav, ogg, m4a, webm) in <1s with Whisper Large v3 Turbo + optional AI bullet summary ($0.005/call). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radar..."
+    },
+    {
+      "name": "ai_translate_rewrite",
+      "description": "Translate, proofread, or rewrite text/Markdown/HTML into any language in <300ms while preserving tags and tone ($0.002/call). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radarbg.com/pay-usdc via X..."
+    },
+    {
+      "name": "ai_invoice_receipt_parse",
+      "description": "Parse any invoice or receipt text/URL into strict accounting JSON (vendor, VAT ID, IBAN, dates, line items, GL category) with automatic subtotal+tax=total verification ($0.005/call). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500..."
+    },
+    {
+      "name": "ai_contract_risk_audit",
+      "description": "Scan any NDA, MSA, freelance contract, or SaaS Terms for trap clauses (auto-renewal, unlimited liability, IP grab, Net-90) and get a 0-100 risk score + copy-paste redlines ($0.01/call). Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,..."
+    },
+    {
+      "name": "web_read",
+      "description": "Fetch any public web page and return its main content as clean Markdown (or plain text) with title, author, date and language. Boilerplate (menus, cookie banners, footers) removed. Respects robots.txt. ~1-3 s. Free: 5 calls/day per IP. P..."
+    },
+    {
+      "name": "email_auth",
+      "description": "Email deliverability and spoofing check for a domain in one call: MX + mail provider, SPF (all qualifier, DNS lookup count vs the limit of 10), DMARC policy/pct/reporting, DKIM keys on 20+ common selectors (or yours), MTA-STS, TLS-RPT an..."
+    },
+    {
+      "name": "domain_intel",
+      "description": "One call for a domain: RDAP registration (registrar, created, expires, status, nameservers, DNSSEC) from the official IANA RDAP servers, live DNS (A, AAAA, MX, NS, TXT, CAA, SPF, DMARC) and the TLS certificate (issuer, expiry, days left,..."
+    },
+    {
+      "name": "osv_vulns",
+      "description": "Known vulnerabilities for an open-source package version from OSV.dev (GitHub advisories, PyPI, npm, Go, Maven, crates.io...): id, CVE aliases, summary, severity, fixed versions, references. Plus what plain OSV lacks: CISA KEV 'exploited..."
+    },
+    {
+      "name": "agent_wallet_trust_score_kya",
+      "description": "Know Your Agent (KYA) counterparty screening across 5 EVM chains (Base, Ethereum, Arbitrum, Optimism, Polygon): live RPC nonce, ETH & USDC balances, EOA vs contract check, GoPlus sanctions/phishing/mixer scan, and a 0-100 trustScore + AP..."
+    },
+    {
+      "name": "x402_endpoint_payability_audit",
+      "description": "Pre-payment verification for any x402 API URL (up to 5 URLs/call): live HTTP 402 probe, v1 accepts[] and v2 PAYMENT-REQUIRED header decoding, USDC price/network/payTo validation, CORS & latency check, and a 0-100 conformanceScore + READY..."
+    },
+    {
+      "name": "ai_llm_model_pricing_router",
+      "description": "Query 300+ live AI/LLM models (OpenAI, Anthropic, Google, Meta, DeepSeek, Mistral) with exact input/output USD per 1M tokens, context lengths, estimated per-call cost for your token budget, and cheapest/longest-context picks. Free: 5 cal..."
+    },
+    {
+      "name": "crypto_options_iv_putcall_deribit",
+      "description": "Real-time Deribit BTC and ETH options surface analytics: OI-weighted implied volatility (IV%), put/call open-interest and 24h volume ratios, top call/put wall strikes, and hedging/squeeze sentiment verdict. Free: 5 calls/day per IP. Paid..."
+    },
+    {
+      "name": "crypto_kimchi_premium_arb",
+      "description": "Real-time Korea Kimchi Premium & cross-exchange spread across Upbit KRW, Bithumb KRW, Binance USDT, and live USD/KRW FX for up to 15 coins per call with exact premium %, bps spread, and best buy/sell venue. Free: 5 calls/day per IP. Paid..."
+    },
+    {
+      "name": "evm_dex_swap_quote_aggregator",
+      "description": "Live multi-DEX swap route quotes across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC, and Avalanche: exact amountOut, USD values, gas cost in USD, price impact %, route splits, and execution verdict. Free: 5 calls/day per IP. Paid: $..."
+    },
+    {
+      "name": "polymarket_whale_tracker",
+      "description": "Live Polymarket high-velocity market tracker returning top 24h volume surges, whale liquidity depth, 24h volume share and implied YES probability. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, instant key at https://radar..."
+    },
+    {
+      "name": "polymarket_kalshi_arb_scanner",
+      "description": "Live cross-venue prediction market scanner comparing Polymarket and Kalshi implied probabilities, spreads, combined Yes/No arbitrage costs, and top liquid markets in 1 call. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, i..."
+    },
+    {
+      "name": "perp_funding_rate_arb_scanner",
+      "description": "Live cross-venue perpetual futures funding-rate arbitrage scanner across Binance, Hyperliquid and Bybit returning delta-neutral long/short pairs ranked by annualized APY. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls, inst..."
+    },
+    {
+      "name": "base_new_pools_safe_feed",
+      "description": "Real-time feed of newest boosted/trending Base DEX tokens pre-audited in parallel with GoPlus honeypot detection and DexScreener liquidity filters. Blocks honeypots automatically. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 ca..."
+    },
+    {
+      "name": "pre_trade_token_bundle",
+      "description": "All-in-one pre-trade safety bundle (10x cheaper than Bazaar rivals): runs GoPlus honeypot/tax security audit, DexScreener live liquidity/spread scanner and Sourcify/EIP-1967 proxy verification in parallel and returns a single SAFE_TO_TRA..."
+    },
+    {
+      "name": "stablecoin_depeg_yield_monitor",
+      "description": "Real-time USD stablecoin peg deviation monitor (USDC, USDT, DAI, USDe, USDS, FDUSD, PYUSD, FRAX, crvUSD, RLUSD) with depeg alerts plus top high-TVL single-exposure DeFiLlama stablecoin yields. Free: 5 calls/day per IP. Paid: $5 USDC Prep..."
+    },
+    {
+      "name": "evm_smart_money_tracker",
+      "description": "One-call 5-chain EVM wallet intelligence across Base, Ethereum, Arbitrum, Optimism, and Polygon: native USDC balances, gas balances, tx counts, contract detection, and WHALE / ACTIVE_TRADER classification. Free: 5 calls/day per IP. Paid:..."
+    },
+    {
+      "name": "multichain_gas_tracker",
+      "description": "Live gas price in Gwei and estimated USD cost for native transfers and DEX swaps across Base, Ethereum, Arbitrum, Optimism, Polygon, BSC and Avalanche in one parallel RPC call. Free: 5 calls/day per IP. Paid: $5 USDC Prepaid (2,500 calls..."
+    },
+    {
+      "name": "bulk_agent_wallet_trust_kya",
+      "description": "High-throughput 1-call batch KYA counterparty risk screening for up to 25 EVM wallets across Base, Ethereum, Arbitrum & Polygon: parallel RPC activity/USDC balances + GoPlus sanctions/phishing/mixer audit + aggregate batch verdict. Free:..."
+    },
+    {
+      "name": "bulk_crypto_desk_macro_pulse",
+      "description": "1-call institutional crypto desk brief fusing 4 live market feeds: BTC/ETH/SOL 200D macro risk gate, Deribit options IV & put/call ratio, Korea Upbit/Bithumb Kimchi Premium, and live whale buy/sell flow. Free: 5 calls/day per IP. Paid: $..."
+    }
+  ],
+  "resources": [],
+  "prompts": [],
+  "examples": [
+    {
+      "title": "Verify an EU B2B lead",
+      "description": "Enrich a business contact and verify email deliverability and VAT ID",
+      "prompt": "Run b2b_lead_enrich_pack on acme-gmbh.de and summarize the decision-maker email, MX/SPF/DMARC status, EU VAT ID and lead_readiness_score."
+    },
+    {
+      "title": "Score an x402 endpoint before paying",
+      "description": "Audit payability and wallet trust of an x402 endpoint",
+      "prompt": "Use x402_endpoint_payability_audit on https://radarbg.com/mcp/b2b_lead_enrich_pack and report whether it returns a valid HTTP 402 challenge with USDC pricing."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
