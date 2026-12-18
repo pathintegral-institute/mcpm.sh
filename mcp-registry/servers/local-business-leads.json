@@ -1,0 +1,47 @@
+{
+  "name": "local-business-leads",
+  "display_name": "VOYGR: Local Business Leads",
+  "description": "Finds US local businesses by type and city and returns the owner's name, business email and phone number, plus open/closed status and hours. Searches 16M+ US places. Builds lead lists and fills in a CSV you bring.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voygr-tech/local-business-leads"
+  },
+  "homepage": "https://voygr.tech/prospecting/",
+  "author": {
+    "name": "VOYGR",
+    "url": "https://voygr.tech"
+  },
+  "license": "MIT",
+  "categories": [
+    "Professional Apps",
+    "Web Services"
+  ],
+  "tags": [
+    "leads",
+    "local-business",
+    "sales",
+    "places",
+    "csv",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.voygr.tech/places/mcp",
+      "description": "Hosted streamable-HTTP MCP server. Sign in with OAuth in the browser when your client connects; no API key needed."
+    }
+  },
+  "examples": [
+    {
+      "title": "Build a lead list",
+      "description": "Find local businesses of one type in a city",
+      "prompt": "Find dental clinics in Austin, TX with the owner's name, business email and phone number."
+    },
+    {
+      "title": "Fill in a CSV",
+      "description": "Complete contact details for businesses you already have",
+      "prompt": "Here is my CSV of businesses. Fill in the owner name, email, phone and whether each one is still open."
+    }
+  ],
+  "is_official": true
+}
