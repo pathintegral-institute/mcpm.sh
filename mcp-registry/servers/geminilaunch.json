@@ -31,7 +31,7 @@
   "arguments": {
     "GEMINILAUNCH_API_KEY": {
       "description": "GeminiLaunch dashboard API key used as a Bearer token when selecting the http-api-key installation method instead of OAuth 2.1.",
-      "required": false
+      "required": true
     }
   },
   "installations": {
