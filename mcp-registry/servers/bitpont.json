@@ -1,0 +1,51 @@
+{
+  "name": "bitpont",
+  "display_name": "Bitpont",
+  "description": "Look up onchain markets, request swap and bridge quotes, and check transaction status. Public discovery works without a key. Other tools can change state or submit transactions and require the selected operation's permissions.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bitpont/mcp-server"
+  },
+  "homepage": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+  "author": {
+    "name": "Bitpont",
+    "url": "https://www.bitpont.com/"
+  },
+  "license": "Bitpont public integration materials license (local server), proprietary hosted backend",
+  "categories": ["Finance"],
+  "tags": ["defi", "swaps", "bridges", "market-data", "solana", "ethereum"],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://www.bitpont.com/api/v1/mcp",
+      "recommended": true,
+      "description": "Connect over Streamable HTTP. Review each tool's permissions before dispatch. Keep wallet approval enabled."
+    }
+  },
+  "examples": [
+    {
+      "title": "Inspect a bridge quote",
+      "description": "Check the network and token identifiers needed for a quote.",
+      "prompt": "Find bitpont_bridgeQuote and show its required inputs and permissions. Stop after inspecting the schema."
+    },
+    {
+      "title": "Preview a Solana swap",
+      "description": "Compare estimated output and minimum received.",
+      "prompt": "Quote 0.01 SOL to USDC on Solana at 50 bps slippage. Show the estimated output, minimum USDC received and fee. Stop at the quote without preparing, signing or submitting a transaction."
+    }
+  ],
+  "tools": [
+    {
+      "name": "bitpont_searchTools",
+      "description": "Find capabilities by product, route or name."
+    },
+    {
+      "name": "bitpont_getTool",
+      "description": "Inspect the exact input schema, permissions and scope of one capability."
+    },
+    {
+      "name": "bitpont_callTool",
+      "description": "Dispatch a selected capability after checking its requirements. This can change state or submit transactions."
+    }
+  ]
+}
