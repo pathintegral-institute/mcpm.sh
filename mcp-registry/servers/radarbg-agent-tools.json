@@ -1,0 +1,62 @@
+{
+  "name": "radarbg-agent-tools",
+  "display_name": "RadarBG Agent Tools",
+  "description": "Hosted Streamable HTTP MCP server with 1,100+ deterministic tools: email/domain auth (SPF/DKIM/DMARC), KYB & EU VAT, SEPA/IBAN, e-invoice & PDF parsing, OSV CVEs, prediction-market odds, crypto safety, web-to-Markdown and AI chat/extract/SERP. Free 100-call key (no card) or pay-per-call via x402 USDC on Base/Arbitrum/Polygon/Avalanche/Solana.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Radarbg/radar-mcp-server"
+  },
+  "homepage": "https://radarbg.com/mcp",
+  "author": {
+    "name": "RadarBG",
+    "url": "https://radarbg.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Web Services",
+    "Finance",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "x402",
+    "mcp",
+    "streamable-http",
+    "kyb",
+    "email-auth",
+    "domain-intel",
+    "pdf",
+    "invoice",
+    "osv",
+    "web-scraping",
+    "pay-per-call"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://radarbg.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP MCP endpoint (1,105 tools). Get a free 100-call key with `curl -X POST https://radarbg.com/api/trial-key` and enter it as RADARBG_API_KEY (sent as X-API-Key), or leave it blank for the anonymous 5 calls/day per IP; x402-priced tools are on https://radarbg.com/mcp/x402-core.",
+      "headers": {
+        "X-API-Key": "${RADARBG_API_KEY}"
+      }
+    },
+    "mcp-remote": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://radarbg.com/mcp/x402-core"
+      ],
+      "description": "Keyless stdio bridge to the 27-tool x402 pack (AI chat/extract/SERP/Whisper, email-auth, domain-intel, OSV, DeFi safety). Calls to paid tools return HTTP 402 with a pay-and-retry instruction; pay per call in USDC via x402 (Base/Arbitrum/Polygon/Avalanche/Solana) or use a free 100-call key at https://radarbg.com/mcp instead."
+    }
+  },
+  "arguments": {
+    "RADARBG_API_KEY": {
+      "description": "Free 100-call RadarBG trial key (rk_...) from POST https://radarbg.com/api/trial-key; optional — omit for anonymous 5 calls/day per IP",
+      "required": false,
+      "example": "rk_your_trial_key_here"
+    }
+  }
+}
