@@ -1,7 +1,7 @@
 {
   "name": "boim",
   "display_name": "BOIM (보임)",
-  "description": "Hosted read-only MCP server for finding Korean businesses (2.7M, all industries), public-procurement vendors (75,000+) and open public bids. No auth for the free tier, which returns up to 5 results per tool plus a link to the full public list; full results need a BOIM API key.",
+  "description": "Hosted read-only MCP server for finding Korean businesses (2.7M+, all industries), self-registered vendor cards and traditional markets. No auth for the free tier, which returns up to 5 results per tool plus a link to the full public list; full results need a BOIM API key.",
   "repository": {
     "type": "git",
     "url": "https://github.com/kikiyop1101/boim-mcp"
@@ -19,8 +19,7 @@
   "tags": [
     "korea",
     "business-directory",
-    "public-procurement",
-    "public-bids",
+    "traditional-markets",
     "remote"
   ],
   "installations": {
@@ -39,15 +38,11 @@
     },
     {
       "name": "search_vendors",
-      "description": "Vendor cards built from Public Procurement Service data (all item categories, last 12 months of records) plus information registered by the businesses; filter by item, category group, region, name or certification."
+      "description": "Vendor cards that shops and companies registered on BOIM themselves; filter by what they do, region or name."
     },
     {
       "name": "get_vendor",
-      "description": "Full vendor card: records and amounts by item, main buyer agencies and regions, contract types, unit-price range, certifications, sources and update date."
-    },
-    {
-      "name": "find_public_bids",
-      "description": "Open public bids in all fields from KONEPS, Defense e-Procurement, LH, K-water and Nuri-jangteo, closest deadline first, with source links."
+      "description": "Full self-registered vendor card: what they do, service area, contact, menu and prices, business status check, sources and update date."
     },
     {
       "name": "find_local_shops",
@@ -55,7 +50,7 @@
     },
     {
       "name": "list_categories",
-      "description": "Procurement category groups and item names with vendor counts."
+      "description": "The business categories find_businesses accepts, with nationwide business counts."
     }
   ]
 }
