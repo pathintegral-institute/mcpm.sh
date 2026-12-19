@@ -7,6 +7,9 @@
     "url": "https://github.com/bitpont/mcp-server"
   },
   "homepage": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/",
+  "links": {
+    "homepage": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"
+  },
   "author": {
     "name": "Bitpont",
     "url": "https://www.bitpont.com/"
