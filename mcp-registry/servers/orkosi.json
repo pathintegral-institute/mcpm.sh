@@ -1,0 +1,70 @@
+{
+  "name": "orkosi",
+  "display_name": "Orkosi",
+  "description": "Build, host and run web apps and sites from your assistant. Also search, social, blog, ads, e-mail.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Orkosi/orkosi-mcp"
+  },
+  "homepage": "https://orkosi.com/docs/ai-agents",
+  "author": {
+    "name": "Orkosi",
+    "url": "https://orkosi.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Web Services"
+  ],
+  "tags": [
+    "hosting",
+    "deploy",
+    "web-apps",
+    "seo",
+    "social",
+    "blog",
+    "ads",
+    "email"
+  ],
+  "arguments": {
+    "ORKOSI_API_KEY": {
+      "description": "Orkosi API key, asked only by the http-api-key entry (the http entry signs in with OAuth and needs none). Created in the Orkosi app under Integrations, API. Never commit your key.",
+      "required": true
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://orkosi.com/api/v1/public/mcp",
+      "description": "Hosted Streamable HTTP, nothing to install. Use an OAuth-capable MCP client: the first call answers 401 and the client opens the Orkosi sign-in (OAuth 2.1 with dynamic client registration). An account is free to create. Through mcpm's own proxy (mcpm run), which passes only the address and headers, use the http-api-key entry.",
+      "recommended": true
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://orkosi.com/api/v1/public/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ORKOSI_API_KEY}"
+      },
+      "description": "The same hosted Streamable HTTP endpoint with a caller-owned Orkosi API key instead of OAuth."
+    }
+  },
+  "examples": [
+    {
+      "title": "List products",
+      "description": "See the products of the workspace",
+      "prompt": "List my Orkosi products."
+    },
+    {
+      "title": "Search audit",
+      "description": "Audit a website for search",
+      "prompt": "Audit my website for search."
+    },
+    {
+      "title": "Social post draft",
+      "description": "Draft a post for a connected social account",
+      "prompt": "Draft a post for my Facebook page."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
