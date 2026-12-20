@@ -28,7 +28,7 @@
     "http": {
       "type": "http",
       "url": "https://api.voygr.tech/mcp",
-      "description": "Hosted streamable-HTTP MCP server. Sign in with OAuth in the browser when your client connects, or use a VOYGR API key."
+      "description": "Hosted streamable-HTTP MCP server. Sign in with OAuth in the browser when your client connects; no API key needed."
     }
   },
   "examples": [
