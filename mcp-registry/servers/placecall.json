@@ -1,0 +1,52 @@
+{
+  "name": "placecall",
+  "display_name": "VOYGR PlaceCall",
+  "description": "Lets your AI agent call US businesses to book or cancel reservations and appointments, ask about hours, prices and availability, and get quotes. Gets through phone menus and hold, and returns the verified outcome and full transcript. First calls free.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/voygr-tech/placecall"
+  },
+  "homepage": "https://voygr.tech/placecall/",
+  "author": {
+    "name": "VOYGR",
+    "url": "https://voygr.tech"
+  },
+  "license": "MIT",
+  "categories": [
+    "Productivity",
+    "Messaging"
+  ],
+  "tags": [
+    "phone-calls",
+    "voice",
+    "reservations",
+    "appointments",
+    "local-business",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.voygr.tech/mcp",
+      "description": "Hosted streamable-HTTP MCP server. Sign in with OAuth in the browser when your client connects; an API key is optional."
+    }
+  },
+  "examples": [
+    {
+      "title": "Book a reservation",
+      "description": "Call a restaurant to book a table",
+      "prompt": "Call the restaurant and book a table for 4 this Friday at 7pm under my name."
+    },
+    {
+      "title": "Ask about availability",
+      "description": "Call a business to check hours, prices or availability",
+      "prompt": "Call the dentist's office and ask if they have any cleaning appointments next week and what it costs."
+    },
+    {
+      "title": "Get a quote",
+      "description": "Call a local service business for a quote",
+      "prompt": "Call the moving company and get a quote for a one-bedroom move within the city."
+    }
+  ],
+  "is_official": true
+}
