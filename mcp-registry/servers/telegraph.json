@@ -1,0 +1,97 @@
+{
+  "name": "telegraph",
+  "display_name": "Telegraph",
+  "description": "Outside intelligence on demand for agents: one plain-language ask returns live data, research or a check (crypto, stock and FX prices, weather, web, news and academic search, security, sanctions and address-risk checks, code review, fact checks) from providers ranked by measured performance, with who answered and what it cost. Asks are paid per answer from an Anjoman API key; the browse tools are free.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/telegraphprotocol/telegraph-mcp"
+  },
+  "homepage": "https://anjoman.ai/dashboard/integrations",
+  "author": {
+    "name": "Telegraph Protocol",
+    "url": "https://github.com/telegraphprotocol"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "AI Systems"
+  ],
+  "tags": [
+    "search",
+    "research",
+    "live-data",
+    "crypto",
+    "finance",
+    "security",
+    "fact-check"
+  ],
+  "arguments": {
+    "TELEGRAPH_API_KEY": {
+      "description": "Anjoman API key (starts with anjoman_), from https://anjoman.ai/dashboard/api-keys. Without it only the free browse tools work.",
+      "required": true,
+      "example": "anjoman_your_key_here"
+    }
+  },
+  "tools": [
+    {
+      "name": "telegraph_ask",
+      "description": "Ask for outside intelligence in plain words (live data, research or a check); returns one answer with who answered, its status and what it cost. Paid."
+    },
+    {
+      "name": "telegraph_ask_miner",
+      "description": "Ask one named provider (miner) directly. Paid."
+    },
+    {
+      "name": "telegraph_find_intents",
+      "description": "Find the exact intent names and parameters for a structured ask. Free."
+    },
+    {
+      "name": "telegraph_intent",
+      "description": "Show one intent's parameters and answer format. Free."
+    },
+    {
+      "name": "telegraph_find_miners",
+      "description": "List the providers (miners) that serve an intent. Free."
+    },
+    {
+      "name": "telegraph_ranking",
+      "description": "Show how the providers for an intent are ranked by measured performance. Free."
+    },
+    {
+      "name": "telegraph_account",
+      "description": "Show the account balance, spend limits and what recent asks cost. Free."
+    },
+    {
+      "name": "telegraph_docs",
+      "description": "How Telegraph works: getting started, payments, intents and ranking, errors. Free."
+    }
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@telegraphprotocol/telegraph-protocol-mcp@latest"
+      ],
+      "package": "@telegraphprotocol/telegraph-protocol-mcp",
+      "env": {
+        "TELEGRAPH_API_KEY": "${TELEGRAPH_API_KEY}"
+      },
+      "description": "Run the published npm package over stdio. Needs Node 20 or later.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Live price check",
+      "description": "Get a current market price with its source",
+      "prompt": "Use Telegraph to get the current BTC price in USD and tell me who answered and what it cost."
+    },
+    {
+      "title": "Research question",
+      "description": "Ask a whole research question in one go",
+      "prompt": "Ask Telegraph for the three most cited 2025 papers on retrieval-augmented generation, with links."
+    }
+  ]
+}
