@@ -1,0 +1,183 @@
+{
+  "name": "nano-currency-mcp-server",
+  "display_name": "Nano Currency",
+  "description": "Look up [Nano (XNO)](https://nano.org) accounts and blocks through a Nano node's RPC, send capped amounts of XNO from a configured account, and create x402 payment headers paid in Nano.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kilkelly/nano-currency-mcp-server"
+  },
+  "homepage": "https://github.com/kilkelly/nano-currency-mcp-server",
+  "author": {
+    "name": "kilkelly"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance"
+  ],
+  "tags": [
+    "Nano",
+    "XNO",
+    "Cryptocurrency",
+    "Payments",
+    "x402"
+  ],
+  "installations": {
+    "custom": {
+      "type": "custom",
+      "command": "node",
+      "args": [
+        "/path/to/nano-currency-mcp-server/nano-currency.js"
+      ],
+      "env": {
+        "NANO_RPC_URL": "${NANO_RPC_URL}",
+        "NANO_PRIVATE_KEY": "${NANO_PRIVATE_KEY}"
+      },
+      "description": "Clone the repository, run `npm install`, then run the server with Node.js"
+    }
+  },
+  "examples": [
+    {
+      "title": "Check an account balance",
+      "description": "Read the balance, representative and frontier block of a Nano account.",
+      "prompt": "Call `nano_account_info` for nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3."
+    },
+    {
+      "title": "Inspect a block",
+      "description": "Retrieve the details of a Nano block by its hash.",
+      "prompt": "Call `block_info` with the hash of the account's frontier block."
+    },
+    {
+      "title": "Send a small amount",
+      "description": "Send XNO from the configured account, within the server's maximum send amount.",
+      "prompt": "Send 0.001 XNO to nano_... with `nano_send`."
+    }
+  ],
+  "arguments": {
+    "NANO_RPC_URL": {
+      "description": "URL of a Nano node RPC endpoint, local or hosted (for example the public https://node.somenano.com/proxy).",
+      "required": true,
+      "example": "https://node.somenano.com/proxy"
+    },
+    "NANO_PRIVATE_KEY": {
+      "description": "Private key (not the wallet seed) of the account to send from. Only needed by the send, my-account and x402 tools; use an account holding a small balance.",
+      "required": false,
+      "example": "your_private_key_here"
+    },
+    "NANO_WORK_GENERATION_URL": {
+      "description": "Endpoint that answers work_generate for proof of work. Defaults to NANO_RPC_URL.",
+      "required": false,
+      "example": "https://node.somenano.com/proxy"
+    },
+    "NANO_MAX_SEND_AMOUNT": {
+      "description": "Maximum XNO per send (default 0.01). Set this or RAW_MAX_SEND_AMOUNT, not both.",
+      "required": false,
+      "example": "0.01"
+    },
+    "RAW_MAX_SEND_AMOUNT": {
+      "description": "Maximum raw units per send (1 XNO = 10^30 raw). Set this or NANO_MAX_SEND_AMOUNT, not both.",
+      "required": false,
+      "example": "10000000000000000000000000000"
+    }
+  },
+  "tools": [
+    {
+      "name": "raw_send",
+      "description": "Send a specified amount of raw units from a predefined Nano account to a destination Nano account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destination_account": {
+            "type": "string",
+            "description": "Nano account to send the raw units to"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Amount of raw units to send. Raw units only, not nano units."
+          }
+        },
+        "required": [
+          "destination_account",
+          "amount"
+        ]
+      }
+    },
+    {
+      "name": "nano_send",
+      "description": "Send a specified amount of nano units from a predefined Nano account to a destination Nano account.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destination_account": {
+            "type": "string",
+            "description": "Nano account to send the nano to"
+          },
+          "amount": {
+            "type": "string",
+            "description": "Amount of nano units to send, as a decimal number, for example 0.001"
+          }
+        },
+        "required": [
+          "destination_account",
+          "amount"
+        ]
+      }
+    },
+    {
+      "name": "nano_account_info",
+      "description": "Retrieve detailed information about a specific Nano account, including balance (in nano and raw units), representative, and frontier block.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "account": {
+            "type": "string",
+            "description": "Nano account to get information about"
+          }
+        },
+        "required": [
+          "account"
+        ]
+      }
+    },
+    {
+      "name": "nano_my_account_info",
+      "description": "Retrieve detailed information about my Nano account, including balance (in nano and raw units), representative, and frontier block. This is the account that is used to send Nano from.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "block_info",
+      "description": "Retrieve detailed information about a specific Nano block.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string",
+            "description": "Hash for the Nano block to get information about"
+          }
+        },
+        "required": [
+          "hash"
+        ]
+      }
+    },
+    {
+      "name": "x402_payment_signature_exact_scheme_create",
+      "description": "Create the PAYMENT-SIGNATURE header for Nano exact scheme x402 transaction.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "x402_payment_required_header": {
+            "type": "string",
+            "description": "PAYMENT-REQUIRED header returned by a x402 Resource Server."
+          }
+        },
+        "required": [
+          "x402_payment_required_header"
+        ]
+      }
+    }
+  ]
+}
