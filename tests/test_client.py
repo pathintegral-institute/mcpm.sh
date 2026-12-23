@@ -413,7 +413,7 @@ def test_client_edit_non_interactive_add_server(monkeypatch):
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
     mock_client_manager.update_servers.return_value = None
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.apply_server_changes.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -436,12 +436,10 @@ def test_client_edit_non_interactive_add_server(monkeypatch):
     assert result.exit_code == 0
     assert "Successfully updated" in result.output
 
-    # Verify that add_server was called with the prefixed server name
-    mock_client_manager.add_server.assert_called()
-    # Check that add_server was called with a server config for the prefixed server name
-    call_args = mock_client_manager.add_server.call_args
-    assert call_args is not None
-    server_config = call_args[0][0]  # First positional argument
+    mock_client_manager.apply_server_changes.assert_called_once()
+    _, removals, additions = mock_client_manager.apply_server_changes.call_args.args
+    assert not removals
+    [server_config] = additions
     assert server_config.name == "mcpm_test-server"
     assert server_config.command == "mcpm"
     assert server_config.args == ["run", "test-server"]
@@ -459,7 +457,6 @@ def test_client_edit_non_interactive_remove_server(monkeypatch):
     existing_mcpm_server.args = ["run", "existing-server"]
     mock_client_manager.get_servers.return_value = {"mcpm_existing-server": existing_mcpm_server}
     mock_client_manager.update_servers.return_value = None
-    mock_client_manager.remove_server_by_key.return_value = None
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -482,7 +479,9 @@ def test_client_edit_non_interactive_remove_server(monkeypatch):
     assert result.exit_code == 0
     assert "Cursor Configuration Management" in result.output
 
-    mock_client_manager.remove_server_by_key.assert_called_with("mcpm_existing-server")
+    mock_client_manager.apply_server_changes.assert_called_once_with(
+        mock_client_manager.get_servers.return_value, ["mcpm_existing-server"], []
+    )
 
 
 def test_client_edit_non_interactive_set_servers(monkeypatch):
@@ -498,8 +497,7 @@ def test_client_edit_non_interactive_set_servers(monkeypatch):
             "args": ["run", "old-server"]
         }
     }
-    mock_client_manager.add_server.return_value = None
-    mock_client_manager.remove_server_by_key.return_value = None
+    mock_client_manager.apply_server_changes.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -524,9 +522,10 @@ def test_client_edit_non_interactive_set_servers(monkeypatch):
 
     assert result.exit_code == 0
     assert "Successfully updated" in result.output
-    # Verify that add_server was called for the new servers
-    assert mock_client_manager.add_server.call_count == 2
-    mock_client_manager.remove_server_by_key.assert_called_with("mcpm_old-server")
+    mock_client_manager.apply_server_changes.assert_called_once()
+    _, removals, additions = mock_client_manager.apply_server_changes.call_args.args
+    assert removals == ["mcpm_old-server"]
+    assert {config.name for config in additions} == {"mcpm_server1", "mcpm_server2"}
 
 
 def test_client_edit_non_interactive_add_profile(monkeypatch):
@@ -536,7 +535,7 @@ def test_client_edit_non_interactive_add_profile(monkeypatch):
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.apply_server_changes.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -563,8 +562,7 @@ def test_client_edit_non_interactive_add_profile(monkeypatch):
 
     assert result.exit_code == 0
     assert "Successfully updated" in result.output
-    # Verify that add_server was called for the profile
-    assert mock_client_manager.add_server.called
+    assert mock_client_manager.apply_server_changes.call_args.args[2]
 
 
 def test_client_edit_non_interactive_server_not_found(monkeypatch):
@@ -603,7 +601,7 @@ def test_client_edit_with_force_flag(monkeypatch):
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.apply_server_changes.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -623,8 +621,7 @@ def test_client_edit_with_force_flag(monkeypatch):
 
     assert result.exit_code == 0
     assert "Successfully updated" in result.output
-    # Verify add_server was called for the new server
-    assert mock_client_manager.add_server.called
+    assert mock_client_manager.apply_server_changes.call_args.args[2]
 
 
 def test_client_edit_command_help():

@@ -139,7 +139,7 @@ def test_failed_removal_reports_failure(tmp_path, monkeypatch):
     result = CliRunner().invoke(edit_client, ["rovo-cli", "--file", str(path), "--remove-server", "demo", "--force"])
     assert "Successfully updated" not in result.output
     assert result.exit_code == 1
-    assert "Failed to remove" in result.output
+    assert "Failed to save client changes" in result.output
     assert path.read_text() == original
 
 

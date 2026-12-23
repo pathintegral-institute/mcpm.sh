@@ -67,10 +67,6 @@ class FiveireManager(JSONClientManager):
             return super().remove_server(key)
         return False
 
-    def remove_server_by_key(self, key: str) -> bool:
-        # A display name can refer to a different entry than this storage key.
-        return super().remove_server(key)
-
     def to_client_format(self, server_config: ServerConfig) -> Dict[str, Any]:
         """Convert ServerConfig to client-specific format
 

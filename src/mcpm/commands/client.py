@@ -382,13 +382,13 @@ def edit_client(
     )
 
 
-def _get_current_client_mcpm_state(client_manager, *, strict=False):
+def _get_current_client_mcpm_state(client_manager, *, strict=False, snapshot=None):
     """Map each managed profile and server name to all its stored configuration keys."""
     profiles = {}
     individual_servers = {}
 
     try:
-        client_servers = client_manager.get_servers()
+        client_servers = client_manager.get_servers() if snapshot is None else snapshot
         for server_name, server_config in client_servers.items():
             # Normalize command + args across formats:
             #   ServerConfig object: .command (str) + .args (list)
@@ -646,18 +646,17 @@ def _save_config_with_profiles_and_servers(
             additions.append(server_config)
 
         # A custom or native entry may already occupy a generated key.
-        reserved = set(client_manager.get_servers()).difference(removals)
+        snapshot = client_manager.get_servers()
+        if _get_current_client_mcpm_state(client_manager, strict=True, snapshot=snapshot) != (profiles, servers):
+            raise ValueError("Managed servers changed during edit. Reopen the selection and try again.")
+        reserved = set(snapshot).difference(removals)
         for server_config in additions:
             if server_config.name in reserved:
                 raise ValueError(f"Conflicting server key: {server_config.name}")
             reserved.add(server_config.name)
 
-        for key in removals:
-            if client_manager.remove_server_by_key(key) is False:
-                raise ValueError(f"Failed to remove {key}")
-        for server_config in additions:
-            if client_manager.add_server(server_config) is False:
-                raise ValueError(f"Failed to add {server_config.name}")
+        if (removals or additions) and client_manager.apply_server_changes(snapshot, removals, additions) is False:
+            raise ValueError("Failed to save client changes")
 
         console.print(f"[green]Successfully updated {client_name} configuration![/]")
         console.print(f"[dim]Config saved to: {config_path}[/]")
