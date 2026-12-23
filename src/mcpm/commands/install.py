@@ -176,8 +176,9 @@ def prompt_with_default(prompt_text, default="", hide_input=False, required=Fals
             return prompt_with_default(prompt_text, default, hide_input, required, force)
 
         return result
-    except (KeyboardInterrupt, EOFError):
-        raise click.Abort()
+    except (KeyboardInterrupt, EOFError, getpass.GetPassWarning):
+        # from None keeps the default value out of any traceback
+        raise click.Abort() from None
 
 
 @click.command()
