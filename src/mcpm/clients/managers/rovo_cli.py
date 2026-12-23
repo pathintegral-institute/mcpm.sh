@@ -10,6 +10,8 @@ from mcpm.core.schema import CustomServerConfig, RemoteServerConfig, ServerConfi
 
 
 class RovoCliManager(JSONClientManager):
+    # MCPM import replaces native settings with stdio commands, losing transport and instructions.
+    supports_import = False
     client_key = "rovo-cli"
     display_name = "Rovo CLI"
     download_url = "https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta"
@@ -30,9 +32,23 @@ class RovoCliManager(JSONClientManager):
             raise ValueError("Expected a Rovo CLI configuration with an mcpServers object")
         if not all(isinstance(entry, dict) for entry in config["mcpServers"].values()):
             raise ValueError("Expected each Rovo CLI server entry to be an object")
+        for name, entry in config["mcpServers"].items():
+            transport = entry.get("transport", "http" if "url" in entry else "stdio")
+            field = (
+                {"http": "url", "sse": "url", "stdio": "command"}.get(transport) if isinstance(transport, str) else None
+            )
+            if not field or not isinstance(entry.get(field), str) or not entry[field].strip():
+                raise ValueError(f"Invalid Rovo CLI server entry: {name}")
+            try:
+                super().from_client_format(name, entry)
+            except ValueError:
+                # Validation details can contain environment variables or request headers.
+                raise ValueError(f"Invalid Rovo CLI server entry: {name}") from None
         return config
 
     def to_client_format(self, server_config: ServerConfig) -> dict[str, Any]:
+        if server_config.enabled is False:
+            raise ValueError("Rovo CLI disabled state cannot be set in mcp.json")
         if isinstance(server_config, CustomServerConfig):
             return server_config.config.copy()
         if isinstance(server_config, RemoteServerConfig):

@@ -54,3 +54,89 @@ def test_rovo_rejects_invalid_config_without_overwriting(tmp_path, content):
     with pytest.raises(ValueError):
         manager.get_server("broken")
     assert path.read_text() == content
+
+
+@pytest.mark.parametrize("entry", [{}, {"command": 5}, {"transport": "sse"}, {"transport": "http", "command": "bad"}])
+def test_invalid_server_prevents_changes(tmp_path, entry):
+    path = tmp_path / "mcp.json"
+    original = json.dumps({"mcpServers": {"broken": entry}})
+    path.write_text(original)
+    manager = ClientRegistry.get_client_manager("rovo-cli", str(path))
+    with pytest.raises(ValueError):
+        manager.add_server(STDIOServerConfig(name="demo", command="example"))
+    assert path.read_text() == original
+
+
+@pytest.mark.parametrize("original,options", [("{", []), ("{}", ["--disabled"])])
+def test_edit_rejects_unsafe_add(tmp_path, monkeypatch, original, options):
+    from click.testing import CliRunner
+
+    from mcpm.commands.client import edit_client, global_config_manager
+
+    path = tmp_path / "mcp.json"
+    path.write_text(original)
+    monkeypatch.setattr(
+        global_config_manager, "list_servers", lambda: {"demo": STDIOServerConfig(name="demo", command="example")}
+    )
+    result = CliRunner().invoke(
+        edit_client, ["rovo-cli", "--file", str(path), "--add-server", "demo", "--force", *options]
+    )
+    assert "Successfully updated" not in result.output
+    assert result.exit_code == 1
+    assert "Error" in result.output
+    assert path.read_text() == original
+
+
+def test_import_does_not_replace_native_servers(tmp_path, monkeypatch):
+    from click.testing import CliRunner
+
+    from mcpm.commands.client import import_client
+
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv("USERPROFILE", str(tmp_path))
+    monkeypatch.setattr("shutil.which", lambda name: "/bin/rovo")
+    path = tmp_path / ".rovo" / "mcp.json"
+    path.parent.mkdir()
+    original = json.dumps(
+        {
+            "mcpServers": {
+                "events": {"transport": "sse", "url": "https://example.org/sse"},
+                "local": {"command": "demo", "transport": "stdio"},
+            }
+        }
+    )
+    path.write_text(original)
+    result = CliRunner().invoke(import_client, ["rovo-cli"])
+    assert "import is not supported" in result.output
+    assert path.read_text() == original
+
+
+def test_invalid_server_error_does_not_echo_environment(tmp_path):
+    path = tmp_path / "mcp.json"
+    entry = {"command": "demo", "env": ["private-value"]}
+    path.write_text(json.dumps({"mcpServers": {"broken": entry}}))
+    manager = ClientRegistry.get_client_manager("rovo-cli", str(path))
+    with pytest.raises(ValueError) as error:
+        manager.get_server("broken")
+    assert "private-value" not in str(error.value)
+
+
+def test_failed_removal_reports_failure(tmp_path, monkeypatch):
+    from click.testing import CliRunner
+
+    from mcpm.commands.client import edit_client, global_config_manager
+
+    path = tmp_path / "mcp.json"
+    entry = {"command": "mcpm", "args": ["run", "demo"], "transport": "stdio"}
+    original = json.dumps({"mcpServers": {"mcpm_demo": entry}})
+    path.write_text(original)
+    manager = ClientRegistry.get_client_manager("rovo-cli", str(path))
+    monkeypatch.setattr(type(manager), "_save_config", lambda self, config: False)
+    monkeypatch.setattr(
+        global_config_manager, "list_servers", lambda: {"demo": STDIOServerConfig(name="demo", command="example")}
+    )
+    result = CliRunner().invoke(edit_client, ["rovo-cli", "--file", str(path), "--remove-server", "demo", "--force"])
+    assert "Successfully updated" not in result.output
+    assert result.exit_code == 1
+    assert "Failed to remove" in result.output
+    assert path.read_text() == original

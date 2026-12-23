@@ -384,7 +384,7 @@ def edit_client(
     )
 
 
-def _get_current_client_mcpm_state(client_manager, global_server_names=None):
+def _get_current_client_mcpm_state(client_manager, global_server_names=None, *, strict=False):
     """Get current profiles and individual servers from client config.
 
     Detects both mcpm-proxied entries (command=mcpm run <name>) and
@@ -422,7 +422,8 @@ def _get_current_client_mcpm_state(client_manager, global_server_names=None):
                 elif len(args) >= 2 and args[0] == "run":
                     individual_servers.append(args[1])
     except Exception:
-        pass
+        if strict:
+            raise
 
     return profiles, individual_servers
 
@@ -811,6 +812,10 @@ def import_client(client_name):
 
     client_info = ClientRegistry.get_client_info(client_name)
     display_name = client_info.get("name", client_name)
+
+    if not getattr(client_manager, "supports_import", True):
+        print_error(f"{display_name} import is not supported. Native server settings cannot be preserved.")
+        return
 
     # Check if client is installed
     if not client_manager.is_client_installed():
@@ -1209,7 +1214,7 @@ def _edit_client_non_interactive(
 
         # Get current client state
         current_profiles, current_individual_servers = _get_current_client_mcpm_state(
-            client_manager, global_server_names=set(global_servers.keys())
+            client_manager, global_server_names=set(global_servers.keys()), strict=any(server_options + profile_options)
         )
 
         # Start with current state
@@ -1331,43 +1336,35 @@ def _edit_client_non_interactive(
 
         # Remove old profile configurations
         for profile_name in set(current_profiles) - final_profiles:
-            try:
-                profile_server_name = f"mcpm_profile_{profile_name}"
-                client_manager.remove_server(profile_server_name)
-            except Exception:
-                pass  # Profile might not exist
+            profile_server_name = f"mcpm_profile_{profile_name}"
+            if client_manager.remove_server(profile_server_name) is False:
+                raise ValueError(f"Failed to remove {profile_server_name}")
 
         # Add new profile configurations
         for profile_name in final_profiles - set(current_profiles):
-            try:
-                profile_server_name = f"mcpm_profile_{profile_name}"
-                server_config = STDIOServerConfig(
-                    name=profile_server_name, command="mcpm", args=["profile", "run", profile_name]
-                )
-                client_manager.add_server(server_config)
-            except Exception as e:
-                console.print(f"[red]Error adding profile {profile_name}: {e}[/]")
+            profile_server_name = f"mcpm_profile_{profile_name}"
+            server_config = STDIOServerConfig(
+                name=profile_server_name, command="mcpm", args=["profile", "run", profile_name]
+            )
+            if client_manager.add_server(server_config) is False:
+                raise ValueError(f"Failed to add {server_config.name}")
 
         # Apply server changes
         # Remove old server configurations
         for server_name in set(current_individual_servers) - final_servers:
-            try:
-                prefixed_name = f"mcpm_{server_name}"
-                client_manager.remove_server(prefixed_name)
-            except Exception:
-                pass  # Server might not exist
+            prefixed_name = f"mcpm_{server_name}"
+            if client_manager.remove_server(prefixed_name) is False:
+                raise ValueError(f"Failed to remove {prefixed_name}")
 
         # Add new server configurations
         for server_name in final_servers - set(current_individual_servers):
-            try:
-                prefixed_name = f"mcpm_{server_name}"
-                enabled_value = False if disabled else None
-                server_config = STDIOServerConfig(
-                    name=prefixed_name, command="mcpm", args=["run", server_name], enabled=enabled_value
-                )
-                client_manager.add_server(server_config)
-            except Exception as e:
-                console.print(f"[red]Error adding server {server_name}: {e}[/]")
+            prefixed_name = f"mcpm_{server_name}"
+            enabled_value = False if disabled else None
+            server_config = STDIOServerConfig(
+                name=prefixed_name, command="mcpm", args=["run", server_name], enabled=enabled_value
+            )
+            if client_manager.add_server(server_config) is False:
+                raise ValueError(f"Failed to add {server_config.name}")
 
         console.print(f"[green]✅ Successfully updated {display_name} configuration[/]")
         console.print(f"[green]✅ {len(final_profiles)} profiles and {len(final_servers)} servers configured[/]")
