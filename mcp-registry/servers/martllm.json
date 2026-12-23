@@ -34,7 +34,7 @@
     }
   },
   "arguments": {
-    "MARKETLLM_API_KEY": {
+    "MARTLLM_API_KEY": {
       "description": "Account API key from https://martllm.com, required for generation tools",
       "required": false,
       "example": "mlm_live_..."
