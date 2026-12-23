@@ -1,0 +1,66 @@
+{
+  "name": "nest-scales",
+  "display_name": "Nest by SCALES",
+  "description": "Personal organizer for weekly goals, tasks, focus sessions and promises made to people. Hosted server with OAuth sign-in and a free account. It never sends messages. Not related to Google Nest.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scales-baby/nest-cli"
+  },
+  "homepage": "https://nest.scales.baby/docs/",
+  "author": {
+    "name": "SCALES",
+    "url": "https://github.com/scales-baby"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Productivity"
+  ],
+  "tags": [
+    "goals",
+    "tasks",
+    "focus-timer",
+    "personal-organizer",
+    "remote",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://nest.scales.baby/mcp",
+      "description": "Hosted Streamable HTTP server. Your MCP client signs in to Nest with OAuth 2.1. No API key.",
+      "recommended": true
+    }
+  },
+  "tools": [
+    { "name": "get_today_loop", "description": "Show today and this week. Reads only." },
+    { "name": "search_tasks", "description": "Search tasks. Reads only." },
+    { "name": "create_task", "description": "Add a goal, task or promise." },
+    { "name": "update_task", "description": "Update a task." },
+    { "name": "complete_task", "description": "Complete a task." },
+    { "name": "start_focus", "description": "Start a focus session on a task." },
+    { "name": "get_focus", "description": "Check the focus session. Reads only." },
+    { "name": "finish_focus", "description": "Finish the focus session." },
+    { "name": "get_person_dossier", "description": "Prepare for a conversation with someone in your contacts. Reads only. Not available on encrypted accounts." },
+    { "name": "create_person", "description": "Add a person. Not available on encrypted accounts." },
+    { "name": "log_touchpoint", "description": "Save a conversation note. Not available on encrypted accounts." },
+    { "name": "suggest_warm_intros", "description": "Suggest introductions between your contacts. Reads only. Not available on encrypted accounts." }
+  ],
+  "examples": [
+    {
+      "title": "Weekly goals",
+      "description": "See this week's goals and what is at risk",
+      "prompt": "What are my goals this week, and which one is at risk?"
+    },
+    {
+      "title": "Focus session",
+      "description": "Start a timer on a task",
+      "prompt": "Start 45 minutes on the pitch deck."
+    },
+    {
+      "title": "Close a task",
+      "description": "Complete a task and add a reminder",
+      "prompt": "Done. Close that task and remind me to check in on Tuesday."
+    }
+  ],
+  "is_official": true
+}
