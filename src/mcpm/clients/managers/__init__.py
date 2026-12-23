@@ -14,6 +14,7 @@ from mcpm.clients.managers.fiveire import FiveireManager
 from mcpm.clients.managers.gemini_cli import GeminiCliManager
 from mcpm.clients.managers.goose import GooseClientManager
 from mcpm.clients.managers.qwen_cli import QwenCliManager
+from mcpm.clients.managers.rovo_cli import RovoCliManager
 from mcpm.clients.managers.trae import TraeManager
 from mcpm.clients.managers.vscode import VSCodeManager
 from mcpm.clients.managers.windsurf import WindsurfManager
@@ -28,6 +29,7 @@ __all__ = [
     "FiveireManager",
     "GooseClientManager",
     "QwenCliManager",
+    "RovoCliManager",
     "TraeManager",
     "VSCodeManager",
     "GeminiCliManager",

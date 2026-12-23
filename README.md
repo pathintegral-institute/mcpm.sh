@@ -67,6 +67,7 @@ MCPM will support managing MCP servers for the following clients:
 - 🔥 5ire
 - 🦘 Roo Code
 - 💻 OpenCode
+- 💻 [Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta) (`rovo-cli`)
 - ✨ More clients coming soon...
 
 ## 🔥 Command Line Interface (CLI)
