@@ -459,7 +459,7 @@ def test_client_edit_non_interactive_remove_server(monkeypatch):
     existing_mcpm_server.args = ["run", "existing-server"]
     mock_client_manager.get_servers.return_value = {"mcpm_existing-server": existing_mcpm_server}
     mock_client_manager.update_servers.return_value = None
-    mock_client_manager.remove_server.return_value = None
+    mock_client_manager.remove_server_by_key.return_value = None
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -482,8 +482,7 @@ def test_client_edit_non_interactive_remove_server(monkeypatch):
     assert result.exit_code == 0
     assert "Cursor Configuration Management" in result.output
 
-    # Verify that remove_server was called with the prefixed server name
-    mock_client_manager.remove_server.assert_called_with("mcpm_existing-server")
+    mock_client_manager.remove_server_by_key.assert_called_with("mcpm_existing-server")
 
 
 def test_client_edit_non_interactive_set_servers(monkeypatch):
@@ -500,7 +499,7 @@ def test_client_edit_non_interactive_set_servers(monkeypatch):
         }
     }
     mock_client_manager.add_server.return_value = None
-    mock_client_manager.remove_server.return_value = None
+    mock_client_manager.remove_server_by_key.return_value = None
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -527,8 +526,7 @@ def test_client_edit_non_interactive_set_servers(monkeypatch):
     assert "Successfully updated" in result.output
     # Verify that add_server was called for the new servers
     assert mock_client_manager.add_server.call_count == 2
-    # Verify that remove_server was called for the old server
-    mock_client_manager.remove_server.assert_called_with("mcpm_old-server")
+    mock_client_manager.remove_server_by_key.assert_called_with("mcpm_old-server")
 
 
 def test_client_edit_non_interactive_add_profile(monkeypatch):

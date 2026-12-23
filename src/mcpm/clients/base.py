@@ -117,6 +117,10 @@ class BaseClientManager(abc.ABC):
         """
         pass
 
+    def remove_server_by_key(self, key: str) -> bool:
+        """Remove an entry using the storage key returned by get_servers()."""
+        return self.remove_server(key)
+
     @abc.abstractmethod
     def get_client_info(self) -> Dict[str, str]:
         """Get information about this client

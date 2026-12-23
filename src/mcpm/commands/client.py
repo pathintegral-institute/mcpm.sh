@@ -621,20 +621,20 @@ def _save_config_with_profiles_and_servers(
         if disabled_servers and not getattr(client_manager, "supports_disabled_servers", True):
             raise ValueError(f"{client_name} does not support adding disabled servers")
 
-        for current, selected in ((profiles, selected_profiles), (servers, selected_servers)):
-            for name in current.keys() - set(selected):
-                for key in current[name]:
-                    if client_manager.remove_server(key) is False:
-                        raise ValueError(f"Failed to remove {key}")
-
+        removals = [
+            key
+            for current, selected in ((profiles, selected_profiles), (servers, selected_servers))
+            for name in current.keys() - set(selected)
+            for key in current[name]
+        ]
+        additions = []
         for profile_name in selected_profiles:
             if profile_name in profiles:
                 continue
             server_config = STDIOServerConfig(
                 name=f"mcpm_profile_{profile_name}", command="mcpm", args=["profile", "run", profile_name]
             )
-            if client_manager.add_server(server_config) is False:
-                raise ValueError(f"Failed to add {server_config.name}")
+            additions.append(server_config)
 
         for server_name in selected_servers:
             if server_name in servers:
@@ -643,6 +643,19 @@ def _save_config_with_profiles_and_servers(
             server_config = STDIOServerConfig(
                 name=f"mcpm_{server_name}", command="mcpm", args=["run", server_name], enabled=enabled_value
             )
+            additions.append(server_config)
+
+        # A custom or native entry may already occupy a generated key.
+        reserved = set(client_manager.get_servers()).difference(removals)
+        for server_config in additions:
+            if server_config.name in reserved:
+                raise ValueError(f"Conflicting server key: {server_config.name}")
+            reserved.add(server_config.name)
+
+        for key in removals:
+            if client_manager.remove_server_by_key(key) is False:
+                raise ValueError(f"Failed to remove {key}")
+        for server_config in additions:
             if client_manager.add_server(server_config) is False:
                 raise ValueError(f"Failed to add {server_config.name}")
 
