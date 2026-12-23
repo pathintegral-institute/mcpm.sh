@@ -12,6 +12,7 @@ from mcpm.core.schema import CustomServerConfig, RemoteServerConfig, ServerConfi
 class RovoCliManager(JSONClientManager):
     # MCPM import replaces native settings with stdio commands, losing transport and instructions.
     supports_import = False
+    supports_disabled_servers = False
     client_key = "rovo-cli"
     display_name = "Rovo CLI"
     download_url = "https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta"
