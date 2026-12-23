@@ -367,7 +367,8 @@ def install(server_name, force=False, alias=None):
 
                 if env_value:
                     # Show the existing value as default
-                    console.print(f"[green]Found in environment: {env_value}[/]")
+                    shown = "********" if _should_hide_input(arg_name) else env_value
+                    console.print(f"[green]Found in environment: {shown}[/]")
                     try:
                         user_value = prompt_with_default(
                             html_prompt_text,
