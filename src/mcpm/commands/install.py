@@ -2,7 +2,9 @@
 
 import json
 import logging
+import getpass
 import os
+import warnings
 import re
 from enum import Enum
 from typing import Optional
@@ -147,10 +149,18 @@ def prompt_with_default(prompt_text, default="", hide_input=False, required=Fals
         else:
             # Basic fallback for environments without an interactive console (e.g., headless Windows)
             prompt_parts = [prompt_text]
-            if default:
+            if default and not hide_input:
                 prompt_parts.append(f"[{default}]")
             prompt_display = " ".join(prompt_parts) + " > "
-            result = input(prompt_display)  # noqa: PLW1513 - suppressed by KeyboardInterrupt handling
+            if hide_input:
+                # getpass only warns when it cannot turn echo off; raise instead
+                with warnings.catch_warnings():
+                    warnings.simplefilter("error", getpass.GetPassWarning)
+                    result = getpass.getpass(prompt_display)
+                if not result and default:
+                    return default
+            else:
+                result = input(prompt_display)  # noqa: PLW1513 - suppressed by KeyboardInterrupt handling
 
         # Empty result for non-required field means leave it empty
         if not result.strip() and not required:
