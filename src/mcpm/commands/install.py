@@ -156,7 +156,13 @@ def prompt_with_default(prompt_text, default="", hide_input=False, required=Fals
                 # getpass only warns when it cannot turn echo off; raise instead
                 with warnings.catch_warnings():
                     warnings.simplefilter("error", getpass.GetPassWarning)
-                    result = getpass.getpass(prompt_display)
+                    try:
+                        result = getpass.getpass(prompt_display)
+                    except (KeyboardInterrupt, EOFError, getpass.GetPassWarning):
+                        raise
+                    except Exception:
+                        # a terminal error here would put the typed secret in a traceback
+                        raise click.Abort() from None
                 if not result and default:
                     return default
             else:
