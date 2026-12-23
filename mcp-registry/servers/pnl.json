@@ -1,7 +1,7 @@
 {
   "name": "pnl",
   "display_name": "PNL",
-  "description": "Crypto traders by name: who is long or short a Hyperliquid market, leaderboards for 24 hours, 7 days and 30 days, a trader's open positions, traders side by side, and the Solana coins being called. The read tools need no account and no key. Further tools prepare swaps and orders that your own wallet signs.",
+  "description": "Crypto traders by name: who is long or short a Hyperliquid market, leaderboards for 24 hours, 7 days and 30 days, a trader's open positions, traders side by side, and the Solana coins being called. The read tools need no account and no key, except copy_feed for Hyperliquid accounts, which needs a paid plan. Further tools prepare swaps and orders that your own wallet signs.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -29,7 +29,7 @@
       "type": "http",
       "url": "https://pnl.meme/v1/mcp",
       "recommended": true,
-      "description": "Hosted Streamable HTTP endpoint. No account or key for the read tools, 30 requests a minute."
+      "description": "Hosted Streamable HTTP endpoint. No account or key for the read tools, 30 requests a minute; copy_feed for Hyperliquid accounts needs a paid plan."
     }
   },
   "examples": [
