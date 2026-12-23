@@ -41,11 +41,16 @@ def test_rovo_remote_and_existing_transports(tmp_path):
     assert json.loads(path.read_text()) == original
 
 
-@pytest.mark.parametrize("content", ["{", "[]", '{"mcpServers":null}'])
+@pytest.mark.parametrize(
+    "content", ["{", "[]", '{"mcpServers":null}', '{"mcpServers":{"broken":null}}', '{"mcpServers":{"broken":[]}}']
+)
 def test_rovo_rejects_invalid_config_without_overwriting(tmp_path, content):
     path = tmp_path / "mcp.json"
     path.write_text(content)
     manager = ClientRegistry.get_client_manager("rovo-cli", str(path))
     with pytest.raises(ValueError):
         manager.add_server(STDIOServerConfig(name="local", command="demo"))
+    assert path.read_text() == content
+    with pytest.raises(ValueError):
+        manager.get_server("broken")
     assert path.read_text() == content

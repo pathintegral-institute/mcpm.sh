@@ -28,6 +28,8 @@ class RovoCliManager(JSONClientManager):
             return {"mcpServers": {}}
         if not isinstance(config, dict) or not isinstance(config.setdefault("mcpServers", {}), dict):
             raise ValueError("Expected a Rovo CLI configuration with an mcpServers object")
+        if not all(isinstance(entry, dict) for entry in config["mcpServers"].values()):
+            raise ValueError("Expected each Rovo CLI server entry to be an object")
         return config
 
     def to_client_format(self, server_config: ServerConfig) -> dict[str, Any]:
