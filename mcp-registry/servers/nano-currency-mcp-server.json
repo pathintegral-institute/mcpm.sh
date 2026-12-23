@@ -26,13 +26,13 @@
       "type": "custom",
       "command": "node",
       "args": [
-        "/path/to/nano-currency-mcp-server/nano-currency.js"
+        "${NANO_CURRENCY_MCP_SCRIPT}"
       ],
       "env": {
         "NANO_RPC_URL": "${NANO_RPC_URL}",
         "NANO_PRIVATE_KEY": "${NANO_PRIVATE_KEY}"
       },
-      "description": "Clone the repository, run `npm install`, then run the server with Node.js"
+      "description": "Clone the repository and run `npm install`, then give the full path to its nano-currency.js. Optional settings the server also reads (set them in the server's env yourself if needed): NANO_WORK_GENERATION_URL (proof-of-work endpoint, defaults to NANO_RPC_URL), and one of NANO_MAX_SEND_AMOUNT (XNO per send, default 0.01) or RAW_MAX_SEND_AMOUNT (raw per send; 1 XNO = 10^30 raw), never both."
     }
   },
   "examples": [
@@ -53,6 +53,11 @@
     }
   ],
   "arguments": {
+    "NANO_CURRENCY_MCP_SCRIPT": {
+      "description": "Full path to nano-currency.js in your clone of kilkelly/nano-currency-mcp-server (after `npm install`).",
+      "required": true,
+      "example": "/path/to/nano-currency-mcp-server/nano-currency.js"
+    },
     "NANO_RPC_URL": {
       "description": "URL of a Nano node RPC endpoint, local or hosted (for example the public https://node.somenano.com/proxy).",
       "required": true,
@@ -60,23 +65,7 @@
     },
     "NANO_PRIVATE_KEY": {
       "description": "Private key (not the wallet seed) of the account to send from. Only needed by the send, my-account and x402 tools; use an account holding a small balance.",
-      "required": false,
-      "example": "your_private_key_here"
-    },
-    "NANO_WORK_GENERATION_URL": {
-      "description": "Endpoint that answers work_generate for proof of work. Defaults to NANO_RPC_URL.",
-      "required": false,
-      "example": "https://node.somenano.com/proxy"
-    },
-    "NANO_MAX_SEND_AMOUNT": {
-      "description": "Maximum XNO per send (default 0.01). Set this or RAW_MAX_SEND_AMOUNT, not both.",
-      "required": false,
-      "example": "0.01"
-    },
-    "RAW_MAX_SEND_AMOUNT": {
-      "description": "Maximum raw units per send (1 XNO = 10^30 raw). Set this or NANO_MAX_SEND_AMOUNT, not both.",
-      "required": false,
-      "example": "10000000000000000000000000000"
+      "required": false
     }
   },
   "tools": [
