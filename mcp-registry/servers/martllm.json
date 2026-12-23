@@ -1,0 +1,56 @@
+{
+  "name": "martllm",
+  "display_name": "MartLLM",
+  "description": "Hosted MCP server and OpenAI-compatible API over 340+ image, video, music, speech and text models from third-party sellers. Every call is quoted before it runs and can be capped with max_cost, which refuses the call over the ceiling. Media jobs are asynchronous and their links expire, so finished files must be downloaded. Paid: prepaid credit from $5, no free tier. A keyless /mcp/public endpoint exposes model discovery and quotes only.",
+  "license": "MIT",
+  "tags": [
+    "image-generation",
+    "video-generation",
+    "music",
+    "text-to-speech",
+    "media",
+    "model-router",
+    "hosted"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AL-Global-Org/martllm"
+  },
+  "homepage": "https://martllm.com/docs/mcp",
+  "author": {
+    "name": "MartLLM",
+    "url": "https://martllm.com"
+  },
+  "categories": [
+    "Media Creation",
+    "AI Systems"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.martllm.com/mcp/public",
+      "recommended": true,
+      "description": "Keyless read-only endpoint: list_models, get_model, quote. Point at https://api.martllm.com/mcp with an account key to generate."
+    }
+  },
+  "arguments": {
+    "MARTLLM_API_KEY": {
+      "description": "Account API key from https://martllm.com, required for generation tools",
+      "required": false,
+      "example": "mlm_live_..."
+    }
+  },
+  "examples": [
+    {
+      "title": "Price a generation before running it",
+      "description": "Quote returns the maximum cost of the next call",
+      "prompt": "Quote a 5 second video from this image on the cheapest model that supports image-to-video."
+    },
+    {
+      "title": "Make a product image",
+      "description": "Read a product page, then render a still",
+      "prompt": "Read https://example.com/product and generate a clean packshot of it on white."
+    }
+  ],
+  "is_official": true
+}
