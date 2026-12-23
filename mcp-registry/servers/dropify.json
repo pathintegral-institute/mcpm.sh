@@ -25,8 +25,7 @@
   "arguments": {
     "DROPIFY_TOKEN": {
       "description": "Dropify token, comes with All Access. https://app.dropify.cloud/developers",
-      "required": false,
-      "example": "dfy_your_token"
+      "required": false
     }
   },
   "installations": {
@@ -43,13 +42,13 @@
       "command": "npx",
       "args": [
         "-y",
-        "github:xozxro/dropify-mcp"
+        "github:xozxro/dropify-mcp#v0.2.2"
       ],
       "env": {
         "DROPIFY_TOKEN": "${DROPIFY_TOKEN}"
       },
       "recommended": true,
-      "description": "Local stdio server; 3 tools work without a token."
+      "description": "Local stdio server (needs Node 20+ and Git); 3 tools work without a token."
     }
   },
   "examples": [
