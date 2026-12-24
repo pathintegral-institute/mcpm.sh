@@ -3,6 +3,7 @@ A client config that cannot be parsed must never be overwritten or renamed
 """
 
 import pytest
+from click.testing import CliRunner
 
 from mcpm.clients.managers.claude_desktop import ClaudeDesktopManager
 from mcpm.clients.managers.codex_cli import CodexCliManager
@@ -11,6 +12,7 @@ from mcpm.clients.managers.cursor import CursorManager
 from mcpm.clients.managers.goose import GooseClientManager
 from mcpm.clients.managers.opencode import OpenCodeManager
 from mcpm.clients.managers.vscode import VSCodeManager
+from mcpm.commands.client import client
 from mcpm.core.schema import STDIOServerConfig
 
 SERVER = STDIOServerConfig(name="new", command="npx", args=["x"])
@@ -81,3 +83,29 @@ def test_repaired_file_can_be_written_again(tmp_path):
 
     assert manager.add_server(SERVER) is True
     assert manager.load_error is None
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["ls"],
+        ["edit", "cursor"],
+        ["edit", "cursor", "--add-server", "x"],
+        ["edit", "cursor", "--force"],
+        ["import", "cursor"],
+    ],
+)
+def test_commands_report_an_unreadable_config(tmp_path, monkeypatch, args):
+    path = tmp_path / "mcp.json"
+    path.write_text("{oops")
+    manager = CursorManager(config_path_override=str(path))
+    monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", lambda *a, **kw: manager)
+    monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_supported_clients", lambda: ["cursor"])
+    monkeypatch.setattr("mcpm.commands.client.ClientRegistry.detect_installed_clients", lambda: {"cursor": True})
+
+    result = CliRunner().invoke(client, args)
+
+    assert "Cannot read Cursor config file" in result.output
+    assert "Successfully" not in result.output
+    assert result.exit_code == (1 if args[0] == "edit" else 0)  # ls and import report errors with exit code 0
+    assert path.read_text() == "{oops"

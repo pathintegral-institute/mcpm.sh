@@ -45,7 +45,7 @@ class BaseClientManager(abc.ABC):
         self.load_error = (
             f"Cannot read {self.display_name} config file {self.config_path}, leaving it unchanged: {error}"
         )
-        logger.error(self.load_error)
+        logger.debug(self.load_error)
 
     @abc.abstractmethod
     def get_servers(self) -> Dict[str, Any]:

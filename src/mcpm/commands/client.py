@@ -10,6 +10,7 @@ import sys
 from InquirerPy import inquirer
 from InquirerPy.base.control import Choice
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from mcpm.clients.client_config import ClientConfigManager
@@ -103,6 +104,9 @@ def list_clients(verbose):
 
         try:
             client_servers = client_manager.get_servers()
+            if client_manager.load_error:
+                print_error(escape(client_manager.load_error))
+                raise ValueError(client_manager.load_error)
             for server_name, server_config in client_servers.items():
                 # Handle both object attributes and dictionary keys
                 if hasattr(server_config, "command"):
@@ -277,6 +281,13 @@ def edit_client(
     # Check if we have CLI parameters for non-interactive mode
     has_cli_params = any([add_server, remove_server, set_servers, add_profile, remove_profile, set_profiles])
     force_non_interactive = is_non_interactive() or should_force_operation() or force
+
+    # Stop before changing anything if the config cannot be read; the external editor can still open it to fix it
+    if has_cli_params or force_non_interactive or not external:
+        client_manager._load_config()
+        if client_manager.load_error:
+            print_error(escape(client_manager.load_error))
+            sys.exit(1)
 
     if has_cli_params or force_non_interactive:
         exit_code = _edit_client_non_interactive(
@@ -831,6 +842,10 @@ def import_client(client_name):
         client_servers = client_manager.get_servers()
     except Exception as e:
         print_error("Error reading client configuration", str(e))
+        return
+
+    if client_manager.load_error:
+        print_error(escape(client_manager.load_error))
         return
 
     if not client_servers:
