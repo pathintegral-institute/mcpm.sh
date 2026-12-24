@@ -11,6 +11,7 @@ from mcpm.commands.profile.edit import edit_profile
 from mcpm.commands.profile.remove import remove_profile
 from mcpm.commands.uninstall import uninstall
 from mcpm.core.schema import STDIOServerConfig
+from mcpm.core.source import NpxSource, SourcesManager
 from mcpm.global_config import GlobalConfigManager
 from mcpm.profile.profile_config import ProfileConfigManager
 from mcpm.utils.config import ConfigManager
@@ -125,3 +126,15 @@ def test_config_unset_stops_on_an_unreadable_file(tmp_path, monkeypatch):
     assert result.exit_code == 1
     assert "Cannot read" in result.output
     assert path.read_text() == "{oops"
+
+
+@pytest.mark.parametrize("content", ["{oops", '{"old": {"type": "npx", "package": "a"}, "half": {"type": "npx"}}'])
+def test_unreadable_sources_file_is_left_untouched(tmp_path, content):
+    path = tmp_path / "sources.json"
+    path.write_text(content)
+
+    with pytest.raises(SystemExit) as exit_info:
+        SourcesManager(path).set("new", NpxSource(package="b"))
+
+    assert exit_info.value.code == 1
+    assert path.read_text() == content
