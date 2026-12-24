@@ -59,7 +59,7 @@ class GlobalConfigManager:
             return {}
 
         try:
-            servers_data = read_json(self.config_path) or {}
+            servers_data = read_json(self.config_path)
         except (OSError, ValueError) as e:
             self.load_error = unreadable_message(self.config_path, e)
             logger.error(self.load_error)
@@ -95,7 +95,7 @@ class GlobalConfigManager:
             return {}
 
         try:
-            metadata_data = read_json(self.metadata_path) or {}
+            metadata_data = read_json(self.metadata_path)
         except (OSError, ValueError) as e:
             self.metadata_load_error = unreadable_message(self.metadata_path, e)
             logger.error(self.metadata_load_error)

@@ -27,11 +27,14 @@ DEFAULT_SHARE_ADDRESS = f"share.mcpm.sh:{DEFAULT_PORT}"
 NODE_EXECUTABLES = ["npx", "bunx", "pnpm dlx", "yarn dlx"]
 
 
-def read_json(path: Path) -> Any:
-    """Read one of mcpm's JSON files; a blank file counts as empty"""
+def read_json(path: Path) -> Dict[str, Any]:
+    """Read one of mcpm's JSON files, which all hold an object; a blank file counts as empty"""
     with open(path, "r", encoding="utf-8-sig") as f:
         text = f.read()
-    return json.loads(text) if text.strip() else {}
+    data = json.loads(text) if text.strip() else {}
+    if not isinstance(data, dict):
+        raise ValueError("not a JSON object")
+    return data
 
 
 def unreadable_message(path: Path, error: Exception) -> str:

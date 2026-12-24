@@ -199,7 +199,7 @@ class SourcesManager:
         if not self.sources_path.exists():
             return {}
         try:
-            data = read_json(self.sources_path) or {}
+            data = read_json(self.sources_path)
         except (OSError, ValueError) as e:
             self.load_error = unreadable_message(self.sources_path, e)
             logger.error(self.load_error)

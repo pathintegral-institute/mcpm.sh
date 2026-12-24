@@ -138,3 +138,26 @@ def test_unreadable_sources_file_is_left_untouched(tmp_path, content):
 
     assert exit_info.value.code == 1
     assert path.read_text() == content
+
+
+@pytest.mark.parametrize("content", ["null", "[]", '[{"name": "old"}]', '"text"'])
+def test_json_that_is_not_an_object_is_left_untouched(tmp_path, content):
+    paths = [tmp_path / name for name in ("servers", "metadata", "config", "auth", "sources")]
+    for path in paths:
+        path.write_text(content)
+    servers, metadata, config_path, auth, sources = paths
+    manager = GlobalConfigManager(config_path=servers, metadata_path=metadata)
+    settings = ConfigManager(config_path=config_path, auth_path=auth)
+    writes = [
+        lambda: manager.add_server(SERVER),
+        lambda: manager.create_profile_metadata("q"),
+        lambda: settings.set_config("node_executable", "npx"),
+        lambda: settings.save_auth_config("key"),
+        lambda: SourcesManager(sources).set("new", NpxSource(package="b")),
+    ]
+
+    assert settings.get_config() == {}
+    for write in writes:
+        with pytest.raises(SystemExit):
+            write()
+    assert [path.read_text() for path in paths] == [content] * len(paths)
