@@ -1,0 +1,53 @@
+{
+  "name": "pnl",
+  "display_name": "PNL",
+  "description": "Crypto traders by name: who is long or short a Hyperliquid market, leaderboards for 24 hours, 7 days and 30 days, a trader's open positions, traders side by side, and the Solana coins being called. The read tools need no account and no key, except copy_feed for Hyperliquid accounts, which needs a paid plan. Further tools prepare swaps and orders that your own wallet signs.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0motionguy/pnl-trader-kit"
+  },
+  "homepage": "https://pnl.social/agents",
+  "author": {
+    "name": "PNL",
+    "url": "https://pnl.social"
+  },
+  "categories": [
+    "Finance"
+  ],
+  "tags": [
+    "crypto",
+    "hyperliquid",
+    "solana",
+    "perps",
+    "traders",
+    "leaderboard",
+    "market-data"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://pnl.meme/v1/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. No account or key for the read tools, 30 requests a minute; copy_feed for Hyperliquid accounts needs a paid plan."
+    }
+  },
+  "examples": [
+    {
+      "title": "Who is long, who is short",
+      "description": "Named traders on both sides of one Hyperliquid market",
+      "prompt": "Who is long Bitcoin on Hyperliquid right now, and who is short? Give the largest position on each side and the time it was read."
+    },
+    {
+      "title": "Leaderboard",
+      "description": "Named traders ranked by perps profit or loss",
+      "prompt": "Show the top 5 Hyperliquid traders of the last 7 days with their profit."
+    },
+    {
+      "title": "One trader's positions",
+      "description": "What a named trader has open",
+      "prompt": "Take the most profitable Hyperliquid trader of the last 7 days on PNL. Which positions does this trader have open right now?"
+    }
+  ],
+  "is_official": true
+}
