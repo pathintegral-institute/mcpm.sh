@@ -13,6 +13,7 @@ from typing import Any, Dict, List, Optional
 from pydantic import TypeAdapter
 
 from mcpm.core.schema import ProfileMetadata, ServerConfig
+from mcpm.utils.config import exit_if_unreadable, read_json, unreadable_message
 from mcpm.utils.platform import get_config_directory
 
 DEFAULT_GLOBAL_CONFIG_PATH = get_config_directory() / "servers.json"
@@ -28,6 +29,10 @@ class GlobalConfigManager:
     Profiles organize servers via tagging, but servers exist independently.
     """
 
+    # Why the last load could not read each file, or None
+    load_error: Optional[str] = None
+    metadata_load_error: Optional[str] = None
+
     def __init__(
         self, config_path: Path = DEFAULT_GLOBAL_CONFIG_PATH, metadata_path: Path = DEFAULT_PROFILE_METADATA_PATH
     ):
@@ -42,16 +47,22 @@ class GlobalConfigManager:
         """Ensure all configuration directories exist"""
         self.config_dir.mkdir(parents=True, exist_ok=True)
 
+    def exit_if_unreadable(self, metadata: bool = False) -> None:
+        """Stop a command before it looks anything up in a file that could not be read"""
+        exit_if_unreadable(self.load_error)
+        if metadata:
+            exit_if_unreadable(self.metadata_load_error)
+
     def _load_servers(self) -> Dict[str, ServerConfig]:
         """Load servers from the global configuration file."""
         if not self.config_path.exists():
             return {}
 
         try:
-            with open(self.config_path, "r", encoding="utf-8") as f:
-                servers_data = json.load(f) or {}
-        except json.JSONDecodeError as e:
-            logger.error(f"Error loading global servers from {self.config_path}: {e}")
+            servers_data = read_json(self.config_path) or {}
+        except (OSError, ValueError) as e:
+            self.load_error = unreadable_message(self.config_path, e)
+            logger.error(self.load_error)
             return {}
 
         servers = {}
@@ -59,6 +70,8 @@ class GlobalConfigManager:
             try:
                 servers[name] = TypeAdapter(ServerConfig).validate_python(config_data)
             except Exception as e:
+                # Saving would drop this entry, so the file counts as unreadable
+                self.load_error = unreadable_message(self.config_path, f"server {name}: {e}")
                 logger.error(f"Error loading server {name}: {e}")
                 continue
 
@@ -66,6 +79,7 @@ class GlobalConfigManager:
 
     def _save_servers(self) -> None:
         """Save servers to the global configuration file."""
+        exit_if_unreadable(self.load_error)
         self._ensure_dirs()
         servers_data = {name: config.model_dump() for name, config in self._servers.items()}
 
@@ -81,10 +95,10 @@ class GlobalConfigManager:
             return {}
 
         try:
-            with open(self.metadata_path, "r", encoding="utf-8") as f:
-                metadata_data = json.load(f) or {}
-        except json.JSONDecodeError as e:
-            logger.error(f"Error loading profile metadata from {self.metadata_path}: {e}")
+            metadata_data = read_json(self.metadata_path) or {}
+        except (OSError, ValueError) as e:
+            self.metadata_load_error = unreadable_message(self.metadata_path, e)
+            logger.error(self.metadata_load_error)
             return {}
 
         metadata = {}
@@ -92,6 +106,7 @@ class GlobalConfigManager:
             try:
                 metadata[name] = ProfileMetadata.model_validate(meta_data)
             except Exception as e:
+                self.metadata_load_error = unreadable_message(self.metadata_path, f"profile {name}: {e}")
                 logger.error(f"Error loading profile metadata {name}: {e}")
                 continue
 
@@ -99,6 +114,7 @@ class GlobalConfigManager:
 
     def _save_profile_metadata(self) -> None:
         """Save profile metadata to the metadata configuration file."""
+        exit_if_unreadable(self.metadata_load_error)
         self._ensure_dirs()
         metadata_data = {name: meta.model_dump() for name, meta in self._profile_metadata.items()}
 

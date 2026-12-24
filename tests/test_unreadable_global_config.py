@@ -1,0 +1,91 @@
+"""
+mcpm's own files that cannot be read must never be overwritten
+"""
+
+import pytest
+from click.testing import CliRunner
+
+from mcpm.commands.edit import edit
+from mcpm.commands.profile.edit import edit_profile
+from mcpm.commands.profile.remove import remove_profile
+from mcpm.commands.uninstall import uninstall
+from mcpm.core.schema import STDIOServerConfig
+from mcpm.global_config import GlobalConfigManager
+from mcpm.profile.profile_config import ProfileConfigManager
+
+SERVER = STDIOServerConfig(name="new", command="npx")
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        b'{"old": {"name": "old", "command": "a"},}',
+        b'{"old": {"name": "old", "command": "\xff"}}',
+        b'{"old": {"name": "old", "command": "a"}, "half": {"name": "half"}}',
+    ],
+)
+def test_unreadable_servers_file_is_left_untouched(tmp_path, content):
+    path = tmp_path / "servers.json"
+    path.write_bytes(content)
+    manager = GlobalConfigManager(config_path=path, metadata_path=tmp_path / "profiles_metadata.json")
+
+    with pytest.raises(SystemExit) as exit_info:
+        manager.add_server(SERVER)
+
+    assert exit_info.value.code == 1
+    assert str(path) in manager.load_error
+    assert path.read_bytes() == content
+
+
+@pytest.mark.parametrize(
+    "content", [b'{"p": {"name": "p"},}', b'{"p": {"name": "p"}, "half": {"description": "no name"}}']
+)
+def test_unreadable_profile_metadata_is_left_untouched(tmp_path, content):
+    path = tmp_path / "profiles_metadata.json"
+    path.write_bytes(content)
+    manager = GlobalConfigManager(config_path=tmp_path / "servers.json", metadata_path=path)
+
+    with pytest.raises(SystemExit):
+        manager.create_profile_metadata("q")
+
+    assert path.read_bytes() == content
+
+
+@pytest.mark.parametrize("content", [b"", b"\n", b"\xef\xbb\xbf{}"])
+def test_blank_file_and_byte_order_mark_are_readable(tmp_path, content):
+    path = tmp_path / "servers.json"
+    path.write_bytes(content)
+    manager = GlobalConfigManager(config_path=path, metadata_path=tmp_path / "profiles_metadata.json")
+
+    assert manager.load_error is None
+    assert manager.add_server(SERVER) is True
+
+
+@pytest.mark.parametrize(
+    "command, args",
+    [
+        (uninstall, ["old", "--force"]),
+        (edit, ["old", "--command", "b"]),
+        (edit_profile, ["p", "--name", "z"]),
+        (remove_profile, ["p", "--force"]),
+    ],
+)
+def test_commands_stop_on_an_unreadable_servers_file(tmp_path, monkeypatch, command, args):
+    path = tmp_path / "servers.json"
+    path.write_text("{oops")
+    metadata_path = tmp_path / "profiles_metadata.json"
+    metadata_path.write_text('{"p": {"name": "p", "description": "mine"}}')
+    manager = GlobalConfigManager(config_path=path, metadata_path=metadata_path)
+    profiles = ProfileConfigManager(global_config_manager=manager)
+    monkeypatch.setattr("mcpm.commands.uninstall.global_config_manager", manager)
+    monkeypatch.setattr("mcpm.commands.edit.global_config_manager", manager)
+    # the profile package re-exports names that shadow these modules, so patch the command globals
+    for profile_command in (edit_profile, remove_profile):
+        monkeypatch.setitem(profile_command.callback.__globals__, "profile_config_manager", profiles)
+
+    result = CliRunner().invoke(command, args)
+
+    assert result.exit_code == 1
+    assert "Cannot read" in result.output
+    assert path.read_text() == "{oops"
+    assert metadata_path.read_text() == '{"p": {"name": "p", "description": "mine"}}'

@@ -4,9 +4,13 @@ Configuration utilities for MCPM
 
 import json
 import logging
+import sys
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
+from rich.markup import escape
+
+from mcpm.utils.display import print_error
 from mcpm.utils.platform import get_config_directory
 
 logger = logging.getLogger(__name__)
@@ -21,6 +25,24 @@ DEFAULT_PORT = 6276  # 6276 represents MCPM on a T9 keypad (6=M, 2=C, 7=P, 6=M)
 DEFAULT_SHARE_ADDRESS = f"share.mcpm.sh:{DEFAULT_PORT}"
 
 NODE_EXECUTABLES = ["npx", "bunx", "pnpm dlx", "yarn dlx"]
+
+
+def read_json(path: Path) -> Any:
+    """Read one of mcpm's JSON files; a blank file counts as empty"""
+    with open(path, "r", encoding="utf-8-sig") as f:
+        text = f.read()
+    return json.loads(text) if text.strip() else {}
+
+
+def unreadable_message(path: Path, error: Exception) -> str:
+    return f"Cannot read {path}, leaving it unchanged: {error}"
+
+
+def exit_if_unreadable(load_error: Optional[str]) -> None:
+    """Stop the command rather than write over a file that could not be read"""
+    if load_error:
+        print_error(escape(load_error))
+        sys.exit(1)
 
 
 class ConfigManager:
