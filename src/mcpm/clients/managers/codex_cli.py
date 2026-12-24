@@ -69,6 +69,7 @@ class CodexCliManager(JSONClientManager):
         Returns:
             Dict containing the client configuration with at least {"mcp_servers": {}}
         """
+        self.load_error = None
         try:
             # Check if config file exists
             if not os.path.exists(self.config_path):
@@ -76,8 +77,8 @@ class CodexCliManager(JSONClientManager):
                 return self._get_empty_config()
 
             # Codex uses TOML format instead of JSON
-            with open(self.config_path, "rb") as f:
-                config = tomli.load(f)
+            with open(self.config_path, "r", encoding="utf-8-sig") as f:
+                config = tomli.loads(f.read())
 
             # Ensure mcp_servers key exists
             if self.configure_key_name not in config:
@@ -85,7 +86,7 @@ class CodexCliManager(JSONClientManager):
 
             return config
         except Exception as e:
-            logger.error(f"Error loading Codex config: {e}")
+            self._set_load_error(e)
             return self._get_empty_config()
 
     def _save_config(self, config: Dict[str, Any]) -> bool:

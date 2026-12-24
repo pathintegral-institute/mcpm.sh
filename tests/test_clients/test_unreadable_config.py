@@ -1,0 +1,83 @@
+"""
+A client config that cannot be parsed must never be overwritten or renamed
+"""
+
+import pytest
+
+from mcpm.clients.managers.claude_desktop import ClaudeDesktopManager
+from mcpm.clients.managers.codex_cli import CodexCliManager
+from mcpm.clients.managers.continue_extension import ContinueManager
+from mcpm.clients.managers.cursor import CursorManager
+from mcpm.clients.managers.goose import GooseClientManager
+from mcpm.clients.managers.opencode import OpenCodeManager
+from mcpm.clients.managers.vscode import VSCodeManager
+from mcpm.core.schema import STDIOServerConfig
+
+SERVER = STDIOServerConfig(name="new", command="npx", args=["x"])
+
+UNREADABLE = [
+    (CodexCliManager, b'model = "o3"\n[mcp_servers.old]\ncommand = "a"\nbad line\n'),
+    (GooseClientManager, b"GOOSE_PROVIDER: openai\nextensions:\n\told: {}\n"),
+    (ContinueManager, b"name: x\nmcpServers: [\n"),
+    (CursorManager, b'{"mcpServers": {"old": {"command": "a"}},}'),
+    (ClaudeDesktopManager, b'{"mcpServers": {"old": {"command": "a"}}'),
+    (ClaudeDesktopManager, b'{"mcpServers": {"old": {"command": "\xff"}}}'),
+    (VSCodeManager, b'// my servers\n{"servers": {"old": {"command": "a"}}, "inputs": []}'),
+    (OpenCodeManager, b'{"mcp": {"old": {}} /* unsupported */ }'),
+]
+
+
+@pytest.mark.parametrize("manager_class, content", UNREADABLE)
+def test_unreadable_config_is_left_untouched(tmp_path, manager_class, content):
+    path = tmp_path / "config"
+    path.write_bytes(content)
+    manager = manager_class(config_path_override=str(path))
+
+    assert manager.list_servers() == []
+    assert str(path) in manager.load_error
+    assert manager.add_server(SERVER) is False
+    assert manager.remove_server("old") is False
+    assert path.read_bytes() == content
+    assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.mark.parametrize(
+    "manager_class, content",
+    [
+        (CodexCliManager, b'\xef\xbb\xbf[mcp_servers.old]\ncommand = "a"\n'),
+        (CursorManager, b'\xef\xbb\xbf{"mcpServers": {"old": {"command": "a"}}}'),
+        (VSCodeManager, b'\xef\xbb\xbf{"servers": {"old": {"command": "a"}}}'),
+        (OpenCodeManager, b'\xef\xbb\xbf{"mcp": {"old": {"command": "a"}}}'),
+    ],
+)
+def test_byte_order_mark_is_accepted(tmp_path, manager_class, content):
+    path = tmp_path / "config"
+    path.write_bytes(content)
+    manager = manager_class(config_path_override=str(path))
+
+    assert manager.add_server(SERVER) is True
+    assert sorted(manager.list_servers()) == ["new", "old"]
+
+
+@pytest.mark.parametrize(
+    "manager_class", [CodexCliManager, GooseClientManager, CursorManager, VSCodeManager, OpenCodeManager]
+)
+def test_blank_file_is_an_empty_config(tmp_path, manager_class):
+    path = tmp_path / "config"
+    path.write_text("\n")
+    manager = manager_class(config_path_override=str(path))
+
+    assert manager.add_server(SERVER) is True
+    assert manager.list_servers() == ["new"]
+
+
+def test_repaired_file_can_be_written_again(tmp_path):
+    path = tmp_path / "config"
+    path.write_text("{oops")
+    manager = CursorManager(config_path_override=str(path))
+    assert manager.add_server(SERVER) is False
+
+    path.write_text("{}")
+
+    assert manager.add_server(SERVER) is True
+    assert manager.load_error is None

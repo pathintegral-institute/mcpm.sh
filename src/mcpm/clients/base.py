@@ -31,12 +31,21 @@ class BaseClientManager(abc.ABC):
     display_name = ""  # Human-readable name (e.g., "Claude Desktop")
     download_url = ""  # URL to download the client
     config_path: str
+    # Why the last load could not read the config file, or None
+    load_error: Optional[str] = None
 
     def __init__(self, config_path_override: Optional[str] = None):
         """Initialize the client manager"""
         self._system = platform.system()
         if config_path_override:
             self.config_path = config_path_override
+
+    def _set_load_error(self, error: Exception) -> None:
+        """Record that the config file exists but cannot be read, so it must not be overwritten"""
+        self.load_error = (
+            f"Cannot read {self.display_name} config file {self.config_path}, leaving it unchanged: {error}"
+        )
+        logger.error(self.load_error)
 
     @abc.abstractmethod
     def get_servers(self) -> Dict[str, Any]:
@@ -184,31 +193,24 @@ class JSONClientManager(BaseClientManager):
         """
         # Create empty config with the correct structure
         empty_config = {self.configure_key_name: {}}
+        self.load_error = None
 
         if not os.path.exists(self.config_path):
             logger.debug(f"Client config file not found at: {self.config_path}")
             return empty_config
 
         try:
-            with open(self.config_path, "r", encoding="utf-8") as f:
-                config = json.load(f)
-                # Ensure mcpServers section exists
-                if self.configure_key_name not in config:
-                    config[self.configure_key_name] = {}
-                return config
-        except json.JSONDecodeError:
-            logger.error(f"Error parsing client config file: {self.config_path}")
-
-            # Backup the corrupt file
-            if os.path.exists(self.config_path):
-                backup_path = f"{self.config_path}.bak"
-                try:
-                    os.rename(self.config_path, backup_path)
-                    logger.info(f"Backed up corrupt config file to: {backup_path}")
-                except Exception as e:
-                    logger.error(f"Failed to backup corrupt file: {str(e)}")
-
-            # Return empty config
+            with open(self.config_path, "r", encoding="utf-8-sig") as f:
+                text = f.read()
+            if not text.strip():
+                return empty_config
+            config = json.loads(text)
+            # Ensure mcpServers section exists
+            if self.configure_key_name not in config:
+                config[self.configure_key_name] = {}
+            return config
+        except (OSError, ValueError) as e:
+            self._set_load_error(e)
             return empty_config
 
     def _save_config(self, config: Dict[str, Any]) -> bool:
@@ -278,6 +280,8 @@ class JSONClientManager(BaseClientManager):
 
         # Update config directly
         config = self._load_config()
+        if self.load_error:
+            return False
         config[self.configure_key_name][server_name] = client_config
 
         return self._save_config(config)
@@ -401,6 +405,7 @@ class YAMLClientManager(BaseClientManager):
         """
         # Create empty config with the correct structure
         empty_config = self._get_empty_config()
+        self.load_error = None
 
         if not os.path.exists(self.config_path):
             logger.debug(f"Client config file not found at: {self.config_path}")
@@ -411,8 +416,7 @@ class YAMLClientManager(BaseClientManager):
                 config = self.yaml_handler.load(f)
                 return config if config else empty_config
         except Exception as e:
-            logger.error(f"Error parsing client config file: {self.config_path} - {str(e)}")
-            # Return empty config
+            self._set_load_error(e)
             return empty_config
 
     def _save_config(self, config: Dict[str, Any]) -> bool:
@@ -555,6 +559,8 @@ class YAMLClientManager(BaseClientManager):
             client_config = self.to_client_format(server_config)
 
         config = self._load_config()
+        if self.load_error:
+            return False
         config = self._add_server_to_config(config, server_name, client_config)
 
         return self._save_config(config)
