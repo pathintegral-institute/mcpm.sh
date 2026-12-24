@@ -8,7 +8,7 @@ import logging
 import os
 import platform
 import re
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from pydantic import TypeAdapter
 from ruamel.yaml import YAML
@@ -204,14 +204,16 @@ class JSONClientManager(BaseClientManager):
                 text = f.read()
             if not text.strip():
                 return empty_config
-            config = json.loads(text)
-            # Ensure mcpServers section exists
-            if self.configure_key_name not in config:
-                config[self.configure_key_name] = {}
-            return config
+            return self._with_server_section(json.loads(text))
         except (OSError, ValueError) as e:
             self._set_load_error(e)
             return empty_config
+
+    def _with_server_section(self, config: Any) -> Dict[str, Any]:
+        """Return the parsed config with its server section, raising ValueError if either is not an object"""
+        if not isinstance(config, dict) or not isinstance(config.setdefault(self.configure_key_name, {}), dict):
+            raise ValueError(f'expected an object whose "{self.configure_key_name}" is an object')
+        return config
 
     def _save_config(self, config: Dict[str, Any]) -> bool:
         """Save configuration to client config file
@@ -392,6 +394,9 @@ class YAMLClientManager(BaseClientManager):
     YAML-based client managers with varying configuration formats.
     """
 
+    # Key of the server section and the type it must have
+    server_section: Tuple[str, type]
+
     def __init__(self, config_path_override: Optional[str] = None):
         """Initialize the YAML client manager"""
         super().__init__(config_path_override=config_path_override)
@@ -414,7 +419,8 @@ class YAMLClientManager(BaseClientManager):
         try:
             with open(self.config_path, "r") as f:
                 config = self.yaml_handler.load(f)
-                return config if config else empty_config
+                # None is an empty or comment-only file
+                return empty_config if config is None else self._check_server_section(config)
         except Exception as e:
             self._set_load_error(e)
             return empty_config
@@ -438,6 +444,22 @@ class YAMLClientManager(BaseClientManager):
         except Exception as e:
             logger.error(f"Error saving client config: {str(e)}")
             return False
+
+    def _check_server_section(self, config: Any) -> Dict[str, Any]:
+        """Return the parsed config, raising ValueError if it or its server section has the wrong shape"""
+        key, section_type = self.server_section
+        if not isinstance(config, dict):
+            raise ValueError("expected a mapping")
+        # A key with no value is an empty section
+        if key in config and config[key] is None:
+            config[key] = section_type()
+        section = config.get(key, section_type())
+        if not isinstance(section, section_type) or (
+            section_type is list and not all(isinstance(server, dict) for server in section)
+        ):
+            kind = "list of mappings" if section_type is list else "mapping"
+            raise ValueError(f'expected "{key}" to be a {kind}')
+        return config
 
     @abc.abstractmethod
     def _get_empty_config(self) -> Dict[str, Any]:

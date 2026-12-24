@@ -22,6 +22,7 @@ class GooseClientManager(YAMLClientManager):
     """
 
     # Client information
+    server_section = ("extensions", dict)
     client_key = "goose-cli"
     display_name = "Goose CLI"
     download_url = "https://github.com/block/goose/releases/download/stable/download_cli.sh"

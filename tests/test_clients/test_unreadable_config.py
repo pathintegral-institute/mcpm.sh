@@ -26,6 +26,23 @@ UNREADABLE = [
     (ClaudeDesktopManager, b'{"mcpServers": {"old": {"command": "\xff"}}}'),
     (VSCodeManager, b'// my servers\n{"servers": {"old": {"command": "a"}}, "inputs": []}'),
     (OpenCodeManager, b'{"mcp": {"old": {}} /* unsupported */ }'),
+    # Parses, but has the wrong shape
+    (CursorManager, b"null"),
+    (CursorManager, b'["mcpServers"]'),
+    (CursorManager, b'{"mcpServers": null}'),
+    (ClaudeDesktopManager, b'{"mcpServers": []}'),
+    (VSCodeManager, b"[]"),
+    (VSCodeManager, b'{"servers": null}'),
+    (OpenCodeManager, b"null"),
+    (OpenCodeManager, b'{"mcp": []}'),
+    (CodexCliManager, b"mcp_servers = 1\n"),
+    (CodexCliManager, b"[[mcp_servers]]\n"),
+    (GooseClientManager, b"[]\n"),
+    (GooseClientManager, b"just text\n"),
+    (GooseClientManager, b"extensions: []\n"),
+    (ContinueManager, b"- a\n"),
+    (ContinueManager, b"mcpServers: {}\n"),
+    (ContinueManager, b"mcpServers:\n  - a\n"),
 ]
 
 
@@ -111,14 +128,23 @@ def test_commands_report_an_unreadable_config(tmp_path, monkeypatch, args):
     assert path.read_text() == "{oops"
 
 
-def test_edit_reports_a_config_that_is_not_an_object(tmp_path, monkeypatch):
-    path = tmp_path / "mcp.json"
-    path.write_text("null")
-    manager = CursorManager(config_path_override=str(path))
-    monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", lambda *a, **kw: manager)
+@pytest.mark.parametrize(
+    "manager_class, content",
+    [
+        (GooseClientManager, "GOOSE_PROVIDER: openai\nextensions:\n"),
+        (GooseClientManager, "GOOSE_PROVIDER: openai\nextensions: null\n"),
+        (ContinueManager, "name: mine\nmcpServers:\n"),
+        (ContinueManager, "name: mine\nmcpServers: null\n"),
+        (GooseClientManager, "# nothing here yet\n"),
+    ],
+)
+def test_empty_yaml_section_is_usable(tmp_path, manager_class, content):
+    path = tmp_path / "config.yaml"
+    path.write_text(content)
+    manager = manager_class(config_path_override=str(path))
 
-    result = CliRunner().invoke(client, ["edit", "cursor", "--add-server", "x"])
-
-    assert "Error reading client configuration" in result.output
-    assert result.exit_code == 1
-    assert path.read_text() == "null"
+    assert manager.list_servers() == []
+    assert manager.add_server(SERVER) is True
+    assert manager.list_servers() == ["new"]
+    kept = [line for line in content.splitlines() if line.startswith(("GOOSE_PROVIDER", "name:"))]
+    assert all(line in path.read_text() for line in kept)

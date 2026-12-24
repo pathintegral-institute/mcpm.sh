@@ -286,7 +286,7 @@ def edit_client(
     if has_cli_params or force_non_interactive or not external:
         try:
             client_manager._load_config()
-        except Exception as e:  # e.g. valid JSON that is not an object
+        except Exception as e:  # for a loader that raises instead of setting load_error
             print_error("Error reading client configuration", escape(str(e)))
             sys.exit(1)
         if client_manager.load_error:

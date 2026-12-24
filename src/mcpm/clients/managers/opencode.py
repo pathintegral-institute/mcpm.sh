@@ -117,10 +117,7 @@ class OpenCodeManager(JSONClientManager):
             if not raw.strip():
                 return empty_config
             stripped = _strip_jsonc(raw)
-            config = json.loads(stripped)
-            if self.configure_key_name not in config:
-                config[self.configure_key_name] = {}
-            return config
+            return self._with_server_section(json.loads(stripped))
         except (OSError, ValueError) as e:
             self._set_load_error(e)
             return empty_config

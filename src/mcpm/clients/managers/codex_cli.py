@@ -80,11 +80,7 @@ class CodexCliManager(JSONClientManager):
             with open(self.config_path, "r", encoding="utf-8-sig") as f:
                 config = tomli.loads(f.read())
 
-            # Ensure mcp_servers key exists
-            if self.configure_key_name not in config:
-                config[self.configure_key_name] = {}
-
-            return config
+            return self._with_server_section(config)
         except Exception as e:
             self._set_load_error(e)
             return self._get_empty_config()

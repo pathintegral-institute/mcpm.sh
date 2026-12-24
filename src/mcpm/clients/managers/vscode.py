@@ -61,10 +61,7 @@ class VSCodeManager(JSONClientManager):
                 text = f.read()
                 if not text.strip():
                     return empty_config
-                config = json.loads(text)
-                # Ensure servers section exists
-                if self.configure_key_name not in config:
-                    config[self.configure_key_name] = {}
+                config = self._with_server_section(json.loads(text))
                 # Ensure inputs array exists
                 if "inputs" not in config:
                     config["inputs"] = []

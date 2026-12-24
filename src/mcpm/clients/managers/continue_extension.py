@@ -23,6 +23,7 @@ class ContinueManager(YAMLClientManager):
     """
 
     # Client information
+    server_section = ("mcpServers", list)
     client_key = "continue"
     display_name = "Continue"
     download_url = "https://marketplace.visualstudio.com/items?itemName=Continue.continue"
