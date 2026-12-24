@@ -12,7 +12,13 @@ from mcpm.clients.managers.cursor import CursorManager
 from mcpm.clients.managers.goose import GooseClientManager
 from mcpm.clients.managers.opencode import OpenCodeManager
 from mcpm.clients.managers.vscode import VSCodeManager
-from mcpm.commands.client import client
+from mcpm.commands.client import (
+    _replace_client_config_with_mcpm,
+    _replace_client_config_with_profile,
+    _save_config_with_mcpm_servers,
+    _save_config_with_profiles_and_servers,
+    client,
+)
 from mcpm.core.schema import STDIOServerConfig
 
 SERVER = STDIOServerConfig(name="new", command="npx", args=["x"])
@@ -148,3 +154,73 @@ def test_empty_yaml_section_is_usable(tmp_path, manager_class, content):
     assert manager.list_servers() == ["new"]
     kept = [line for line in content.splitlines() if line.startswith(("GOOSE_PROVIDER", "name:"))]
     assert all(line in path.read_text() for line in kept)
+
+
+ORIGINAL = '{"mcpServers": {"old": {"command": "a"}}}'
+
+
+@pytest.fixture
+def unwritable_cursor(tmp_path, monkeypatch):
+    """A readable client config whose additions fail"""
+    path = tmp_path / "mcp.json"
+    path.write_text(ORIGINAL)
+    manager = CursorManager(config_path_override=str(path))
+    monkeypatch.setattr(manager, "add_server", lambda server_config: False)
+    return manager
+
+
+@pytest.mark.parametrize("option", ["--add-server", "--add-profile"])
+def test_edit_fails_when_a_server_cannot_be_added(unwritable_cursor, monkeypatch, option):
+    monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", lambda *a, **kw: unwritable_cursor)
+    monkeypatch.setattr("mcpm.commands.client.global_config_manager.list_servers", lambda: {"x": SERVER})
+    monkeypatch.setattr("mcpm.profile.profile_config.ProfileConfigManager.list_profiles", lambda self: {"x": []})
+
+    result = CliRunner().invoke(client, ["edit", "cursor", option, "x"])
+
+    assert "Could not write" in result.output
+    assert "Successfully" not in result.output
+    assert result.exit_code == 1
+
+
+@pytest.mark.parametrize(
+    "replace",
+    [
+        lambda manager: _replace_client_config_with_mcpm(manager, ["old"], "cursor"),
+        lambda manager: _replace_client_config_with_profile(manager, "p", "cursor", 1),
+        lambda manager: _save_config_with_mcpm_servers(manager, "", {}, {"old"}, "cursor"),
+        lambda manager: _save_config_with_profiles_and_servers(manager, "", {}, [], ["old"], "cursor"),
+    ],
+)
+def test_failed_addition_is_reported_and_removes_nothing(unwritable_cursor, capsys, replace):
+    replace(unwritable_cursor)
+
+    output = capsys.readouterr().out
+    assert "Could not write" in output
+    assert "Successfully" not in output
+    assert unwritable_cursor.list_servers() == ["old"]
+
+
+def test_import_replacement_still_replaces(tmp_path):
+    path = tmp_path / "mcp.json"
+    path.write_text(ORIGINAL)
+    manager = CursorManager(config_path_override=str(path))
+
+    _replace_client_config_with_mcpm(manager, ["old"], "cursor")
+    assert manager.list_servers() == ["mcpm_old"]
+
+    _replace_client_config_with_profile(manager, "p", "cursor", 1)
+    assert manager.list_servers() == ["mcpm_profile_p"]
+
+    # Replacing again keeps the profile entry it has just written
+    _replace_client_config_with_profile(manager, "p", "cursor", 1)
+    assert manager.list_servers() == ["mcpm_profile_p"]
+
+
+def test_import_replacement_keeps_the_entries_it_has_just_written(tmp_path):
+    path = tmp_path / "mcp.json"
+    path.write_text('{"mcpServers": {"x": {"command": "a"}, "mcpm_x": {"command": "b"}}}')
+    manager = CursorManager(config_path_override=str(path))
+
+    _replace_client_config_with_mcpm(manager, ["x", "mcpm_x"], "cursor")
+
+    assert sorted(manager.list_servers()) == ["mcpm_mcpm_x", "mcpm_x"]

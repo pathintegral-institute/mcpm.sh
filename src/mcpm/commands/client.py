@@ -554,9 +554,10 @@ def _interactive_profile_server_selection(
                     pass
 
         # Save the updated configuration
-        _save_config_with_profiles_and_servers(
+        if not _save_config_with_profiles_and_servers(
             client_manager, config_path, current_config, selected_profiles, selected_servers, client_name, disabled_servers
-        )
+        ):
+            return
 
         # Show what changed
         added_profiles = new_profiles_set - current_profiles_set
@@ -617,6 +618,12 @@ def _check_profile_server_conflicts(selected_profiles, selected_servers, availab
     return conflicts
 
 
+def _add_to_client(client_manager, server_config):
+    """Add a server to the client config, raising if it was not written"""
+    if not client_manager.add_server(server_config):
+        raise RuntimeError(client_manager.load_error or f"Could not write {client_manager.config_path}")
+
+
 def _save_config_with_profiles_and_servers(
     client_manager, config_path, current_config, selected_profiles, selected_servers, client_name, disabled_servers=None
 ):
@@ -643,20 +650,22 @@ def _save_config_with_profiles_and_servers(
         for profile_name in selected_profiles:
             prefixed_name = f"mcpm_profile_{profile_name}"
             server_config = STDIOServerConfig(name=prefixed_name, command="mcpm", args=["profile", "run", profile_name])
-            client_manager.add_server(server_config)
+            _add_to_client(client_manager, server_config)
 
         for server_name in selected_servers:
             prefixed_name = f"mcpm_{server_name}"
             enabled_value = False if (disabled_servers and server_name in disabled_servers) else None
             server_config = STDIOServerConfig(name=prefixed_name, command="mcpm", args=["run", server_name], enabled=enabled_value)
-            client_manager.add_server(server_config)
+            _add_to_client(client_manager, server_config)
 
         console.print(f"[green]Successfully updated {client_name} configuration![/]")
         console.print(f"[dim]Config saved to: {config_path}[/]")
         console.print(f"[italic]Restart {client_name} for changes to take effect.[/]")
+        return True
 
     except Exception as e:
         print_error("Error saving configuration", str(e))
+        return False
 
 
 def _interactive_server_selection_inquirer(
@@ -703,7 +712,8 @@ def _interactive_server_selection_inquirer(
             return
 
         # Save the updated configuration
-        _save_config_with_mcpm_servers(client_manager, config_path, current_config, new_mcpm_servers, client_name)
+        if not _save_config_with_mcpm_servers(client_manager, config_path, current_config, new_mcpm_servers, client_name):
+            return
 
         # Show what changed
         added = new_mcpm_servers - mcpm_servers
@@ -755,14 +765,16 @@ def _save_config_with_mcpm_servers(client_manager, config_path, current_config, 
             prefixed_name = f"mcpm_{server_name}"
             # Create a proper ServerConfig object for MCPM server
             server_config = STDIOServerConfig(name=prefixed_name, command="mcpm", args=["run", server_name])
-            client_manager.add_server(server_config)
+            _add_to_client(client_manager, server_config)
 
         console.print(f"[green]Successfully updated {client_name} configuration![/]")
         console.print(f"[dim]Config saved to: {config_path}[/]")
         console.print(f"[italic]Restart {client_name} for changes to take effect.[/]")
+        return True
 
     except Exception as e:
         print_error("Error saving configuration", str(e))
+        return False
 
 
 def _create_basic_config(config_path, client_manager=None):
@@ -1135,19 +1147,21 @@ def _replace_client_config_with_profile(client_manager, profile_name, client_nam
         # Get all current servers to remove them
         current_server_list = client_manager.list_servers()
 
-        # Remove all existing servers
-        for server_name in current_server_list:
-            try:
-                client_manager.remove_server(server_name)
-            except Exception:
-                pass  # Server might not exist or might fail to remove
-
-        # Add single profile command
+        # Add the profile command first, so a failed add removes nothing
         profile_server_name = f"mcpm_profile_{profile_name}"
         server_config = STDIOServerConfig(
             name=profile_server_name, command="mcpm", args=["profile", "run", profile_name]
         )
-        client_manager.add_server(server_config)
+        _add_to_client(client_manager, server_config)
+
+        # Remove all other servers
+        for server_name in current_server_list:
+            if server_name == profile_server_name:
+                continue
+            try:
+                client_manager.remove_server(server_name)
+            except Exception:
+                pass  # Server might not exist or might fail to remove
 
         console.print(f"\n[green]Successfully replaced {client_name} configuration with profile '{profile_name}'.[/]")
         console.print(f"[italic]Restart {client_name} for changes to take effect.[/]")
@@ -1162,18 +1176,21 @@ def _replace_client_config_with_mcpm(client_manager, selected_servers, client_na
     try:
         from mcpm.core.schema import STDIOServerConfig
 
-        # Remove original servers
+        # Add MCPM managed versions first, so a failed add removes nothing
         for server_name in selected_servers:
+            prefixed_name = f"mcpm_{server_name}"
+            server_config = STDIOServerConfig(name=prefixed_name, command="mcpm", args=["run", server_name])
+            _add_to_client(client_manager, server_config)
+
+        # Remove original servers, except names just written (e.g. both "x" and "mcpm_x" selected)
+        added = {f"mcpm_{server_name}" for server_name in selected_servers}
+        for server_name in selected_servers:
+            if server_name in added:
+                continue
             try:
                 client_manager.remove_server(server_name)
             except Exception:
                 pass  # Server might not exist in client config
-
-        # Add MCPM managed versions
-        for server_name in selected_servers:
-            prefixed_name = f"mcpm_{server_name}"
-            server_config = STDIOServerConfig(name=prefixed_name, command="mcpm", args=["run", server_name])
-            client_manager.add_server(server_config)
 
         console.print(
             f"\n[green]Successfully replaced {len(selected_servers)} server(s) in {client_name} config with MCPM managed versions.[/]"
@@ -1358,14 +1375,11 @@ def _edit_client_non_interactive(
 
         # Add new profile configurations
         for profile_name in final_profiles - set(current_profiles):
-            try:
-                profile_server_name = f"mcpm_profile_{profile_name}"
-                server_config = STDIOServerConfig(
-                    name=profile_server_name, command="mcpm", args=["profile", "run", profile_name]
-                )
-                client_manager.add_server(server_config)
-            except Exception as e:
-                console.print(f"[red]Error adding profile {profile_name}: {e}[/]")
+            profile_server_name = f"mcpm_profile_{profile_name}"
+            server_config = STDIOServerConfig(
+                name=profile_server_name, command="mcpm", args=["profile", "run", profile_name]
+            )
+            _add_to_client(client_manager, server_config)
 
         # Apply server changes
         # Remove old server configurations
@@ -1378,15 +1392,12 @@ def _edit_client_non_interactive(
 
         # Add new server configurations
         for server_name in final_servers - set(current_individual_servers):
-            try:
-                prefixed_name = f"mcpm_{server_name}"
-                enabled_value = False if disabled else None
-                server_config = STDIOServerConfig(
-                    name=prefixed_name, command="mcpm", args=["run", server_name], enabled=enabled_value
-                )
-                client_manager.add_server(server_config)
-            except Exception as e:
-                console.print(f"[red]Error adding server {server_name}: {e}[/]")
+            prefixed_name = f"mcpm_{server_name}"
+            enabled_value = False if disabled else None
+            server_config = STDIOServerConfig(
+                name=prefixed_name, command="mcpm", args=["run", server_name], enabled=enabled_value
+            )
+            _add_to_client(client_manager, server_config)
 
         console.print(f"[green]✅ Successfully updated {display_name} configuration[/]")
         console.print(f"[green]✅ {len(final_profiles)} profiles and {len(final_servers)} servers configured[/]")
@@ -1395,5 +1406,5 @@ def _edit_client_non_interactive(
         return 0
 
     except Exception as e:
-        console.print(f"[red]Error updating client configuration: {e}[/]")
+        console.print(f"[red]Error updating client configuration: {escape(str(e))}[/]")
         return 1

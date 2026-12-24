@@ -421,7 +421,7 @@ def test_client_edit_non_interactive_add_server(monkeypatch):
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
     mock_client_manager.update_servers.return_value = None
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -509,7 +509,7 @@ def test_client_edit_non_interactive_set_servers(monkeypatch):
             "args": ["run", "old-server"]
         }
     }
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
     mock_client_manager.remove_server.return_value = None
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
@@ -549,7 +549,7 @@ def test_client_edit_non_interactive_add_profile(monkeypatch):
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -618,7 +618,7 @@ def test_client_edit_with_force_flag(monkeypatch):
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
