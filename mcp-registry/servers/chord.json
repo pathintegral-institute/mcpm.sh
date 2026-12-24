@@ -1,7 +1,7 @@
 {
   "name": "chord",
   "display_name": "Chord",
-  "description": "Hosted no-key MCP: DEX swap quotes and unsigned txs on 7 EVM chains (Base, Monad, BNB Chain, Avalanche, Arbitrum, Robinhood Chain, Arc), token boards, candles, trades, wallet PnL, smart money, holders and LP pools (Solana data read-only). About 60 requests a minute without a key; only chord_ask needs a Chord API key. Non-custodial: swap tools return unsigned transactions.",
+  "description": "Hosted MCP server: DEX swap quotes and unsigned swap transactions on EVM chains, a token check before a buy, token boards, candles, trades, balances, wallet PnL, smart money and holders. About 60 requests a minute without a key; only chord_ask needs a Chord API key. The user's own wallet signs every trade.",
   "repository": {
     "type": "git",
     "url": "https://github.com/getchordlabs/chord"
@@ -29,7 +29,7 @@
   "tools": [
     {
       "name": "chord_chains",
-      "description": "The chains Chord serves, with their native asset, anchors and which capabilities each one has (overview, tokens, trades, candles, wallet PnL, smart money, holders, LP, quote, swap). Call this first when unsure what a chain supports."
+      "description": "The chains Chord serves, with their native asset, anchors and which capabilities each one has (overview, tokens, trades, candles, wallet PnL, smart money, holders, quote, swap). Call this first when unsure what a chain supports."
     },
     {
       "name": "chord_status",
@@ -52,12 +52,20 @@
       "description": "One token on one chain: price, 24h volume and trades, pools or venues, and what the index knows about it."
     },
     {
+      "name": "chord_check",
+      "description": "Use before anyone buys a token, and when asked whether a token is safe, a scam or can be sold."
+    },
+    {
       "name": "chord_trades",
       "description": "The newest swaps of a token, with side, size in USD, price, venue and the wallet where it is known."
     },
     {
       "name": "chord_candles",
       "description": "OHLCV candles of a token from Chord's own index."
+    },
+    {
+      "name": "chord_balances",
+      "description": "Use when asked what a wallet holds."
     },
     {
       "name": "chord_wallet",
@@ -74,14 +82,6 @@
     {
       "name": "chord_holders",
       "description": "Holder ledger of a token (balances by address) on the chains that keep one."
-    },
-    {
-      "name": "chord_lp_pools",
-      "description": "Pools ranked for a liquidity provider: volume, fees, TVL, fee/TVL."
-    },
-    {
-      "name": "chord_lp_positions",
-      "description": "A wallet's liquidity positions on one chain: range, value, fees, in or out of range."
     },
     {
       "name": "chord_quote",
