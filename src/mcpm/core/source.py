@@ -195,6 +195,10 @@ class SourcesManager:
         self.sources_path = Path(sources_path)
         self._sources: Dict[str, SourceMetadata] = self._load()
 
+    def exit_if_unreadable(self) -> None:
+        """Stop a command before it changes another file that goes together with this one"""
+        exit_if_unreadable(self.load_error)
+
     def _load(self) -> Dict[str, SourceMetadata]:
         if not self.sources_path.exists():
             return {}

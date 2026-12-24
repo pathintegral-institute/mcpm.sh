@@ -55,6 +55,7 @@ def uninstall(server_name, force):
         mcpm uninstall filesystem --force
     """
     global_config_manager.exit_if_unreadable()
+    SourcesManager().exit_if_unreadable()
 
     # Get server from global configuration
     server_info = global_get_server(server_name)

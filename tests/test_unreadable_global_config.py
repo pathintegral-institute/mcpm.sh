@@ -7,6 +7,7 @@ from click.testing import CliRunner
 
 from mcpm.commands.config import config
 from mcpm.commands.edit import edit
+from mcpm.commands.new import new
 from mcpm.commands.profile.edit import edit_profile
 from mcpm.commands.profile.remove import remove_profile
 from mcpm.commands.uninstall import uninstall
@@ -161,3 +162,24 @@ def test_json_that_is_not_an_object_is_left_untouched(tmp_path, content):
         with pytest.raises(SystemExit):
             write()
     assert [path.read_text() for path in paths] == [content] * len(paths)
+
+
+@pytest.mark.parametrize(
+    "command, args",
+    [(uninstall, ["old", "--force"]), (new, ["n", "--type", "stdio", "--command", "echo"])],
+)
+def test_commands_check_sources_before_changing_the_server_list(tmp_path, monkeypatch, command, args):
+    servers = tmp_path / "servers.json"
+    servers.write_text('{"old": {"name": "old", "command": "a"}}')
+    sources = tmp_path / "sources.json"
+    sources.write_text('{"old": {"type": "npx", "package": "a"}, "half": {"type": "npx"}}')
+    manager = GlobalConfigManager(config_path=servers, metadata_path=tmp_path / "profiles_metadata.json")
+    name = command.callback.__module__
+    monkeypatch.setattr(f"{name}.global_config_manager", manager)
+    monkeypatch.setattr(f"{name}.SourcesManager", lambda: SourcesManager(sources))
+    before = servers.read_text()
+
+    result = CliRunner().invoke(command, args)
+
+    assert result.exit_code == 1
+    assert servers.read_text() == before
