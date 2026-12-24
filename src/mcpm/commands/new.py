@@ -91,6 +91,8 @@ def _create_new_server_non_interactive(
             print_error("Server type is required", "Use: --type stdio or --type remote")
             return 1
 
+        SourcesManager().exit_if_unreadable()
+
         # Check if server already exists
         if global_config_manager.get_server(server_name):
             if not force and not should_force_operation():

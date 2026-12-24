@@ -817,6 +817,9 @@ def import_client(client_name):
         print_error(f"{display_name} installation not detected.")
         return
 
+    # Importing can write both files, so check them before the first write
+    global_config_manager.exit_if_unreadable(metadata=True)
+
     # Get client config path
     config_path = client_manager.config_path
     if not os.path.exists(config_path):

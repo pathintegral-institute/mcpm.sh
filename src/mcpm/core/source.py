@@ -14,6 +14,7 @@ from typing import Dict, List, Literal, Optional, Union
 from pydantic import BaseModel, TypeAdapter
 
 from mcpm.core.schema import RemoteServerConfig, ServerConfig, STDIOServerConfig
+from mcpm.utils.config import exit_if_unreadable, read_json, unreadable_message
 from mcpm.utils.platform import get_config_directory
 
 DEFAULT_SOURCES_PATH = get_config_directory() / "sources.json"
@@ -187,18 +188,25 @@ def detect_source(server_config: ServerConfig) -> SourceMetadata:
 class SourcesManager:
     """Read/write sources.json — tracks where each server came from."""
 
+    # Why the last load could not read the file, or None
+    load_error: Optional[str] = None
+
     def __init__(self, sources_path: Path = DEFAULT_SOURCES_PATH):
         self.sources_path = Path(sources_path)
         self._sources: Dict[str, SourceMetadata] = self._load()
+
+    def exit_if_unreadable(self) -> None:
+        """Stop a command before it changes another file that goes together with this one"""
+        exit_if_unreadable(self.load_error)
 
     def _load(self) -> Dict[str, SourceMetadata]:
         if not self.sources_path.exists():
             return {}
         try:
-            with open(self.sources_path, "r", encoding="utf-8") as f:
-                data = json.load(f) or {}
-        except (json.JSONDecodeError, OSError) as e:
-            logger.error(f"Error loading sources from {self.sources_path}: {e}")
+            data = read_json(self.sources_path)
+        except (OSError, ValueError) as e:
+            self.load_error = unreadable_message(self.sources_path, e)
+            logger.error(self.load_error)
             return {}
 
         sources = {}
@@ -206,10 +214,13 @@ class SourcesManager:
             try:
                 sources[name] = _source_adapter.validate_python(source_data)
             except Exception as e:
+                # Saving would drop this entry, so the file counts as unreadable
+                self.load_error = unreadable_message(self.sources_path, f"entry {name}: {e}")
                 logger.warning(f"Skipping invalid source entry '{name}': {e}")
         return sources
 
     def _save(self) -> None:
+        exit_if_unreadable(self.load_error)
         try:
             self.sources_path.parent.mkdir(parents=True, exist_ok=True)
             data = {}
@@ -237,15 +248,16 @@ class SourcesManager:
     def list_all(self) -> Dict[str, SourceMetadata]:
         return dict(self._sources)
 
+    # Timestamps are not worth stopping a check or update for; an unreadable file is logged on load and left as is
     def mark_checked(self, name: str) -> None:
         source = self._sources.get(name)
-        if source and hasattr(source, "last_checked"):
+        if not self.load_error and source and hasattr(source, "last_checked"):
             source.last_checked = datetime.now(timezone.utc)
             self._save()
 
     def mark_updated(self, name: str) -> None:
         source = self._sources.get(name)
-        if source and hasattr(source, "last_updated"):
+        if not self.load_error and source and hasattr(source, "last_updated"):
             source.last_updated = datetime.now(timezone.utc)
             source.last_checked = datetime.now(timezone.utc)
             self._save()

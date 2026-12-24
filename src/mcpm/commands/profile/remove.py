@@ -26,6 +26,8 @@ def remove_profile(profile_name, force):
         mcpm profile rm old-profile         # Remove with confirmation
         mcpm profile rm old-profile --force # Remove without confirmation
     """
+    profile_config_manager.global_config.exit_if_unreadable(metadata=True)
+
     # Check if profile exists
     if profile_config_manager.get_profile(profile_name) is None:
         console.print(f"[red]Error: Profile '[bold]{profile_name}[/]' not found[/]")
