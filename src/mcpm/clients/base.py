@@ -8,6 +8,9 @@ import logging
 import os
 import platform
 import re
+import stat
+import tempfile
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
 from pydantic import TypeAdapter
@@ -227,11 +230,27 @@ class JSONClientManager(BaseClientManager):
             bool: Success or failure
         """
         try:
-            # Create directory if it doesn't exist
-            os.makedirs(os.path.dirname(self.config_path), exist_ok=True)
+            # Replace the target, not a symlink used to share the configuration.
+            path = Path(self.config_path).resolve()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            mode = None
+            if path.exists():
+                if not path.is_file() or not os.access(path, os.W_OK):
+                    return False
+                mode = stat.S_IMODE(path.stat().st_mode)
 
-            with open(self.config_path, "w", encoding="utf-8") as f:
-                json.dump(config, f, indent=2)
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+                    temporary = Path(f.name)
+                    json.dump(config, f, indent=2)
+                if mode is not None:
+                    temporary.chmod(mode)
+                os.replace(temporary, path)
+                temporary = None
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
             return True
         except Exception as e:
             logger.error(f"Error saving client config: {str(e)}")
