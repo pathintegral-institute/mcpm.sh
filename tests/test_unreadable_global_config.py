@@ -15,7 +15,7 @@ from mcpm.commands.profile.edit import edit_profile
 from mcpm.commands.profile.remove import remove_profile
 from mcpm.commands.uninstall import uninstall
 from mcpm.core.schema import STDIOServerConfig
-from mcpm.core.source import NpxSource, SourcesManager
+from mcpm.core.source import GitSource, NpxSource, SourcesManager
 from mcpm.global_config import GlobalConfigManager
 from mcpm.migration import V1ToV2Migrator
 from mcpm.profile.profile_config import ProfileConfigManager
@@ -208,3 +208,16 @@ def test_import_and_migrate_check_both_files_first(tmp_path, monkeypatch, unread
     assert result.exit_code == 1
     cursor.get_servers.assert_not_called()
     assert [path.name for path in tmp_path.iterdir()] == [unreadable]
+
+
+def test_timestamps_are_skipped_for_an_unreadable_sources_file(tmp_path):
+    path = tmp_path / "sources.json"
+    content = '{"repo": {"type": "git", "path": "/repo"}, "half": {"type": "npx"}}'
+    path.write_text(content)
+    sources = SourcesManager(path)
+
+    sources.mark_checked("repo")
+    sources.mark_updated("repo")
+
+    assert sources.get("repo") == GitSource(path="/repo")
+    assert path.read_text() == content

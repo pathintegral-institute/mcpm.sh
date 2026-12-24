@@ -248,15 +248,16 @@ class SourcesManager:
     def list_all(self) -> Dict[str, SourceMetadata]:
         return dict(self._sources)
 
+    # Timestamps are not worth stopping a check or update for; an unreadable file is logged on load and left as is
     def mark_checked(self, name: str) -> None:
         source = self._sources.get(name)
-        if source and hasattr(source, "last_checked"):
+        if not self.load_error and source and hasattr(source, "last_checked"):
             source.last_checked = datetime.now(timezone.utc)
             self._save()
 
     def mark_updated(self, name: str) -> None:
         source = self._sources.get(name)
-        if source and hasattr(source, "last_updated"):
+        if not self.load_error and source and hasattr(source, "last_updated"):
             source.last_updated = datetime.now(timezone.utc)
             source.last_checked = datetime.now(timezone.utc)
             self._save()
