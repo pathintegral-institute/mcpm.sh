@@ -322,23 +322,6 @@ def edit_client(
 
     # Load current client configuration using the manager (handles JSONC, etc.)
     current_config = client_manager._load_config()
-    mcpm_servers = set()
-
-    configure_key = getattr(client_manager, "configure_key_name", "mcpServers")
-    mcp_servers = current_config.get(configure_key, {})
-    for client_server_name, server_config in mcp_servers.items():
-        if not isinstance(server_config, dict):
-            continue
-        raw_cmd = server_config.get("command", "")
-        if isinstance(raw_cmd, list):
-            command = raw_cmd[0] if raw_cmd else ""
-            args = raw_cmd[1:] if len(raw_cmd) > 1 else []
-        else:
-            command = raw_cmd
-            args = server_config.get("args", [])
-
-        if client_server_name.startswith("mcpm_") and command == "mcpm" and len(args) >= 2 and args[0] == "run":
-            mcpm_servers.add(args[1])
 
     # Get all MCPM global servers
     global_servers = global_config_manager.list_servers()
