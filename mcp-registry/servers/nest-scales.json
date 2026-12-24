@@ -24,11 +24,17 @@
     "oauth"
   ],
   "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://nest.scales.baby/mcp"],
+      "description": "Connects through mcp-remote, which opens your browser to sign in to Nest with OAuth 2.1. Needs Node.js. No API key.",
+      "recommended": true
+    },
     "http": {
       "type": "http",
       "url": "https://nest.scales.baby/mcp",
-      "description": "Hosted Streamable HTTP server. Your MCP client signs in to Nest with OAuth 2.1. No API key.",
-      "recommended": true
+      "description": "Hosted Streamable HTTP server, for MCP clients that handle OAuth 2.1 sign-in themselves. No API key."
     }
   },
   "tools": [
