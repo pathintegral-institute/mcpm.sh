@@ -5,6 +5,7 @@ mcpm's own files that cannot be read must never be overwritten
 import pytest
 from click.testing import CliRunner
 
+from mcpm.commands.config import config
 from mcpm.commands.edit import edit
 from mcpm.commands.profile.edit import edit_profile
 from mcpm.commands.profile.remove import remove_profile
@@ -12,6 +13,7 @@ from mcpm.commands.uninstall import uninstall
 from mcpm.core.schema import STDIOServerConfig
 from mcpm.global_config import GlobalConfigManager
 from mcpm.profile.profile_config import ProfileConfigManager
+from mcpm.utils.config import ConfigManager
 
 SERVER = STDIOServerConfig(name="new", command="npx")
 
@@ -89,3 +91,37 @@ def test_commands_stop_on_an_unreadable_servers_file(tmp_path, monkeypatch, comm
     assert "Cannot read" in result.output
     assert path.read_text() == "{oops"
     assert metadata_path.read_text() == '{"p": {"name": "p", "description": "mine"}}'
+
+
+@pytest.mark.parametrize(
+    "name, write",
+    [
+        ("config.json", lambda manager: manager.set_config("node_executable", "npx")),
+        ("auth.json", lambda manager: manager.save_auth_config("new-key")),
+    ],
+)
+def test_unreadable_settings_are_left_untouched(tmp_path, name, write):
+    path = tmp_path / name
+    path.write_text('{"api_key": "mine",}')
+    manager = ConfigManager(config_path=tmp_path / "config.json", auth_path=tmp_path / "auth.json")
+
+    with pytest.raises(SystemExit) as exit_info:
+        write(manager)
+
+    assert exit_info.value.code == 1
+    assert path.read_text() == '{"api_key": "mine",}'
+
+
+def test_config_unset_stops_on_an_unreadable_file(tmp_path, monkeypatch):
+    path = tmp_path / "config.json"
+    path.write_text("{oops")
+    monkeypatch.setattr(
+        "mcpm.commands.config.ConfigManager",
+        lambda: ConfigManager(config_path=path, auth_path=tmp_path / "auth.json"),
+    )
+
+    result = CliRunner().invoke(config, ["unset", "node_executable"])
+
+    assert result.exit_code == 1
+    assert "Cannot read" in result.output
+    assert path.read_text() == "{oops"

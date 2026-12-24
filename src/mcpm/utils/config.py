@@ -52,6 +52,10 @@ class ConfigManager:
     Client-specific configurations are managed by ClientConfigManager.
     """
 
+    # Why the last load could not read each file, or None
+    load_error: Optional[str] = None
+    auth_load_error: Optional[str] = None
+
     def __init__(self, config_path: Path | str = DEFAULT_CONFIG_FILE, auth_path: Path | str = DEFAULT_AUTH_FILE):
         # Normalize paths to Path objects for consistent handling
         self.config_path = Path(config_path)
@@ -71,10 +75,10 @@ class ConfigManager:
         """Load configuration from file or create default"""
         if self.config_path.exists():
             try:
-                with open(self.config_path, "r", encoding="utf-8") as f:
-                    self._config = json.load(f)
-            except json.JSONDecodeError:
-                logger.error(f"Error parsing config file: {self.config_path}")
+                self._config = read_json(self.config_path)
+            except (OSError, ValueError) as e:
+                self.load_error = unreadable_message(self.config_path, e)
+                logger.error(self.load_error)
                 self._config = self._default_config()
         else:
             self._config = self._default_config()
@@ -84,10 +88,10 @@ class ConfigManager:
         """Load auth configuration from file or create default"""
         if self.auth_path.exists():
             try:
-                with open(self.auth_path, "r", encoding="utf-8") as f:
-                    self._auth_config = json.load(f)
-            except json.JSONDecodeError:
-                logger.error(f"Error parsing auth file: {self.auth_path}")
+                self._auth_config = read_json(self.auth_path)
+            except (OSError, ValueError) as e:
+                self.auth_load_error = unreadable_message(self.auth_path, e)
+                logger.error(self.auth_load_error)
                 self._auth_config = {}
         else:
             self._auth_config = {}
@@ -100,6 +104,7 @@ class ConfigManager:
 
     def _save_config(self) -> None:
         """Save current configuration to file"""
+        exit_if_unreadable(self.load_error)
         try:
             with open(self.config_path, "w", encoding="utf-8") as f:
                 json.dump(self._config, f, indent=2)
@@ -108,6 +113,7 @@ class ConfigManager:
 
     def _save_auth_config(self) -> None:
         """Save current auth configuration to file"""
+        exit_if_unreadable(self.auth_load_error)
         try:
             with open(self.auth_path, "w", encoding="utf-8") as f:
                 json.dump(self._auth_config, f, indent=2)
@@ -117,6 +123,10 @@ class ConfigManager:
     def get_config(self) -> Dict[str, Any]:
         """Get the complete configuration"""
         return self._config
+
+    def exit_if_unreadable(self) -> None:
+        """Stop a command before it looks a setting up in a file that could not be read"""
+        exit_if_unreadable(self.load_error)
 
     def get_auth_config(self) -> Dict[str, Any]:
         """Get the auth configuration"""
