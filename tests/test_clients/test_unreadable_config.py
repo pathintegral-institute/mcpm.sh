@@ -109,3 +109,16 @@ def test_commands_report_an_unreadable_config(tmp_path, monkeypatch, args):
     assert "Successfully" not in result.output
     assert result.exit_code == (1 if args[0] == "edit" else 0)  # ls and import report errors with exit code 0
     assert path.read_text() == "{oops"
+
+
+def test_edit_reports_a_config_that_is_not_an_object(tmp_path, monkeypatch):
+    path = tmp_path / "mcp.json"
+    path.write_text("null")
+    manager = CursorManager(config_path_override=str(path))
+    monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", lambda *a, **kw: manager)
+
+    result = CliRunner().invoke(client, ["edit", "cursor", "--add-server", "x"])
+
+    assert "Error reading client configuration" in result.output
+    assert result.exit_code == 1
+    assert path.read_text() == "null"

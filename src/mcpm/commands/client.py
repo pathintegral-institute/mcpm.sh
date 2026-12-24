@@ -284,7 +284,11 @@ def edit_client(
 
     # Stop before changing anything if the config cannot be read; the external editor can still open it to fix it
     if has_cli_params or force_non_interactive or not external:
-        client_manager._load_config()
+        try:
+            client_manager._load_config()
+        except Exception as e:  # e.g. valid JSON that is not an object
+            print_error("Error reading client configuration", escape(str(e)))
+            sys.exit(1)
         if client_manager.load_error:
             print_error(escape(client_manager.load_error))
             sys.exit(1)
