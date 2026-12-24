@@ -50,23 +50,24 @@ class VSCodeManager(JSONClientManager):
         """
         # Create empty config with the correct structure
         empty_config = {self.configure_key_name: {}, "inputs": []}
+        self.load_error = None
 
         if not os.path.exists(self.config_path):
             logger.warning(f"Client config file not found at: {self.config_path}")
             return empty_config
 
         try:
-            with open(self.config_path, "r", encoding="utf-8") as f:
-                config = json.load(f)
-                # Ensure servers section exists
-                if self.configure_key_name not in config:
-                    config[self.configure_key_name] = {}
+            with open(self.config_path, "r", encoding="utf-8-sig") as f:
+                text = f.read()
+                if not text.strip():
+                    return empty_config
+                config = self._with_server_section(json.loads(text))
                 # Ensure inputs array exists
                 if "inputs" not in config:
                     config["inputs"] = []
                 return config
-        except json.JSONDecodeError:
-            logger.error(f"Error parsing client config file: {self.config_path}")
+        except (OSError, ValueError) as e:
+            self._set_load_error(e)
 
         return empty_config
 
