@@ -1,7 +1,7 @@
 {
   "name": "moltnode",
   "display_name": "MoltNode by Chord",
-  "description": "Hosted no-key MCP: read 31 blockchains over JSON-RPC (Ethereum, Base, Arbitrum, Solana, Monad, BNB Chain, Avalanche, Sui and more), get DEX swap quotes and unsigned transactions via Chord. Non-custodial: tools return unsigned transactions for the user's wallet to sign.",
+  "description": "Hosted no-key MCP: read many blockchains over JSON-RPC (Ethereum, Base, Arbitrum, Solana, Monad, BNB Chain, Avalanche, Sui and more), get DEX swap quotes and unsigned transactions via Chord. Non-custodial: tools return unsigned transactions for the user's wallet to sign.",
   "repository": {
     "type": "git",
     "url": "https://github.com/tuantqse90/moltnode-mcp"
