@@ -2,6 +2,8 @@
 A client config that cannot be parsed must never be overwritten or renamed
 """
 
+from pathlib import Path
+
 import pytest
 from click.testing import CliRunner
 
@@ -187,17 +189,36 @@ def test_edit_fails_when_a_server_cannot_be_added(unwritable_cursor, monkeypatch
     [
         lambda manager: _replace_client_config_with_mcpm(manager, ["old"], "cursor"),
         lambda manager: _replace_client_config_with_profile(manager, "p", "cursor", 1),
-        lambda manager: _save_config_with_mcpm_servers(manager, "", {}, {"old"}, "cursor"),
-        lambda manager: _save_config_with_profiles_and_servers(manager, "", {}, [], ["old"], "cursor"),
     ],
 )
-def test_failed_addition_is_reported_and_removes_nothing(unwritable_cursor, capsys, replace):
+def test_import_removes_nothing_when_an_addition_fails(unwritable_cursor, capsys, replace):
     replace(unwritable_cursor)
 
     output = capsys.readouterr().out
     assert "Could not write" in output
     assert "Successfully" not in output
     assert unwritable_cursor.list_servers() == ["old"]
+
+
+@pytest.mark.parametrize(
+    "save",
+    [
+        lambda manager: _save_config_with_mcpm_servers(manager, "", {}, {"old"}, "cursor"),
+        lambda manager: _save_config_with_profiles_and_servers(manager, "", {}, [], ["old"], "cursor"),
+    ],
+)
+def test_edit_save_reports_a_failed_addition(unwritable_cursor, capsys, save):
+    # mcpm_old is an entry both helpers replace; they remove it before adding, so only the user's server is checked
+    Path(unwritable_cursor.config_path).write_text(
+        '{"mcpServers": {"old": {"command": "a"}, "mcpm_old": {"command": "mcpm", "args": ["run", "old"]}}}'
+    )
+
+    assert save(unwritable_cursor) is False
+
+    output = capsys.readouterr().out
+    assert "Could not write" in output
+    assert "Successfully" not in output
+    assert "old" in unwritable_cursor.list_servers()
 
 
 def test_import_replacement_still_replaces(tmp_path):
