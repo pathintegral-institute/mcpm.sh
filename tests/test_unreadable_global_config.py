@@ -2,9 +2,12 @@
 mcpm's own files that cannot be read must never be overwritten
 """
 
+from unittest.mock import Mock
+
 import pytest
 from click.testing import CliRunner
 
+from mcpm.commands.client import client
 from mcpm.commands.config import config
 from mcpm.commands.edit import edit
 from mcpm.commands.new import new
@@ -14,6 +17,7 @@ from mcpm.commands.uninstall import uninstall
 from mcpm.core.schema import STDIOServerConfig
 from mcpm.core.source import NpxSource, SourcesManager
 from mcpm.global_config import GlobalConfigManager
+from mcpm.migration import V1ToV2Migrator
 from mcpm.profile.profile_config import ProfileConfigManager
 from mcpm.utils.config import ConfigManager
 
@@ -183,3 +187,24 @@ def test_commands_check_sources_before_changing_the_server_list(tmp_path, monkey
 
     assert result.exit_code == 1
     assert servers.read_text() == before
+
+
+@pytest.mark.parametrize("unreadable", ["servers.json", "profiles_metadata.json"])
+def test_import_and_migrate_check_both_files_first(tmp_path, monkeypatch, unreadable):
+    (tmp_path / unreadable).write_text("{oops")
+    manager = GlobalConfigManager(
+        config_path=tmp_path / "servers.json", metadata_path=tmp_path / "profiles_metadata.json"
+    )
+    monkeypatch.setattr("mcpm.commands.client.global_config_manager", manager)
+    cursor = Mock()
+    monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", lambda *a, **kw: cursor)
+    migrator = V1ToV2Migrator(config_dir=tmp_path)
+    migrator.global_config = manager
+
+    result = CliRunner().invoke(client, ["import", "cursor"])
+    with pytest.raises(SystemExit):
+        migrator.migrate_config()
+
+    assert result.exit_code == 1
+    cursor.get_servers.assert_not_called()
+    assert [path.name for path in tmp_path.iterdir()] == [unreadable]
