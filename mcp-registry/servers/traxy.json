@@ -1,0 +1,54 @@
+{
+  "name": "traxy",
+  "display_name": "traxy",
+  "description": "traxy is the AI GTM engine for B2B teams. traxy agents find the buyers already talking about what you sell, score them against your ideal customer profile (ICP), and run personalized LinkedIn and email outbound. Hosted remote server: sign in through your MCP client (OAuth).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/traxy-ai/traxy-plugin"
+  },
+  "homepage": "https://traxy.ai",
+  "author": {
+    "name": "traxy",
+    "url": "https://traxy.ai"
+  },
+  "license": "MIT",
+  "categories": [
+    "Professional Apps",
+    "Analytics"
+  ],
+  "tags": [
+    "gtm",
+    "b2b leads",
+    "lead generation",
+    "icp prospecting",
+    "linkedin outbound",
+    "email outbound",
+    "sales",
+    "mcp"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.traxy.ai/api/v1/mcp",
+      "description": "Hosted Streamable HTTP MCP server. Your MCP client opens a traxy sign-in (OAuth); a traxy account is required.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Find B2B leads",
+      "description": "Find people already engaging in your market",
+      "prompt": "Find B2B leads who are engaging with posts about outbound sales tools this week."
+    },
+    {
+      "title": "ICP prospecting",
+      "description": "Score leads against your ideal customer profile",
+      "prompt": "Show me the qualified leads that best match our ICP."
+    },
+    {
+      "title": "Outbound drafts",
+      "description": "Prepare personalized LinkedIn and email outreach for review",
+      "prompt": "Draft LinkedIn outreach for the top qualified leads so I can review it before anything is sent."
+    }
+  ]
+}
