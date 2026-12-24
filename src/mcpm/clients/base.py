@@ -8,6 +8,9 @@ import logging
 import os
 import platform
 import re
+import stat
+import tempfile
+from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
 from pydantic import TypeAdapter
@@ -117,6 +120,12 @@ class BaseClientManager(abc.ABC):
         """
         pass
 
+    def apply_server_changes(
+        self, expected: Dict[str, Any], removals: List[str], additions: List[ServerConfig]
+    ) -> bool:
+        """Apply a validated edit only if the server snapshot is still current."""
+        raise NotImplementedError
+
     @abc.abstractmethod
     def get_client_info(self) -> Dict[str, str]:
         """Get information about this client
@@ -221,11 +230,27 @@ class JSONClientManager(BaseClientManager):
             bool: Success or failure
         """
         try:
-            # Create directory if it doesn't exist
-            os.makedirs(os.path.dirname(self.config_path), exist_ok=True)
+            # Replace the target, not a symlink used to share the configuration.
+            path = Path(self.config_path).resolve()
+            path.parent.mkdir(parents=True, exist_ok=True)
+            mode = None
+            if path.exists():
+                if not path.is_file() or not os.access(path, os.W_OK):
+                    return False
+                mode = stat.S_IMODE(path.stat().st_mode)
 
-            with open(self.config_path, "w", encoding="utf-8") as f:
-                json.dump(config, f, indent=2)
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+                    temporary = Path(f.name)
+                    json.dump(config, f, indent=2)
+                if mode is not None:
+                    temporary.chmod(mode)
+                os.replace(temporary, path)
+                temporary = None
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
             return True
         except Exception as e:
             logger.error(f"Error saving client config: {str(e)}")
@@ -259,6 +284,18 @@ class JSONClientManager(BaseClientManager):
         # Get the server config and convert to ServerConfig
         client_config = servers[server_name]
         return self.from_client_format(server_name, client_config)
+
+    def apply_server_changes(self, expected, removals, additions):
+        config = self._load_config()
+        servers = config[self.configure_key_name]
+        if servers != expected:
+            raise ValueError("Client configuration changed during edit")
+        # Use storage keys, not display names, which can refer to other entries in 5ire.
+        for key in removals:
+            del servers[key]
+        for server in additions:
+            servers[server.name] = self.to_client_format(server)
+        return self._save_config(config)
 
     def add_server(self, server_config: ServerConfig) -> bool:
         """Add or update a server in the client config
@@ -504,7 +541,19 @@ class YAMLClientManager(BaseClientManager):
         Returns:
             Dict of server configurations by name
         """
+        return self._servers_from_config(self._load_config())
+
+    def apply_server_changes(self, expected, removals, additions):
         config = self._load_config()
+        if self._servers_from_config(config) != expected:
+            raise ValueError("Client configuration changed during edit")
+        for key in removals:
+            config = self._remove_server_from_config(config, key)
+        for server in additions:
+            config = self._add_server_to_config(config, server.name, self.to_client_format(server))
+        return self._save_config(config)
+
+    def _servers_from_config(self, config):
         result = {}
 
         for server_name in self._get_all_server_names(config):

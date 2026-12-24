@@ -99,6 +99,7 @@ MCPM 将支持为以下客户端管理 MCP 服务器：
 - 🦢 Goose
 - 🔥 5ire
 - 🦘 Roo Code
+- 💻 [Rovo CLI](https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta) (`rovo-cli`)
 - ✨ 更多客户端即将推出...
 
 ## 🔥 命令行界面 (CLI)
