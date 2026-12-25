@@ -44,12 +44,6 @@
     }
   ],
   "installations": {
-    "http": {
-      "type": "http",
-      "url": "https://cmem.ai/api/mcp",
-      "description": "Hosted Streamable HTTP MCP endpoint with OAuth 2.1 PKCE and RFC 7591 dynamic client registration at https://cmem.ai/oauth/register; zero local worker setup or static API keys required.",
-      "recommended": true
-    },
     "npm": {
       "type": "npm",
       "command": "npx",
@@ -59,7 +53,8 @@
         "mcp"
       ],
       "package": "claude-mem",
-      "description": "Local stdio MCP server reading your local SQLite/FTS5 store with zero API keys required for local reads (requires Node ^20.19.0 || >=22.12.0, Bun >=1.2.16, and one-time `npx claude-mem install` for local hooks/worker)."
+      "description": "Run Claude-Mem locally via pinned npx stdio (`npx -y claude-mem@17.18.1 mcp`) against local SQLite/FTS5 storage. Zero API key required for local reads (requires Node ^20.19.0 || >=22.12.0, Bun >=1.2.16, and one-time `npx claude-mem install`).",
+      "recommended": true
     }
   },
   "examples": [
