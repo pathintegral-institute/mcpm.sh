@@ -1,7 +1,7 @@
 {
   "name": "claude-mem",
   "display_name": "Claude-Mem",
-  "description": "Persistent cross-session memory layer for AI coding agents with strict per-project isolation, multi-revision decision tracking, and 3-step progressive disclosure recall (search -> timeline -> get_observations) to prevent context bloat.",
+  "description": "Persistent cross-session memory layer for AI coding agents with strict per-project isolation, multi-revision decision tracking, and 3-step progressive disclosure recall (search -> timeline -> get_observations) to prevent context bloat. Prerequisites: Node.js ^20.19.0 || >=22.12.0, Bun >=1.2.16, and one-time `npx -y claude-mem@17.18.1 install` before local stdio use (zero API key required for local SQLite/FTS5 reads).",
   "repository": {
     "type": "git",
     "url": "https://github.com/thedotmack/claude-mem"
@@ -21,9 +21,7 @@
     "persistent-memory",
     "sqlite",
     "fts5",
-    "progressive-disclosure",
-    "remote",
-    "oauth"
+    "progressive-disclosure"
   ],
   "tools": [
     {
@@ -53,7 +51,7 @@
         "mcp"
       ],
       "package": "claude-mem",
-      "description": "Run Claude-Mem locally via pinned npx stdio (`npx -y claude-mem@17.18.1 mcp`) against local SQLite/FTS5 storage. Zero API key required for local reads (requires Node ^20.19.0 || >=22.12.0, Bun >=1.2.16, and one-time `npx claude-mem install`).",
+      "description": "Run Claude-Mem locally via pinned npx stdio (`npx -y claude-mem@17.18.1 mcp`) against local SQLite/FTS5 storage. Zero API key required for local reads (requires Node ^20.19.0 || >=22.12.0, Bun >=1.2.16, and one-time `npx -y claude-mem@17.18.1 install`).",
       "recommended": true
     }
   },
