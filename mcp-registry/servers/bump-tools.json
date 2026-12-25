@@ -1,0 +1,59 @@
+{
+  "name": "bump-tools",
+  "display_name": "Bump.fm Artist Audio & Rig Tools MCP",
+  "description": "36 free browser-local and Streamable HTTP MCP audio mastering, EBU R128 LUFS loudness, cover art, stem prep, royalty CSV audit, mix QC, DJ library, live stage, tuner, MIDI, and guitar rig tools for independent artists, plus 8 modular Agent Skills. Free on web; MCP calls require a free Bump.fm Artist Account.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BumpIntoPresent/bump-tools-mcp"
+  },
+  "homepage": "https://tools.bump.fm/mcp",
+  "author": {
+    "name": "Bump.fm",
+    "email": "hello@bump.fm",
+    "url": "https://tools.bump.fm"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation",
+    "MCP Tools"
+  ],
+  "tags": [
+    "audio",
+    "music",
+    "mastering",
+    "lufs",
+    "stems",
+    "royalty-audit",
+    "midi",
+    "dj",
+    "guitar-rig",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://tools.bump.fm/api/mcp",
+      "description": "Hosted Streamable HTTP MCP server exposing all 36 tools. Sign in with a free Bump.fm Artist Account via OAuth 2.1 or Bearer token.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Run pre-release loudness and QC check",
+      "description": "Inspect integrated LUFS, true peak, stereo phase, and streaming normalization before release.",
+      "prompt": "Run a Track Report and LUFS Loudness check on my stereo master WAV for Spotify and Apple Music targets."
+    },
+    {
+      "title": "Audit distributor royalty CSV",
+      "description": "Check DistroKid, TuneCore, CD Baby, LANDR, or RouteNote royalty statements for anomalies.",
+      "prompt": "Audit my DistroKid royalty CSV using RoyaltyLedger and summarize per-platform payout rates and anomalies."
+    },
+    {
+      "title": "Check pedalboard power and string tension",
+      "description": "Validate current draw across pedals and PSUs or calculate multi-scale string tension.",
+      "prompt": "Use RigPhysics to check whether my isolated 9V PSU can power this 8-pedal board with current headroom."
+    }
+  ],
+  "is_official": true
+}
