@@ -1,0 +1,78 @@
+{
+  "name": "claude-mem",
+  "display_name": "Claude-Mem",
+  "description": "Persistent cross-session memory layer for AI coding agents with strict per-project isolation, multi-revision decision tracking, and 3-step progressive disclosure recall (search -> timeline -> get_observations) to prevent context bloat.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thedotmack/claude-mem"
+  },
+  "homepage": "https://github.com/thedotmack/claude-mem",
+  "author": {
+    "name": "thedotmack",
+    "url": "https://github.com/thedotmack/claude-mem"
+  },
+  "license": "Apache-2.0",
+  "categories": [
+    "Knowledge Base",
+    "Dev Tools"
+  ],
+  "tags": [
+    "memory",
+    "persistent-memory",
+    "sqlite",
+    "fts5",
+    "progressive-disclosure",
+    "remote",
+    "oauth"
+  ],
+  "tools": [
+    {
+      "name": "search",
+      "description": "Search indexed cross-session observations and return compact matching IDs and titles."
+    },
+    {
+      "name": "timeline",
+      "description": "Retrieve chronological memory context surrounding an anchor observation ID or query."
+    },
+    {
+      "name": "get_observations",
+      "description": "Fetch full observation details for selected observation IDs from search or timeline."
+    },
+    {
+      "name": "save_memory",
+      "description": "Explicitly persist a durable user preference, architectural decision, or verified fix."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://cmem.ai/api/mcp",
+      "description": "Hosted Streamable HTTP MCP endpoint with OAuth 2.1 PKCE and RFC 7591 dynamic client registration at https://cmem.ai/oauth/register; zero local worker setup or static API keys required.",
+      "recommended": true
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "claude-mem@17.18.1",
+        "mcp"
+      ],
+      "package": "claude-mem",
+      "description": "Local stdio MCP server reading your local SQLite/FTS5 store with zero API keys required for local reads (requires Node ^20.19.0 || >=22.12.0, Bun >=1.2.16, and one-time `npx claude-mem install` for local hooks/worker)."
+    }
+  },
+  "examples": [
+    {
+      "title": "Recall prior decisions",
+      "description": "Use 3-step progressive disclosure to inspect earlier project architecture decisions",
+      "prompt": "Search Claude-Mem for our prior authentication architecture decisions, check the surrounding timeline, and summarize the latest verified decision."
+    },
+    {
+      "title": "Save a verified fix",
+      "description": "Persist a durable preference or root-cause fix across sessions",
+      "prompt": "Save a memory in Claude-Mem recording our database migration convention and why we pinned this constraint."
+    }
+  ],
+  "is_official": false
+}
