@@ -1,0 +1,60 @@
+{
+  "name": "vimplement-tools",
+  "display_name": "vimplement.tools",
+  "description": "Zero-auth Streamable HTTP remote MCP server providing 15 live read-only official-data tools: SEC EDGAR (Forms 4, 8-K, 13F, D), US Treasury OFAC SDN & crypto sanctions, CISA KEV & NVD CVEs, OpenFDA drug shortages & device recalls, Federal Register, SAM.gov, EU TED tenders, ATS job boards, Kalshi/Polymarket prediction markets, Shopify catalogs, and Norway Brreg. Optional x402 Base USDC pay-per-call bulk endpoints.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bergvictor/vimplement-mcp-toolkit"
+  },
+  "homepage": "https://vimplement-tools.pages.dev/mcp-server/",
+  "author": {
+    "name": "Victor Berg (VImplement)",
+    "email": "victor.berg@vimplement.com",
+    "url": "https://github.com/bergvictor"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "sec-edgar",
+    "cisa-kev",
+    "ofac",
+    "openfda",
+    "sam-gov",
+    "eu-ted",
+    "govcon",
+    "prediction-markets",
+    "x402",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://vimplement-tools.pages.dev/api/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP remote MCP endpoint. No API key or local installation required."
+    }
+  },
+  "examples": [
+    {
+      "title": "Screen OFAC sanctions",
+      "description": "Check an entity name or crypto wallet against the US Treasury OFAC SDN list",
+      "prompt": "Screen this organization name and wallet address against the OFAC SDN sanctions list."
+    },
+    {
+      "title": "Check CISA KEV vulnerabilities",
+      "description": "Look up actively exploited CVEs by vendor or product",
+      "prompt": "List recent CISA KEV ransomware-linked vulnerabilities for Fortinet or Ivanti."
+    },
+    {
+      "title": "Track SEC Form 4 insider buys",
+      "description": "Query recent SEC EDGAR insider transactions for a ticker",
+      "prompt": "Show recent SEC Form 4 open-market insider purchases for NVDA."
+    }
+  ],
+  "is_official": true
+}
