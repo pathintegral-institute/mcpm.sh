@@ -15,10 +15,9 @@
   "categories": ["Web Services", "Professional Apps"],
   "tags": ["e-commerce", "crosslisting", "reselling", "marketplaces", "inventory", "orders", "ebay", "poshmark"],
   "arguments": {
-    "CROSSLY_PAT": {
-      "description": "Crossly personal access token, created in the Crossly web app under Settings → Personal Access Tokens",
-      "required": true,
-      "example": "crossly_pat_live_..."
+    "CROSSLY_TOKEN": {
+      "description": "Crossly personal access token (starts with crossly_pat_), created in the Crossly web app under Settings → Personal Access Tokens. Passed to the server as CROSSLY_PAT.",
+      "required": true
     }
   },
   "installations": {
@@ -28,7 +27,7 @@
       "args": ["-y", "@crossly/mcp"],
       "package": "@crossly/mcp",
       "env": {
-        "CROSSLY_PAT": "${CROSSLY_PAT}",
+        "CROSSLY_PAT": "${CROSSLY_TOKEN}",
         "CROSSLY_TOOLSETS": "core"
       },
       "description": "Run the published npm package over stdio with the core toolset (listings, inventory, orders, marketplaces, messaging, analytics). Change CROSSLY_TOOLSETS to serve other toolsets; the README lists them.",
