@@ -27,6 +27,16 @@
     "streamable-http"
   ],
   "installations": {
+    "npx": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:haidood/chroma-audio-mcp"
+      ],
+      "description": "Zero-dependency Node.js 18+ stdio bridge to the public Streamable HTTP endpoint (no authentication required).",
+      "recommended": false
+    },
     "http": {
       "type": "http",
       "url": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
@@ -45,5 +55,6 @@
       "description": "Retrieve direct zero-signup free download links and verification proofs.",
       "prompt": "List all permanently free Chroma Audio plugins and verify their published SHA-256 checksums."
     }
-  ]
+  ],
+  "is_official": true
 }
