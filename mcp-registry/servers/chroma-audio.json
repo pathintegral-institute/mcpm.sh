@@ -1,0 +1,49 @@
+{
+  "name": "chroma-audio",
+  "display_name": "Chroma Audio Suite MCP",
+  "description": "Official public read-only Streamable HTTP MCP server for Chroma Audio (v1.1.0, io.github.haidood/chroma-audio-mcp). Exposes 8 tools for searching 38 native Win64 VST3/VST2 and Universal macOS AU/VST3 studio plugins, recommending mixing chains, browsing 5 permanently free zero-signup plugins and Chroma Pocket, comparing $0/$5/$15 lifetime licensing tiers, and verifying published SHA-256 checksums. No account or API key required.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haidood/chroma-audio-mcp"
+  },
+  "homepage": "https://haidood.github.io/chroma-release/",
+  "author": {
+    "name": "Chroma Audio (haidood)",
+    "url": "https://github.com/haidood"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation",
+    "MCP Tools"
+  ],
+  "tags": [
+    "audio",
+    "music-production",
+    "vst3",
+    "audio-units",
+    "synthesizer",
+    "free-vst",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://chroma-cdn.chromaaudio.workers.dev/mcp",
+      "description": "Public read-only Streamable HTTP MCP endpoint exposing all 8 Chroma Audio catalog and chain-advisor tools with no authentication required.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Recommend a mixing chain",
+      "description": "Suggest a signal chain for drums, vocals, or mastering using native Win64 and macOS plugins.",
+      "prompt": "Recommend a bass and drum bus mixing chain from Chroma Audio and note which plugins are free forever."
+    },
+    {
+      "title": "Fetch free plugins and SHA-256 checksums",
+      "description": "Retrieve direct zero-signup free download links and verification proofs.",
+      "prompt": "List all permanently free Chroma Audio plugins and verify their published SHA-256 checksums."
+    }
+  ]
+}
