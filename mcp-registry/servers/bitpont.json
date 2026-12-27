@@ -20,7 +20,7 @@
   "installations": {
     "http": {
       "type": "http",
-      "url": "https://www.bitpont.com/api/v1/mcp",
+      "url": "https://www.bitpont.com/api/v1/mcp?catalog=compact",
       "recommended": true,
       "description": "Connect over Streamable HTTP. Review each tool's permissions before dispatch. Keep wallet approval enabled."
     }
