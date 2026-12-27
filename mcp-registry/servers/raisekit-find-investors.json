@@ -1,0 +1,43 @@
+{
+  "display_name": "RaiseKit: Find Investors",
+  "license": "ISC",
+  "tags": [
+    "fundraising",
+    "crm",
+    "investors",
+    "remote",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://raisekit.co/api/mcp"
+    }
+  },
+  "examples": [
+    {
+      "title": "Find investors",
+      "description": "",
+      "prompt": "Find investors that fit my startup and add the best matches to my RaiseKit pipeline."
+    },
+    {
+      "title": "Weekly raise standup",
+      "description": "",
+      "prompt": "Run my weekly raise standup and tell me which investors are overdue for a follow-up."
+    }
+  ],
+  "name": "raisekit-find-investors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pareen/raisekit-claude-plugin"
+  },
+  "homepage": "https://raisekit.co/mcp",
+  "author": {
+    "name": "RaiseKit"
+  },
+  "description": "Fundraising CRM for founders raising investment: find and match investors, keep the fundraising pipeline current, prep investor meetings, and draft follow-ups the founder approves. Remote Streamable HTTP server with OAuth sign-in.",
+  "categories": [
+    "Productivity"
+  ],
+  "is_official": true
+}
