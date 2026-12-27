@@ -1,7 +1,7 @@
 {
   "name": "vimplement-tools",
   "display_name": "vimplement.tools",
-  "description": "Zero-auth Streamable HTTP remote MCP server providing 15 live read-only official-data tools: SEC EDGAR (Forms 4, 8-K, 13F, D), US Treasury OFAC SDN & crypto sanctions, CISA KEV & NVD CVEs, OpenFDA drug shortages & device recalls, Federal Register, SAM.gov, EU TED tenders, ATS job boards, Kalshi/Polymarket prediction markets, Shopify catalogs, and Norway Brreg. Optional x402 Base USDC pay-per-call bulk endpoints.",
+  "description": "Zero-auth Streamable HTTP remote MCP server providing 15 live read-only official-data tools: SEC EDGAR (Forms 4, 8-K, 13F, D), US Treasury OFAC SDN sanctions, CISA KEV & NVD CVEs, OpenFDA drug shortages & device recalls, Federal Register, SAM.gov, EU TED tenders, ClinicalTrials.gov, ATS job boards, Shopify catalogs, and Norway Brreg. Backed by 9 MIT-licensed local stdio MCP servers.",
   "repository": {
     "type": "git",
     "url": "https://github.com/bergvictor/vimplement-mcp-toolkit"
@@ -25,9 +25,8 @@
     "openfda",
     "sam-gov",
     "eu-ted",
+    "federal-register",
     "govcon",
-    "prediction-markets",
-    "x402",
     "remote-mcp",
     "streamable-http"
   ],
@@ -37,13 +36,23 @@
       "url": "https://vimplement-tools.pages.dev/api/mcp",
       "recommended": true,
       "description": "Hosted Streamable HTTP remote MCP endpoint. No API key or local installation required."
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://vimplement-tools.pages.dev/api/mcp"
+      ],
+      "description": "Run via stdio proxy (mcp-remote) for clients requiring a local stdio command"
     }
   },
   "examples": [
     {
       "title": "Screen OFAC sanctions",
-      "description": "Check an entity name or crypto wallet against the US Treasury OFAC SDN list",
-      "prompt": "Screen this organization name and wallet address against the OFAC SDN sanctions list."
+      "description": "Check an entity name or alias against the US Treasury OFAC SDN sanctions list",
+      "prompt": "Screen this organization name against the US Treasury OFAC SDN sanctions list."
     },
     {
       "title": "Check CISA KEV vulnerabilities",
