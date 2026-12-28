@@ -1,0 +1,111 @@
+{
+  "name": "telegraph",
+  "display_name": "Telegraph Protocol",
+  "description": "Telegraph gives AI agents access to an open intelligence marketplace through a single MCP integration. With the telegraph_ask tool, agents describe what they need without knowing which providers, models or APIs exist. Telegraph selects providers ranked by measured performance and can combine their capabilities within a request budget. Access live market data, web and academic research, news, financial intelligence, weather, security and compliance checks, code review and other specialist capabilities. Responses include fulfilment status, provider attribution, cost and payment information. New capabilities become accessible through the same integration as providers join the marketplace. Capability discovery, provider rankings and documentation are free. Intelligence requests are paid per use, with configurable per-request budgets and daily spending limits. Supports local stdio and self-hosted Streamable HTTP. An Anjoman API key enables access without a blockchain wallet; local wallet-based payments are also supported. The default network is currently testnet.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/telegraphprotocol/telegraph-mcp"
+  },
+  "homepage": "https://anjoman.ai/dashboard/integrations",
+  "author": {
+    "name": "Telegraph Protocol",
+    "url": "https://github.com/telegraphprotocol"
+  },
+  "license": "MIT",
+  "categories": [
+    "AI Systems",
+    "Web Services",
+    "Finance"
+  ],
+  "tags": [
+    "ai-agents",
+    "intelligence-marketplace",
+    "provider-routing",
+    "live-data",
+    "web-search",
+    "academic-research",
+    "financial-data",
+    "security",
+    "compliance",
+    "code-review",
+    "pay-per-use"
+  ],
+  "arguments": {
+    "TELEGRAPH_API_KEY": {
+      "description": "Anjoman API key from https://anjoman.ai/dashboard/api-keys. Required for account-funded intelligence requests. Free discovery tools can operate without a key.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "telegraph_ask",
+      "description": "Request intelligence in natural language or using an exact intent and parameters. Selects ranked providers and can combine their answers within a configurable budget. Returns fulfilment, provider and payment information. Paid."
+    },
+    {
+      "name": "telegraph_ask_miner",
+      "description": "Request intelligence directly from a selected provider or call one of its supported endpoints. Paid."
+    },
+    {
+      "name": "telegraph_find_intents",
+      "description": "Search available intelligence capabilities and discover their intent identifiers. Free."
+    },
+    {
+      "name": "telegraph_intent",
+      "description": "Inspect an intelligence capability's parameters, expected answer fields and top-ranked providers. Free."
+    },
+    {
+      "name": "telegraph_find_miners",
+      "description": "Discover providers and inspect their rankings, scores, prices and available endpoints. Free."
+    },
+    {
+      "name": "telegraph_ranking",
+      "description": "Inspect measured provider rankings for a specific intelligence capability. Free."
+    },
+    {
+      "name": "telegraph_account",
+      "description": "Inspect account or wallet information, balances, spending limits, recent costs and funding guidance. Free."
+    },
+    {
+      "name": "telegraph_docs",
+      "description": "Read documentation covering integration, payments, capability discovery, rankings and troubleshooting. Free."
+    }
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@telegraphprotocol/telegraph-protocol-mcp@latest"
+      ],
+      "package": "@telegraphprotocol/telegraph-protocol-mcp",
+      "env": {
+        "TELEGRAPH_API_KEY": "${TELEGRAPH_API_KEY}"
+      },
+      "description": "Run the published MCP server over stdio. Requires Node.js 20 or later.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Discover intelligence capabilities",
+      "description": "Explore available capabilities for free.",
+      "prompt": "Find available Telegraph capabilities for financial data, research and security checks."
+    },
+    {
+      "title": "Live market intelligence",
+      "description": "Retrieve market data and inspect costs.",
+      "prompt": "Use Telegraph to retrieve the current BTC/USD price and report the provider, fulfilment status and request cost."
+    },
+    {
+      "title": "Academic research",
+      "description": "Request specialist research.",
+      "prompt": "Use Telegraph to find recent academic research on retrieval-augmented generation, with paper links and summaries of the main findings."
+    },
+    {
+      "title": "Compare specialist providers",
+      "description": "Explore performance rankings for free.",
+      "prompt": "Find the relevant Telegraph intent for cryptocurrency prices and show its highest-ranked providers."
+    }
+  ]
+}
