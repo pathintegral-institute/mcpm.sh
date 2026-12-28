@@ -1,0 +1,26 @@
+{
+  "name": "desearch",
+  "display_name": "Desearch",
+  "description": "Search the web and X, extract web pages, and retrieve public social data. For direct stdio, configure your MCP client to run npx -y desearch-mcp-server@0.13.0 with DESEARCH_API_KEY in the server environment. Requires Node.js 20.18.1 or newer.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Desearch-ai/mcp-desearch"
+  },
+  "homepage": "https://desearch.ai/docs",
+  "links": {
+    "homepage": "https://desearch.ai/docs"
+  },
+  "license": "MIT",
+  "categories": ["Web Services"],
+  "tags": ["search", "web", "social", "extraction"],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": ["-y", "desearch-mcp-server@0.13.0"],
+      "package": "desearch-mcp-server",
+      "description": "Requires Node.js 20.18.1 or newer. Configure this stdio command directly in your MCP client and provide DESEARCH_API_KEY in the server environment. See https://github.com/Desearch-ai/mcp-desearch for client setup.",
+      "recommended": true
+    }
+  }
+}
