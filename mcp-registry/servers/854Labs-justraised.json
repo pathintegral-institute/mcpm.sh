@@ -1,0 +1,84 @@
+{
+  "name": "justraised",
+  "display_name": "JustRaised",
+  "description": "A tool to get a list of companies that just raised money.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/854Labs/justraised"
+  },
+  "author": {
+    "name": "854",
+    "email": "contact@854.io"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "cli",
+    "sales",
+    "finance"
+  ],
+  "arguments": {
+    "CRUNCHBASE_API_KEY": {
+      "description": "Your Crunchbase API key. This is required to fetch company data.",
+      "required": true
+    },
+    "OPENAI_API_KEY": {
+      "description": "Your OpenAI API key. This is required for data enrichment.",
+      "required": true
+    },
+    "SERPER_API_KEY": {
+      "description": "Your Serper API key. This is required for searching company websites.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "get_companies",
+      "description": "Get a list of companies that just raised money based on specified criteria.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "integer",
+            "description": "Look back N days for funding rounds. Defaults to 1."
+          },
+          "amount": {
+            "type": "integer",
+            "description": "Minimum amount raised. Defaults to 1,000,000."
+          },
+          "output": {
+            "type": "string",
+            "description": "Output CSV file path. Defaults to 'output.csv'."
+          }
+        }
+      },
+      "required": []
+    }
+  ],
+  "resources": [],
+  "prompts": [],
+  "installations": {
+    "pip": {
+      "type": "python",
+      "description": "Install the package using pip (`pip install justraised`) and run the CLI tool. Note: Environment variables must be set before running.",
+      "command": "python",
+      "args": [
+        "-m",
+        "justraised"
+      ],
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Find companies that raised over $1M in the last day",
+      "description": "This example shows how to find companies that have raised at least $1,000,000 in funding within the last day and save the results to a CSV file.",
+      "prompt": "justraised --days 1 --amount 1000000 --output output.csv"
+    }
+  ],
+  "is_official": false,
+  "is_archived": false
+}
