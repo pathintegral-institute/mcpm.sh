@@ -1,0 +1,60 @@
+{
+  "name": "slatebox",
+  "display_name": "Slatebox",
+  "description": "Free, open-source (MIT) team canvas for people and agents: create and edit mind maps, flowcharts, diagrams, boards and presentations on a live slate your team edits too, and import or export Mermaid.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Slatebox/slatebox"
+  },
+  "homepage": "https://docs.slatebox.com/developers/slateboxapi/mcp/",
+  "author": {
+    "name": "Slatebox"
+  },
+  "license": "MIT",
+  "categories": [
+    "Productivity"
+  ],
+  "tags": [
+    "whiteboard",
+    "diagrams",
+    "mind-map",
+    "flowchart",
+    "mermaid",
+    "presentations",
+    "collaboration"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://app.slatebox.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint on Slatebox Cloud; sign in with OAuth when the client connects."
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "slatebox-mcp"
+      ],
+      "package": "slatebox-mcp",
+      "env": {
+        "SLATEBOX_API_TOKEN": "${SLATEBOX_API_TOKEN}",
+        "SLATEBOX_BASE_URL": "${SLATEBOX_BASE_URL}"
+      },
+      "description": "Local stdio server; works with Slatebox Cloud or a self-hosted Slatebox."
+    }
+  },
+  "arguments": {
+    "SLATEBOX_API_TOKEN": {
+      "description": "Personal access token from Profile > Developer access in your Slatebox account. Used by the npm (stdio) install only; the http install signs in with OAuth.",
+      "required": false,
+      "example": "your_slatebox_token"
+    },
+    "SLATEBOX_BASE_URL": {
+      "description": "Origin of your Slatebox. Keep https://app.slatebox.com for Slatebox Cloud; set your own origin for a self-hosted Slatebox.",
+      "required": false,
+      "example": "https://app.slatebox.com"
+    }
+  }
+}
