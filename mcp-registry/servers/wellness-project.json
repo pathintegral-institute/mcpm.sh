@@ -1,0 +1,43 @@
+{
+  "name": "wellness-project",
+  "display_name": "Wellness Project",
+  "description": "Read and log personal workouts, nutrition, sleep, recovery, goals, and wearable data through a hosted MCP server. Requires a Wellness Project account and OAuth authorization in a compatible MCP client.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/turnnoblindeye/wellness-project-mcp"
+  },
+  "homepage": "https://wellnessproject.ai",
+  "author": {
+    "name": "Wellness Project LLC",
+    "url": "https://wellnessproject.ai"
+  },
+  "license": "Proprietary hosted service; MIT documentation and connector configuration",
+  "categories": [
+    "Professional Apps"
+  ],
+  "tags": [
+    "health",
+    "fitness",
+    "nutrition",
+    "sleep",
+    "wearables",
+    "oauth",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://wellnessproject.ai/api/mcp",
+      "description": "Connect using Streamable HTTP and complete OAuth 2.1 authorization with S256 PKCE and Dynamic Client Registration in a compatible MCP client. No static token or local server is supplied.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Review recent training",
+      "description": "Review your own recorded workouts after authorizing the connection.",
+      "prompt": "List my workouts from the last seven days."
+    }
+  ],
+  "is_official": true
+}
