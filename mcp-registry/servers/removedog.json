@@ -1,0 +1,65 @@
+{
+  "name": "removedog",
+  "display_name": "RemoveDog Image Metadata MCP",
+  "description": "Zero-auth remote Streamable HTTP MCP server for inspecting metadata field names and stripping embedded EXIF, GPS, XMP, and generator metadata from JPEG, PNG, WebP, AVIF, and HEIC images without an account or API key.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/0xDrummer/removedog-mcp"
+  },
+  "homepage": "https://remove.dog/mcp/install",
+  "author": {
+    "name": "Vitamin Creative Lab Limited",
+    "email": "support@remove.dog",
+    "url": "https://remove.dog"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation",
+    "Dev Tools"
+  ],
+  "tags": [
+    "image",
+    "metadata",
+    "exif",
+    "gps",
+    "xmp",
+    "c2pa",
+    "privacy",
+    "remote-mcp"
+  ],
+  "tools": [
+    {
+      "name": "prepare_image_cleanup",
+      "description": "Create a short-lived signed upload slot and private job token for one local image file (JPEG, PNG, WebP, AVIF, HEIC, or HEIF, up to 30 MiB)."
+    },
+    {
+      "name": "start_image_cleanup",
+      "description": "Strip embedded metadata (metadataMode: strip, no simulated EXIF) from the uploaded image and generate a free preview capped at 250,000 pixels."
+    },
+    {
+      "name": "get_image_cleanup",
+      "description": "Check cleanup job status and retrieve the temporary result URL (expires after 30 minutes) plus optional detected metadata field names (capped at 80 entries)."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://remove.dog/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. No account or API key required."
+    }
+  },
+  "examples": [
+    {
+      "title": "Strip EXIF and GPS metadata from a local photo",
+      "description": "Prepare an upload slot, strip embedded metadata without modifying the local original, and return detected field names",
+      "prompt": "Use RemoveDog to strip EXIF and GPS metadata from ./photo.jpg and list the detected metadata field names."
+    },
+    {
+      "title": "Clean embedded AI prompt metadata before sharing",
+      "description": "Remove embedded PNG/WebP generation metadata before sharing an image draft",
+      "prompt": "Clean embedded metadata from ./draft.png with RemoveDog so the sharing copy has no prompt or generator headers."
+    }
+  ],
+  "is_official": true
+}
