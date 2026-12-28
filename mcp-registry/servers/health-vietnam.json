@@ -1,0 +1,49 @@
+{
+  "name": "health-vietnam",
+  "display_name": "Health Vietnam",
+  "description": "Zero-auth remote Streamable HTTP MCP server providing 5 read-only clinical tools: 8-language evidence-based medical guide search, 2-level medical knowledge graph, specialty directory, 37 stateless clinical calculators/screeners (BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, HbA1c, lipids, HOMA-IR, blood pressure), and clinical methodology citations.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/healthvietnam/healthvietnam.com"
+  },
+  "homepage": "https://healthvietnam.com/en/ai-agent",
+  "author": {
+    "name": "Health Vietnam",
+    "url": "https://healthvietnam.com"
+  },
+  "license": "CC-BY-4.0",
+  "categories": [
+    "Knowledge Base",
+    "Web Services"
+  ],
+  "tags": [
+    "healthcare",
+    "medical",
+    "clinical-calculators",
+    "nutrition",
+    "multilingual",
+    "remote-mcp",
+    "no-auth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://healthvietnam.com/mcp",
+      "recommended": true,
+      "description": "Public zero-auth Streamable HTTP MCP endpoint"
+    }
+  },
+  "examples": [
+    {
+      "title": "Calculate CKD-EPI 2021 eGFR",
+      "description": "Run a stateless clinical calculator with methodology citations",
+      "prompt": "Use calculate_health_metric with tool='egfr' for a 45-year-old female with serum creatinine 0.9 mg/dL."
+    },
+    {
+      "title": "Search multilingual medical guides",
+      "description": "Search evidence-based health articles in 8 languages",
+      "prompt": "Use search_medical_guides to find evidence-based guides on HbA1c interpretation in English."
+    }
+  ],
+  "is_official": true
+}
