@@ -91,7 +91,7 @@
     },
     {
       "name": "reframe_video",
-      "description": "reframekit: turns one finished video into the version each app or shop takes, like 9:16 for TikTok, Reels and Shorts."
+      "description": "reframekit: turns one finished video, or a part of it, into the version each app or shop takes, like 9:16 for TikTok, Reels and Shorts."
     },
     {
       "name": "plan_reframe",
@@ -127,7 +127,7 @@
     },
     {
       "name": "clean_voice",
-      "description": "voiceoverfit: cleans a voice recording of hum and room noise, shortens its long pauses and sets its loudness."
+      "description": "voiceoverfit: cleans a voice recording of hum and room noise, shortens its long pauses and sets its loudness. In a talking video it cuts the long pauses and the parts you name, picture and sound together."
     },
     {
       "name": "check_voice",
@@ -195,7 +195,7 @@
     {
       "title": "Video for each place",
       "description": "Turn one video into the versions social apps take",
-      "prompt": "Make versions of demo.mp4 for TikTok, Reels and Shorts."
+      "prompt": "Make versions of my launch video for TikTok, Reels and Shorts."
     }
   ],
   "is_official": true,
