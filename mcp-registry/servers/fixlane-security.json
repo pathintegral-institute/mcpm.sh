@@ -1,0 +1,51 @@
+{
+  "name": "fixlane-security",
+  "display_name": "Fixlane Security",
+  "description": "Check installed developer software, browsers, and packages against reviewed CVE and malicious-package security incidents and get verified fix procedures via public read-only Streamable HTTP MCP (zero auth).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lightsmite/fixlane-plugin"
+  },
+  "homepage": "https://fixlane.poparecon.com/docs",
+  "author": {
+    "name": "Fixlane Security",
+    "url": "https://fixlane.poparecon.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "System Tools",
+    "Web Services"
+  ],
+  "tags": [
+    "security",
+    "cve",
+    "vulnerability",
+    "devsecops",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://fixlane.poparecon.com/mcp",
+      "description": "Connect directly to the public read-only Streamable HTTP MCP server (no API key or authentication required).",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Check a tool or CVE",
+      "description": "Verify whether a browser, runtime, or IDE version has known security issues.",
+      "prompt": "Is my version of Chrome or Node.js affected by any recent security incidents?"
+    },
+    {
+      "title": "Get OS security digest",
+      "description": "Retrieve recent reviewed incidents and fix procedures for your OS.",
+      "prompt": "Show me the latest reviewed developer security incidents for macOS."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false,
+  "docker_url": ""
+}
