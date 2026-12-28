@@ -1,0 +1,38 @@
+{
+  "name": "plinda",
+  "display_name": "Plinda",
+  "description": "AI Visibility (GEO/AEO) monitoring across 9 AI engines (ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, Meta AI, Google AI Overviews, Google AI Mode). Remote Streamable HTTP MCP server with 59 tools and 3 open-source skills.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/plindacom/plinda-mcp"
+  },
+  "homepage": "https://plinda.com",
+  "author": {
+    "name": "Manu Arraya",
+    "url": "https://x.com/manuarraya"
+  },
+  "license": "MIT",
+  "categories": [
+    "Marketing",
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "seo",
+    "geo",
+    "aeo",
+    "ai-visibility",
+    "brand-monitoring",
+    "citations",
+    "remote-mcp",
+    "oauth2"
+  ],
+  "installations": {
+    "remote": {
+      "type": "http",
+      "url": "https://app.plinda.com/mcp",
+      "description": "Hosted Streamable HTTP MCP server with OAuth 2.0/2.1 + DCR + PKCE S256 (free tier available, no credit card). Docs: https://app.plinda.com/docs/mcp",
+      "recommended": true
+    }
+  }
+}
