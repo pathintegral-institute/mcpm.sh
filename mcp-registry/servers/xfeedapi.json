@@ -1,0 +1,105 @@
+{
+  "name": "xfeedapi",
+  "display_name": "XFeedAPI",
+  "description": "Search public X posts, read timelines and replies, and look up profiles and trends. Start with get_account for a free access check. Data reads use credits and require a confirmed budget. The hosted server also includes paid monitoring controls.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xfeedapi/xfeedapi-mcp"
+  },
+  "homepage": "https://xfeedapi.com/docs/hosted-mcp",
+  "author": {
+    "name": "XFeedAPI",
+    "url": "https://xfeedapi.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "x",
+    "twitter",
+    "social-media",
+    "search",
+    "timelines"
+  ],
+  "arguments": {
+    "XFEEDAPI_API_KEY": {
+      "description": "Dedicated XFeedAPI key from https://xfeedapi.com/. The 14-day trial includes 5,000 credits, first-page reads and up to five searches per day.",
+      "required": true
+    }
+  },
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "xfeedapi-mcp"
+      ],
+      "package": "xfeedapi-mcp",
+      "env": {
+        "XFEEDAPI_API_KEY": "${XFEEDAPI_API_KEY}"
+      },
+      "recommended": true,
+      "description": "Local stdio bridge to the hosted XFeedAPI server."
+    },
+    "http": {
+      "type": "http",
+      "url": "https://mcp.xfeedapi.com/mcp",
+      "transport": "streamablehttp",
+      "description": "Connect directly over Streamable HTTP. Configure X-API-Key for this endpoint in the client before calling tools."
+    }
+  },
+  "tools": [
+    {
+      "name": "get_account",
+      "description": "Check balance, trial expiry and account limits at zero credit cost."
+    },
+    {
+      "name": "get_user_profile",
+      "description": "Read a public X profile."
+    },
+    {
+      "name": "get_user_tweets",
+      "description": "Read a page of public posts from an account timeline."
+    },
+    {
+      "name": "search_tweets",
+      "description": "Search public posts by topic, account or date range."
+    },
+    {
+      "name": "get_tweets_by_ids",
+      "description": "Look up public posts by ID."
+    },
+    {
+      "name": "get_tweet_replies",
+      "description": "Read the direct replies to a public post."
+    },
+    {
+      "name": "get_user_followers",
+      "description": "Read a page of public followers."
+    },
+    {
+      "name": "get_trends",
+      "description": "Read current X trends."
+    },
+    {
+      "name": "get_list_tweets",
+      "description": "Read a page of posts from a public X list."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check account access",
+      "description": "Verify the connection without a billable read.",
+      "prompt": "Call get_account and tell me whether I have search access. Stop there."
+    },
+    {
+      "title": "Find public posts",
+      "description": "Review one page of results with source links.",
+      "prompt": "Find recent public posts about open data. Ask me for a credit ceiling first, use that amount as confirm_budget_credits for one search, and return links to the original posts."
+    }
+  ],
+  "is_official": true
+}
