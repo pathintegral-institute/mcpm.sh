@@ -1,0 +1,58 @@
+{
+  "name": "scrapingrabbit",
+  "display_name": "ScrapingRabbit",
+  "description": "144 read-only tools for public web data as JSON: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Walmart, Google Search, Maps and News, app stores and SEO data",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/scrapingrabbit/scrapingrabbit-mcp"
+  },
+  "homepage": "https://scrapingrabbit.com",
+  "author": {
+    "name": "scrapingrabbit"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services"
+  ],
+  "tags": [
+    "scraping",
+    "web",
+    "api",
+    "youtube",
+    "amazon",
+    "google",
+    "seo"
+  ],
+  "examples": [
+    {
+      "title": "YouTube transcript",
+      "description": "Get the transcript of a YouTube video",
+      "prompt": "Use youtube_transcript to get the transcript of https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    },
+    {
+      "title": "Amazon product search",
+      "description": "Search Amazon and compare prices",
+      "prompt": "Use amazon_product_search to find wireless earbuds and list the five cheapest results"
+    }
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "scrapingrabbit-mcp"
+      ],
+      "env": {
+        "SCRAPINGRABBIT_API_KEY": "${SCRAPINGRABBIT_API_KEY}"
+      }
+    }
+  },
+  "arguments": {
+    "SCRAPINGRABBIT_API_KEY": {
+      "description": "Your ScrapingRabbit API key from scrapingrabbit.com (new accounts get 1,000 free credits, failed calls are not charged)",
+      "required": true
+    }
+  },
+  "is_official": true
+}
