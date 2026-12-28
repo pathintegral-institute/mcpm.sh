@@ -1,0 +1,110 @@
+{
+  "name": "morvs",
+  "display_name": "MORVS",
+  "description": "Keyless MCP server for 229 US public-record datasets (70M+ rows): SEC filings, FDA, OFAC sanctions, OSHA, EPA, CFPB, courts, lobbying and federal spending. 159 read-only tools for cross-agency entity research.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/morvs-ai/morvs-plugins"
+  },
+  "homepage": "https://morvs.ai/api/mcp/",
+  "author": {
+    "name": "MORVS (AI Analytics LLC)",
+    "url": "https://morvs.ai"
+  },
+  "license": "MIT",
+  "categories": [
+    "Databases",
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "public records",
+    "SEC",
+    "EDGAR",
+    "FDA",
+    "OFAC",
+    "OSHA",
+    "EPA",
+    "CFPB",
+    "lobbying",
+    "government data",
+    "compliance",
+    "due diligence"
+  ],
+  "installations": {
+    "remote": {
+      "type": "http",
+      "url": "https://api.morvs.ai/mcp",
+      "description": "Hosted streamable-HTTP MCP endpoint (keyless, rate-limited). No local install needed.",
+      "recommended": true
+    },
+    "uvx": {
+      "type": "uvx",
+      "command": "uvx",
+      "args": [
+        "morvs-mcp"
+      ],
+      "package": "morvs-mcp",
+      "description": "Python stdio bridge via uvx (talks to https://api.morvs.ai/mcp)"
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Full-text search across parsed SEC/FDA/register/weather section bodies (BM25 ranking); resolves company names for ticker lookup."
+    },
+    {
+      "name": "dossier",
+      "description": "Cross-topic dossier for one entity — SEC filings, 13F holdings, mutual fund holdings, FDA activity and more."
+    },
+    {
+      "name": "entity_timeline",
+      "description": "Cross-agency event timeline for one entity across SEC, FDA, courts, sanctions, OSHA, EPA and other public records."
+    },
+    {
+      "name": "company_risk_flags",
+      "description": "Multi-source red-flag detector for one company — restatements (8-K item 4.02), auditor changes and related disclosures."
+    },
+    {
+      "name": "company_insider_pulse",
+      "description": "Unified Form 4 (executed) + Form 144 (proposed-sale) insider timeline for one company."
+    },
+    {
+      "name": "fda_firm_dossier",
+      "description": "All FDA activity for one firm — recalls, 510(k) clearances and FAERS adverse-event reports."
+    },
+    {
+      "name": "sanctions_check",
+      "description": "OFAC sanctions screening for a name or entity."
+    },
+    {
+      "name": "kev_by_vendor",
+      "description": "CISA Known Exploited Vulnerabilities filtered by vendor."
+    },
+    {
+      "name": "courts_by_party",
+      "description": "Federal court dockets and parties via CourtListener."
+    },
+    {
+      "name": "screen_all",
+      "description": "Screen one name across multiple public-record datasets at once."
+    },
+    {
+      "name": "dataset_freshness",
+      "description": "Per-dataset row counts and last-refresh timestamps so results can be cited with provenance."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Cross-agency entity dossier",
+      "description": "Pull SEC filings, FDA activity, court cases and sanctions hits for one company.",
+      "prompt": "Build a dossier on a public company and list its SEC filings, FDA recalls and federal court cases."
+    },
+    {
+      "title": "Company red flags",
+      "description": "Check a company for restatements, auditor changes and insider selling clusters.",
+      "prompt": "Run company_risk_flags for ticker X and show any restatement or auditor-change flags."
+    }
+  ],
+  "is_official": true
+}
