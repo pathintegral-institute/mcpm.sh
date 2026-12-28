@@ -1,0 +1,53 @@
+{
+  "name": "ygift",
+  "display_name": "YGift (GiftChecker)",
+  "description": "Read-only price estimates (Stars, TON, USD), trait rarity, price history, recent sales, market movers, and cheapest live listings for Telegram collectible gifts across 16 zero-auth Streamable HTTP MCP tools.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lightsmite/giftchecker-mcp"
+  },
+  "homepage": "https://ygift.app/mcp-docs",
+  "author": {
+    "name": "YGift",
+    "url": "https://ygift.app"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "telegram",
+    "telegram-gifts",
+    "collectibles",
+    "ton",
+    "stars",
+    "prices",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://ygift.app/mcp",
+      "description": "Connect directly to the public read-only Streamable HTTP MCP server (no API key or authentication required).",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Price a numbered Telegram gift",
+      "description": "Get valuation in Stars, TON, and USD plus rarity and recent sales.",
+      "prompt": "What is Plush Pepe #9998 worth right now in Stars, TON, and USD?"
+    },
+    {
+      "title": "Find cheapest live listings",
+      "description": "Compare active floor asks across Telegram Market and Portals.",
+      "prompt": "Where can I buy the cheapest Plush Pepe gift right now?"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false,
+  "docker_url": ""
+}
