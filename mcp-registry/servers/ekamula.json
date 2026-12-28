@@ -1,0 +1,34 @@
+{
+  "name": "ekamula",
+  "display_name": "Ekamula",
+  "description": "Long-term memory for your AI",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/walkover-mcp/ekamula"
+  },
+  "license": "MIT",
+  "homepage": "https://ekamula.com/",
+  "author": {
+    "name": "Walkover"
+  },
+  "categories": [
+    "Productivity"
+  ],
+  "tags": [
+    "memory",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.ekamula.com/mcp",
+      "recommended": true
+    }
+  },
+  "tools": [],
+  "resources": [],
+  "prompts": [],
+  "examples": [],
+  "is_official": true,
+  "is_archived": false
+}
