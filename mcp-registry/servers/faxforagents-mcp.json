@@ -1,0 +1,52 @@
+{
+  "name": "faxforagents-mcp",
+  "display_name": "Fax for Agents",
+  "description": "Official MCP server for Fax for Agents, a fax API for AI agents. Send and receive faxes: prepare a document, get an exact quote, send it after a person approves it and read the delivery receipt. Test API keys (ffa_test_) are free and send nothing.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/faxforagents/mcp"
+  },
+  "homepage": "https://faxforagents.com/mcp/",
+  "author": {
+    "name": "Fax for Agents"
+  },
+  "license": "MIT",
+  "categories": [
+    "Messaging"
+  ],
+  "tags": [
+    "fax",
+    "documents",
+    "communication",
+    "mcp"
+  ],
+  "arguments": {
+    "FAXFORAGENTS_API_KEY": {
+      "description": "Your Fax for Agents API key. A test key starts with ffa_test_ and is free.",
+      "required": true
+    }
+  },
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "faxforagents-mcp"
+      ],
+      "env": {
+        "FAXFORAGENTS_API_KEY": "${FAXFORAGENTS_API_KEY}"
+      },
+      "description": "Run the Fax for Agents MCP server with npx. Node 20 or later.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Quote a fax in test mode",
+      "description": "Prepare a one page document and quote it to the sandbox number without sending.",
+      "prompt": "Turn \"# Purchase order 4411. Please confirm by return fax.\" into a fax document and quote it to +15550000001. Tell me the page count and the live price. Do not send it."
+    }
+  ],
+  "is_official": true
+}
