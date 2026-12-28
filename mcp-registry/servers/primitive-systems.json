@@ -1,0 +1,42 @@
+{
+  "name": "primitive-systems",
+  "display_name": "Primitive Systems Docs",
+  "description": "Find a first background worker example for a resumable CSV export in Node.js. Check runtime limits and estimate retry costs for TypeScript background jobs on Primitive Systems.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/primitivesystemsdev/examples"
+  },
+  "homepage": "https://primitivesystems.dev/agents",
+  "author": {
+    "name": "Primitive Systems"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Dev Tools",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "local worker",
+    "SQLite",
+    "job retries"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://primitivesystems.dev/mcp",
+      "description": "Read-only Streamable HTTP. No account or API key required. Use public search terms and synthetic inputs. This server cannot run jobs."
+    }
+  },
+  "examples": [
+    {
+      "title": "Try a first background worker",
+      "description": "Use get_example with the worker example to find a local SQLite exercise.",
+      "prompt": "How can I save a CSV request, stop the app and finish the export in a new process? Show the local Node.js commands without running them."
+    },
+    {
+      "title": "Check a job before choosing a worker",
+      "description": "Use job_limits to check network access and estimate_job for the compute step.",
+      "prompt": "Can a TypeScript job fetch data over HTTPS? If I supply the data up front, estimate the hold and charge for one run with a 600-second timeout, two allowed attempts and attempt durations of 600 and 20 seconds."
+    }
+  ]
+}
