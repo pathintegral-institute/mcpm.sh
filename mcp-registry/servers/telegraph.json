@@ -33,7 +33,7 @@
   "arguments": {
     "TELEGRAPH_API_KEY": {
       "description": "Anjoman API key from https://anjoman.ai/dashboard/api-keys. Required for account-funded intelligence requests. Free discovery tools can operate without a key.",
-      "required": false
+      "required": true
     }
   },
   "tools": [
