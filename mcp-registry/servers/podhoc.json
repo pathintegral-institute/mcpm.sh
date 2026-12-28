@@ -1,0 +1,47 @@
+{
+  "name": "podhoc",
+  "display_name": "Podhoc",
+  "description": "Turn source material into a personalized audio podcast with a chosen language, voice and duration. Check a credit quote, start a private episode, follow generation and retrieve the finished audio.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nexoapex/podhoc-releases"
+  },
+  "homepage": "https://podhoc.com/integrations/ai-agents/",
+  "author": {
+    "name": "Nexo Apex",
+    "url": "https://podhoc.com/"
+  },
+  "license": "Proprietary (hosted service)",
+  "categories": [
+    "Media Creation"
+  ],
+  "tags": [
+    "podcast",
+    "audio",
+    "text-to-speech"
+  ],
+  "arguments": {
+    "PODHOC_API_KEY": {
+      "description": "A scoped delegated key from https://app.podhoc.com/account/api-access on an active or trialing Podhoc Pro account. The owner chooses scopes, a credit limit and expiry.",
+      "required": true
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api-ext.podhoc.com/v1/mcp",
+      "headers": {
+        "X-Api-Key": "${PODHOC_API_KEY}"
+      },
+      "description": "Connect to the hosted Streamable HTTP server. Generation uses Podhoc credits. The public get_started tool at https://api-ext.podhoc.com/v1/mcp/start explains account setup.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Quote a private listening brief",
+      "description": "Inspect a production quote before spending credits.",
+      "prompt": "I have a source I can use. Estimate the credits for a five-minute English podcast with one narrator. Show the quote and wait for my approval before creating a private episode."
+    }
+  ]
+}
