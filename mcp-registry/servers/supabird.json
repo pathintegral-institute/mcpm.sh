@@ -1,0 +1,340 @@
+{
+  "name": "supabird",
+  "display_name": "SupaBird",
+  "description": "Official hosted MCP server for SupaBird, a social media growth agent: find viral content, write in your voice, and schedule and cross-post to X, LinkedIn, Threads, Bluesky, Instagram and TikTok. Streamable HTTP with OAuth sign-in, no API key. SupaBird is a paid app with a free trial; there is no free plan. MCP usage is paid from the account's credit wallet.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Farid18baku/supabird-mcp"
+  },
+  "homepage": "https://supabird.io",
+  "author": {
+    "name": "SupaBird",
+    "url": "https://supabird.io"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Productivity",
+    "Media Creation"
+  ],
+  "tags": [
+    "social-media",
+    "scheduling",
+    "content",
+    "marketing",
+    "x",
+    "linkedin",
+    "threads",
+    "bluesky",
+    "instagram",
+    "tiktok",
+    "remote-mcp",
+    "oauth"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://api.supabird.io/mcp"
+      ],
+      "recommended": true,
+      "description": "Local bridge (mcp-remote, needs Node.js) that opens the SupaBird sign-in page in your browser on first run. Use this one with `mcpm run`."
+    },
+    "http": {
+      "type": "http",
+      "url": "https://api.supabird.io/mcp",
+      "transport": "streamablehttp",
+      "description": "Direct Streamable HTTP endpoint, for setups that do the OAuth sign-in themselves. `mcpm run` does not sign in over this method."
+    }
+  },
+  "tools": [
+    {
+      "name": "write_in_my_style",
+      "description": "Rewrite your text into post drafts in your own writing style"
+    },
+    {
+      "name": "write_in_supabird_style",
+      "description": "Drafts that blend your voice with proven engagement patterns"
+    },
+    {
+      "name": "write_like_my_creators",
+      "description": "Drafts in the combined style of the creators you picked in SupaBird"
+    },
+    {
+      "name": "write_like_creator",
+      "description": "Drafts in the voice of any specific creator on X"
+    },
+    {
+      "name": "learn_creator_style",
+      "description": "Analyze a creator's posts and save a writing-style rulebook"
+    },
+    {
+      "name": "generate_ideas",
+      "description": "Generate post ideas from your posts or a creator's, in your style or theirs"
+    },
+    {
+      "name": "generate_ideas_from_posts",
+      "description": "Generate ideas from specific posts you pass in"
+    },
+    {
+      "name": "generate_posts_from_video",
+      "description": "Write posts in your voice from a YouTube video's transcript"
+    },
+    {
+      "name": "check_ideas_status",
+      "description": "Get the results of an idea-generation job"
+    },
+    {
+      "name": "get_saved_ideas",
+      "description": "Ideas you saved in SupaBird"
+    },
+    {
+      "name": "schedule_post",
+      "description": "Schedule a post (with images or video), optionally cross-posting to other platforms"
+    },
+    {
+      "name": "schedule_saved_post",
+      "description": "Schedule one of your drafts or saved ideas"
+    },
+    {
+      "name": "get_scheduled_posts",
+      "description": "Upcoming scheduled posts and reposts"
+    },
+    {
+      "name": "unschedule_post",
+      "description": "Cancel a queued post (it moves back to Drafts)"
+    },
+    {
+      "name": "get_drafts",
+      "description": "Your saved drafts"
+    },
+    {
+      "name": "cross_post",
+      "description": "Send an existing post to LinkedIn, Threads, Bluesky, Instagram or TikTok"
+    },
+    {
+      "name": "get_published_urls",
+      "description": "Public links to a published post on every platform"
+    },
+    {
+      "name": "get_connected_socials",
+      "description": "Which social accounts are connected, plus character limits"
+    },
+    {
+      "name": "list_social_sets",
+      "description": "Your social sets (one brand = its own set of accounts)"
+    },
+    {
+      "name": "create_image_upload",
+      "description": "Get an upload link for images to attach to a post"
+    },
+    {
+      "name": "create_video_upload",
+      "description": "Get an upload link for a video to attach to a post"
+    },
+    {
+      "name": "get_image_upload",
+      "description": "Check whether attached media finished uploading"
+    },
+    {
+      "name": "get_posting_slots",
+      "description": "Free, filled and past posting slots for any day"
+    },
+    {
+      "name": "add_posting_slot",
+      "description": "Add a repeating weekly posting time"
+    },
+    {
+      "name": "update_posting_slot",
+      "description": "Move or retag a slot (every week or one date only)"
+    },
+    {
+      "name": "remove_posting_slot",
+      "description": "Remove a repeating posting time"
+    },
+    {
+      "name": "get_daily_performance_report",
+      "description": "How your account did on any tracked day"
+    },
+    {
+      "name": "get_overview_analytics",
+      "description": "What tends to work or flop, with examples and next steps"
+    },
+    {
+      "name": "get_daily_tasks",
+      "description": "Today's personalized growth tasks (or a past day's)"
+    },
+    {
+      "name": "complete_daily_task",
+      "description": "Mark a daily task as done"
+    },
+    {
+      "name": "search_tweets",
+      "description": "Find posts with SupaBird Magic Search, in plain language"
+    },
+    {
+      "name": "filter_posts",
+      "description": "Filter posts loaded from a list or community by what you describe"
+    },
+    {
+      "name": "get_content_machine_feed",
+      "description": "Your Content Machine feed: the posts SupaBird picked for you today, per search"
+    },
+    {
+      "name": "save_content_machine_post",
+      "description": "Save a post from your Content Machine feed to your library"
+    },
+    {
+      "name": "search_users",
+      "description": "Search accounts by keyword"
+    },
+    {
+      "name": "get_trends",
+      "description": "Trending topics for a location"
+    },
+    {
+      "name": "get_article",
+      "description": "Read an X Article"
+    },
+    {
+      "name": "get_space_detail",
+      "description": "Details of an X Space"
+    },
+    {
+      "name": "get_tweets_by_ids",
+      "description": "Fetch posts by ID"
+    },
+    {
+      "name": "get_tweet_replies",
+      "description": "Replies to a post"
+    },
+    {
+      "name": "get_tweet_replies_v2",
+      "description": "Replies to a post, sorted by relevance, latest or likes"
+    },
+    {
+      "name": "get_tweet_quotes",
+      "description": "Quote posts of a post"
+    },
+    {
+      "name": "get_tweet_retweeters",
+      "description": "Accounts that reposted a post"
+    },
+    {
+      "name": "get_tweet_thread_context",
+      "description": "The thread around a post"
+    },
+    {
+      "name": "get_user_info",
+      "description": "Profile by username"
+    },
+    {
+      "name": "get_user_about",
+      "description": "Extended profile details"
+    },
+    {
+      "name": "get_user_last_tweets",
+      "description": "An account's recent posts"
+    },
+    {
+      "name": "get_user_timeline",
+      "description": "An account's profile timeline"
+    },
+    {
+      "name": "get_user_mentions",
+      "description": "Posts mentioning an account"
+    },
+    {
+      "name": "get_user_followers",
+      "description": "An account's followers"
+    },
+    {
+      "name": "get_user_followers_ids",
+      "description": "An account's follower IDs"
+    },
+    {
+      "name": "get_user_verified_followers",
+      "description": "An account's verified followers"
+    },
+    {
+      "name": "get_user_followings",
+      "description": "Accounts someone follows"
+    },
+    {
+      "name": "check_follow_relationship",
+      "description": "Whether two accounts follow each other"
+    },
+    {
+      "name": "batch_get_users_by_ids",
+      "description": "Look up up to 20 profiles by ID"
+    },
+    {
+      "name": "get_list_tweets",
+      "description": "Posts from a list"
+    },
+    {
+      "name": "get_list_timeline",
+      "description": "A list's timeline"
+    },
+    {
+      "name": "get_list_members",
+      "description": "Members of a list"
+    },
+    {
+      "name": "get_list_followers",
+      "description": "Followers of a list"
+    },
+    {
+      "name": "get_community_tweets",
+      "description": "Posts from a community"
+    },
+    {
+      "name": "search_community_tweets",
+      "description": "Search posts across communities"
+    },
+    {
+      "name": "get_community_info",
+      "description": "Community details"
+    },
+    {
+      "name": "get_community_members",
+      "description": "Community members"
+    },
+    {
+      "name": "get_community_moderators",
+      "description": "Community moderators"
+    },
+    {
+      "name": "ping_supabird",
+      "description": "Check that the server is responding"
+    },
+    {
+      "name": "check_job_status",
+      "description": "Get the result of a long-running tool call"
+    },
+    {
+      "name": "dismiss_update_notice",
+      "description": "Stop update notifications"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Find post ideas",
+      "description": "Generate ideas from your own past posts",
+      "prompt": "Generate post ideas from my previous posts in my own style."
+    },
+    {
+      "title": "Write and schedule",
+      "description": "Draft in your voice and use a free posting slot",
+      "prompt": "Rewrite this note in my writing style and schedule it in my next free slot."
+    },
+    {
+      "title": "Review performance",
+      "description": "Daily performance report",
+      "prompt": "How did my account do yesterday, and what should I do today?"
+    }
+  ],
+  "is_official": true
+}
