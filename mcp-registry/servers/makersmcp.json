@@ -1,0 +1,203 @@
+{
+  "name": "makersmcp",
+  "display_name": "MakersMCP",
+  "description": "Open source kits for makers behind one MCP server: a website's brand kit and fonts, screenshots and demo videos, the slides of a carousel post, press kits, launch films, one video in the shape each place takes, burned captions, and music, a voiceover or sound effects laid on a video. The kits run on your own machine with no account or key, and leave files in a folder. A hosted server runs the same kits.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MakersMCP/makersmcp"
+  },
+  "homepage": "https://makersmcp.com",
+  "author": {
+    "name": "MakersMCP",
+    "email": "support@makersmcp.com",
+    "url": "https://makersmcp.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation"
+  ],
+  "tags": [
+    "brand-kit",
+    "fonts",
+    "screenshots",
+    "demo-video",
+    "carousel",
+    "press-kit",
+    "launch-film",
+    "video",
+    "reframe",
+    "captions",
+    "subtitles",
+    "music",
+    "voiceover",
+    "sound-effects"
+  ],
+  "tools": [
+    {
+      "name": "make_brand_kit",
+      "description": "easybrandkit: reads a website in a headless browser and saves its logo files, colors, fonts and first screen as one brand kit."
+    },
+    {
+      "name": "make_font_kit",
+      "description": "easyfontkit: saves the fonts one page of a website draws with, with their licenses and free look-alikes."
+    },
+    {
+      "name": "take_screenshots",
+      "description": "easyscreenshotkit: opens a website, picks the pages worth showing and takes clean screenshots of them."
+    },
+    {
+      "name": "record_demo_video",
+      "description": "easyscreenshotkit: records a short demo video of a website, a tour of its pages or the steps in a file."
+    },
+    {
+      "name": "check_pwa_screenshots",
+      "description": "easyscreenshotkit: checks the screenshots a web app manifest lists against Chrome's rules for its richer install dialog."
+    },
+    {
+      "name": "make_carousel",
+      "description": "easycarouselkit: lays the words you write out as the slides of a carousel post, or as one card, in a brand's colors, fonts and logo."
+    },
+    {
+      "name": "make_press_kit",
+      "description": "easypresskit: makes a press page to upload, a fact sheet and one ZIP for writers out of the words you write, your pictures and logos."
+    },
+    {
+      "name": "check_press_page",
+      "description": "easypresskit: reads a press page that is online and says what does not answer on it and which of the things writers look for it did not find."
+    },
+    {
+      "name": "make_launch_film",
+      "description": "launch-film: makes a launch film with music from a product's own site in one job."
+    },
+    {
+      "name": "plan_launch_film",
+      "description": "launch-film: writes film.json, the plan of a launch film, without rendering it."
+    },
+    {
+      "name": "render_launch_film",
+      "description": "launch-film: renders a film.json into film.mp4 with Chrome and ffmpeg."
+    },
+    {
+      "name": "make_launch_stills",
+      "description": "launch-film: makes the pictures a launch needs at the exact size each place asks for."
+    },
+    {
+      "name": "check_video",
+      "description": "launch-film: measures any video with ffmpeg: size, frame rate, length, black, still and silent stretches and loudness."
+    },
+    {
+      "name": "launch_film_guide",
+      "description": "launch-film: lists its looks and scene types."
+    },
+    {
+      "name": "reframe_video",
+      "description": "reframekit: turns one finished video, or a part of it, into the version each app or shop takes, like 9:16 for TikTok, Reels and Shorts."
+    },
+    {
+      "name": "plan_reframe",
+      "description": "reframekit: shows the crop for each place before reframe_video renders it."
+    },
+    {
+      "name": "check_place_limits",
+      "description": "reframekit: measures finished MP4 files against each place's published limits."
+    },
+    {
+      "name": "caption_video",
+      "description": "easycaptionkit: burns captions into a video in the brand's fonts, from words with times you already have."
+    },
+    {
+      "name": "make_subtitles",
+      "description": "easycaptionkit: writes SRT, VTT and ASS files from words with times, without changing a video."
+    },
+    {
+      "name": "list_caption_styles",
+      "description": "easycaptionkit: lists the caption styles and each place's margins."
+    },
+    {
+      "name": "fit_music",
+      "description": "musicfit: cuts or loops a music track by whole bars to fit a video and can lay it under the video."
+    },
+    {
+      "name": "analyze_music",
+      "description": "musicfit: reads a track's tempo, beats, bars, drop and ending."
+    },
+    {
+      "name": "fit_voice",
+      "description": "voiceoverfit: lays a voiceover on a video's scenes, each line where it belongs, with captions from the script."
+    },
+    {
+      "name": "clean_voice",
+      "description": "voiceoverfit: cleans a voice recording of hum and room noise, shortens its long pauses and sets its loudness. In a talking video it cuts the long pauses and the parts you name, picture and sound together."
+    },
+    {
+      "name": "check_voice",
+      "description": "voiceoverfit: measures a voice track's loudness, peaks, room tone, hum and pauses."
+    },
+    {
+      "name": "add_sound_effects",
+      "description": "easysfxkit: puts clicks, keys and whooshes on the moments of a finished video, from a demo's steps or the times you give."
+    },
+    {
+      "name": "plan_sound_effects",
+      "description": "easysfxkit: draws pictures of a video's changes, to find the times for add_sound_effects."
+    },
+    {
+      "name": "makersmcp_playbook",
+      "description": "Guides for each job the kits do."
+    },
+    {
+      "name": "wait_for_job",
+      "description": "Waits for a long job, like a film render, until it ends."
+    },
+    {
+      "name": "list_jobs",
+      "description": "Lists the jobs and their state."
+    },
+    {
+      "name": "cancel_job",
+      "description": "Stops a running job."
+    },
+    {
+      "name": "check_setup",
+      "description": "Tells which kits are there and what is missing, like Chrome or ffmpeg."
+    }
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "makersmcp@latest"
+      ],
+      "package": "makersmcp",
+      "description": "Local stdio: the kits run on your own machine with no account or key. Needs Node 22 or newer and Chrome, Chromium, Edge or Brave; the video, music, voice and sound effect kits need ffmpeg 4.4 or newer.",
+      "recommended": true
+    },
+    "http": {
+      "type": "http",
+      "url": "https://mcp.makersmcp.com/v1",
+      "transport": "streamablehttp",
+      "description": "Hosted Streamable HTTP with OAuth: sign in with Google, GitHub or a code by email. A free account runs 25 jobs a day, and Pro, US$10 a month, has higher limits. Its tools take a website, a file at a public https address or a file an earlier job made, not paths on your computer."
+    }
+  },
+  "examples": [
+    {
+      "title": "Brand kit and fonts",
+      "description": "Get a site's logo files, colors and fonts",
+      "prompt": "Get the brand kit and the fonts of stripe.com."
+    },
+    {
+      "title": "Launch film",
+      "description": "Make a launch film with music from a product's site",
+      "prompt": "Make a launch film for linear.app."
+    },
+    {
+      "title": "Video for each place",
+      "description": "Turn one video into the versions social apps take",
+      "prompt": "Make versions of my launch video for TikTok, Reels and Shorts."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
