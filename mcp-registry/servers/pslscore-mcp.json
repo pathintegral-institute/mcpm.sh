@@ -1,0 +1,20 @@
+{
+  "name": "pslscore-mcp",
+  "display_name": "PSLScore MCP Server",
+  "description": "Free, keyless Streamable HTTP MCP server with 8 read-only tools for facial ratio analysis, face shape classification, hairstyle recommendations, and PSL tier lookups using deterministic math and published reference data.",
+  "repository": { "type": "git", "url": "https://github.com/pslscore/pslscore-mcp" },
+  "homepage": "https://pslscore.ai/mcp",
+  "author": { "name": "PSLScore", "email": "team@pslscore.ai", "url": "https://pslscore.ai" },
+  "license": "MIT",
+  "categories": ["Dev Tools", "Professional Apps"],
+  "tags": ["face shape", "hairstyle", "facial ratios", "lifestyle", "remote"],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://pslscore.ai/api/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. No API key required."
+    }
+  },
+  "is_official": true
+}
