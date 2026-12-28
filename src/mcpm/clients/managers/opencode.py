@@ -101,32 +101,25 @@ class OpenCodeManager(JSONClientManager):
         """Load config, stripping JSONC single-line comments before parsing.
 
         OpenCode officially supports JSONC (JSON with Comments). The base
-        JSONClientManager uses json.load() which rejects comments, so we
-        strip them first to avoid backing up a perfectly valid config.
+        JSONClientManager uses a strict JSON parser which rejects comments, so
+        we strip them first to be able to read a perfectly valid config.
         """
         empty_config = self._get_empty_config()
+        self.load_error = None
 
         if not os.path.exists(self.config_path):
             logger.debug(f"Client config file not found at: {self.config_path}")
             return empty_config
 
         try:
-            with open(self.config_path, "r", encoding="utf-8") as f:
+            with open(self.config_path, "r", encoding="utf-8-sig") as f:
                 raw = f.read()
+            if not raw.strip():
+                return empty_config
             stripped = _strip_jsonc(raw)
-            config = json.loads(stripped)
-            if self.configure_key_name not in config:
-                config[self.configure_key_name] = {}
-            return config
-        except json.JSONDecodeError:
-            logger.error(f"Error parsing OpenCode config: {self.config_path}")
-            if os.path.exists(self.config_path):
-                backup_path = f"{self.config_path}.bak"
-                try:
-                    os.rename(self.config_path, backup_path)
-                    logger.info(f"Backed up corrupt config file to: {backup_path}")
-                except Exception as e:
-                    logger.error(f"Failed to backup corrupt file: {str(e)}")
+            return self._with_server_section(json.loads(stripped))
+        except (OSError, ValueError) as e:
+            self._set_load_error(e)
             return empty_config
 
     # ------------------------------------------------------------------

@@ -8,7 +8,7 @@ import logging
 import os
 import platform
 import re
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 from pydantic import TypeAdapter
 from ruamel.yaml import YAML
@@ -31,12 +31,21 @@ class BaseClientManager(abc.ABC):
     display_name = ""  # Human-readable name (e.g., "Claude Desktop")
     download_url = ""  # URL to download the client
     config_path: str
+    # Why the last load could not read the config file, or None
+    load_error: Optional[str] = None
 
     def __init__(self, config_path_override: Optional[str] = None):
         """Initialize the client manager"""
         self._system = platform.system()
         if config_path_override:
             self.config_path = config_path_override
+
+    def _set_load_error(self, error: Exception) -> None:
+        """Record that the config file exists but cannot be read, so it must not be overwritten"""
+        self.load_error = (
+            f"Cannot read {self.display_name} config file {self.config_path}, leaving it unchanged: {error}"
+        )
+        logger.debug(self.load_error)
 
     @abc.abstractmethod
     def get_servers(self) -> Dict[str, Any]:
@@ -184,32 +193,27 @@ class JSONClientManager(BaseClientManager):
         """
         # Create empty config with the correct structure
         empty_config = {self.configure_key_name: {}}
+        self.load_error = None
 
         if not os.path.exists(self.config_path):
             logger.debug(f"Client config file not found at: {self.config_path}")
             return empty_config
 
         try:
-            with open(self.config_path, "r", encoding="utf-8") as f:
-                config = json.load(f)
-                # Ensure mcpServers section exists
-                if self.configure_key_name not in config:
-                    config[self.configure_key_name] = {}
-                return config
-        except json.JSONDecodeError:
-            logger.error(f"Error parsing client config file: {self.config_path}")
-
-            # Backup the corrupt file
-            if os.path.exists(self.config_path):
-                backup_path = f"{self.config_path}.bak"
-                try:
-                    os.rename(self.config_path, backup_path)
-                    logger.info(f"Backed up corrupt config file to: {backup_path}")
-                except Exception as e:
-                    logger.error(f"Failed to backup corrupt file: {str(e)}")
-
-            # Return empty config
+            with open(self.config_path, "r", encoding="utf-8-sig") as f:
+                text = f.read()
+            if not text.strip():
+                return empty_config
+            return self._with_server_section(json.loads(text))
+        except (OSError, ValueError) as e:
+            self._set_load_error(e)
             return empty_config
+
+    def _with_server_section(self, config: Any) -> Dict[str, Any]:
+        """Return the parsed config with its server section, raising ValueError if either is not an object"""
+        if not isinstance(config, dict) or not isinstance(config.setdefault(self.configure_key_name, {}), dict):
+            raise ValueError(f'expected an object whose "{self.configure_key_name}" is an object')
+        return config
 
     def _save_config(self, config: Dict[str, Any]) -> bool:
         """Save configuration to client config file
@@ -278,6 +282,8 @@ class JSONClientManager(BaseClientManager):
 
         # Update config directly
         config = self._load_config()
+        if self.load_error:
+            return False
         config[self.configure_key_name][server_name] = client_config
 
         return self._save_config(config)
@@ -388,6 +394,9 @@ class YAMLClientManager(BaseClientManager):
     YAML-based client managers with varying configuration formats.
     """
 
+    # Key of the server section and the type it must have
+    server_section: Tuple[str, type]
+
     def __init__(self, config_path_override: Optional[str] = None):
         """Initialize the YAML client manager"""
         super().__init__(config_path_override=config_path_override)
@@ -401,6 +410,7 @@ class YAMLClientManager(BaseClientManager):
         """
         # Create empty config with the correct structure
         empty_config = self._get_empty_config()
+        self.load_error = None
 
         if not os.path.exists(self.config_path):
             logger.debug(f"Client config file not found at: {self.config_path}")
@@ -409,10 +419,10 @@ class YAMLClientManager(BaseClientManager):
         try:
             with open(self.config_path, "r") as f:
                 config = self.yaml_handler.load(f)
-                return config if config else empty_config
+                # None is an empty or comment-only file
+                return empty_config if config is None else self._check_server_section(config)
         except Exception as e:
-            logger.error(f"Error parsing client config file: {self.config_path} - {str(e)}")
-            # Return empty config
+            self._set_load_error(e)
             return empty_config
 
     def _save_config(self, config: Dict[str, Any]) -> bool:
@@ -434,6 +444,22 @@ class YAMLClientManager(BaseClientManager):
         except Exception as e:
             logger.error(f"Error saving client config: {str(e)}")
             return False
+
+    def _check_server_section(self, config: Any) -> Dict[str, Any]:
+        """Return the parsed config, raising ValueError if it or its server section has the wrong shape"""
+        key, section_type = self.server_section
+        if not isinstance(config, dict):
+            raise ValueError("expected a mapping")
+        # A key with no value is an empty section
+        if key in config and config[key] is None:
+            config[key] = section_type()
+        section = config.get(key, section_type())
+        if not isinstance(section, section_type) or (
+            section_type is list and not all(isinstance(server, dict) for server in section)
+        ):
+            kind = "list of mappings" if section_type is list else "mapping"
+            raise ValueError(f'expected "{key}" to be a {kind}')
+        return config
 
     @abc.abstractmethod
     def _get_empty_config(self) -> Dict[str, Any]:
@@ -555,6 +581,8 @@ class YAMLClientManager(BaseClientManager):
             client_config = self.to_client_format(server_config)
 
         config = self._load_config()
+        if self.load_error:
+            return False
         config = self._add_server_to_config(config, server_name, client_config)
 
         return self._save_config(config)

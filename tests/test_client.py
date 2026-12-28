@@ -35,6 +35,7 @@ def test_client_ls_command(monkeypatch, tmp_path):
     def mock_get_client_manager(client_name):
         if installed_clients.get(client_name, False):
             mock_manager = Mock()
+            mock_manager.load_error = None
             mock_manager.get_servers.return_value = {}  # No MCPM servers enabled
             return mock_manager
         return None
@@ -83,6 +84,7 @@ def test_client_ls_verbose_flag(monkeypatch):
     # Mock client managers with some MCPM servers
     def mock_get_client_manager(client_name):
         mock_manager = Mock()
+        mock_manager.load_error = None
         if client_name == "claude-desktop":
             # Mock client with one MCPM server
             mock_server_config = Mock()
@@ -143,6 +145,7 @@ def test_client_ls_with_other_servers(monkeypatch):
     # Mock client manager with both MCPM and other servers
     def mock_get_client_manager(client_name):
         mock_manager = Mock()
+        mock_manager.load_error = None
         # Create mixed servers: one MCPM server and one other server
         mock_mcpm_server = Mock()
         mock_mcpm_server.command = "mcpm"
@@ -288,6 +291,7 @@ def test_client_edit_command_client_not_installed(monkeypatch):
     """Test 'client edit' when client is not installed"""
     # Mock client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=False)
     mock_client_manager.config_path = "/path/to/config.json"
 
@@ -319,6 +323,7 @@ def test_client_edit_command_config_exists(monkeypatch, tmp_path):
 
     # Mock active client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = str(config_path)
 
@@ -347,6 +352,7 @@ def test_client_edit_command_config_not_exists(monkeypatch, tmp_path):
 
     # Mock active client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = str(config_path)
 
@@ -377,6 +383,7 @@ def test_client_edit_command_open_editor(monkeypatch, tmp_path):
 
     # Mock active client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = str(config_path)
 
@@ -409,11 +416,12 @@ def test_client_edit_non_interactive_add_server(monkeypatch):
     """Test adding servers to a client non-interactively."""
     # Mock client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
     mock_client_manager.update_servers.return_value = None
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -451,6 +459,7 @@ def test_client_edit_non_interactive_remove_server(monkeypatch):
     """Test removing servers from a client non-interactively."""
     # Mock client manager with existing server
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     # Mock an MCPM-managed server in client config
@@ -490,6 +499,7 @@ def test_client_edit_non_interactive_set_servers(monkeypatch):
     """Test setting all servers for a client non-interactively."""
     # Mock client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     # Return a proper MCPM server configuration that will be recognized
@@ -499,7 +509,7 @@ def test_client_edit_non_interactive_set_servers(monkeypatch):
             "args": ["run", "old-server"]
         }
     }
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
     mock_client_manager.remove_server.return_value = None
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
@@ -535,10 +545,11 @@ def test_client_edit_non_interactive_add_profile(monkeypatch):
     """Test adding profiles to a client non-interactively."""
     # Mock client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
@@ -573,6 +584,7 @@ def test_client_edit_non_interactive_server_not_found(monkeypatch):
     """Test error handling when server doesn't exist."""
     # Mock client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
@@ -602,10 +614,11 @@ def test_client_edit_with_force_flag(monkeypatch):
     """Test client edit with --force flag."""
     # Mock client manager
     mock_client_manager = Mock()
+    mock_client_manager.load_error = None
     mock_client_manager.is_client_installed = Mock(return_value=True)
     mock_client_manager.config_path = "/path/to/config.json"
     mock_client_manager.get_servers.return_value = {}
-    mock_client_manager.add_server.return_value = None
+    mock_client_manager.add_server.return_value = True
 
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_manager", Mock(return_value=mock_client_manager))
     monkeypatch.setattr("mcpm.commands.client.ClientRegistry.get_client_info", Mock(return_value={"name": "Cursor"}))
