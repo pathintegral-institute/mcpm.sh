@@ -2,11 +2,13 @@
 Test cases for FastMCP proxy integration with different server types.
 """
 
+import logging
 from unittest.mock import Mock, patch
 
 import pytest
 
 from mcpm.core.schema import CustomServerConfig, RemoteServerConfig, STDIOServerConfig
+from mcpm.core.secrets import SecretResolver
 from mcpm.fastmcp_integration.proxy import MCPMProxyFactory
 
 
@@ -172,3 +174,102 @@ class TestFastMCPProxy:
             await factory.create_proxy_for_servers([server])
 
             assert mock_fastmcp.as_proxy.call_args.kwargs.get("instructions") is None
+
+
+class FakeSource:
+    """In-memory secret source so proxy tests do not depend on the real environment or secrets file."""
+
+    description = "fake"
+
+    def __init__(self, values):
+        self.values = values
+
+    def lookup(self, name):
+        return self.values.get(name)
+
+
+SECRET_VALUES = {"A": "alpha_value_1", "B": "beta_value_22", "C": "gamma_value_333"}
+
+
+def make_factory():
+    return MCPMProxyFactory(access_monitor=Mock(), secret_resolver=SecretResolver([FakeSource(SECRET_VALUES)]))
+
+
+class TestProxySecretReferences:
+    @pytest.mark.asyncio
+    async def test_proxy_resolves_env_headers_url(self):
+        servers = [
+            STDIOServerConfig(name="s1", command="cmd", env={"K": "${A}"}),
+            RemoteServerConfig(name="r1", url="https://h/mcp?key=${B}", headers={"Authorization": "Bearer ${C}"}),
+        ]
+
+        with patch("mcpm.fastmcp_integration.proxy.FastMCP") as mock_fastmcp:
+            await make_factory().create_proxy_for_servers(servers)
+            config = mock_fastmcp.as_proxy.call_args[0][0]
+
+        assert config.mcpServers["s1"].env == {"MCPM_STDIO_SERVER": "true", "K": "alpha_value_1"}
+        assert config.mcpServers["r1"].url == "https://h/mcp?key=beta_value_22"
+        assert config.mcpServers["r1"].headers == {"Authorization": "Bearer gamma_value_333"}
+
+    @pytest.mark.asyncio
+    async def test_proxy_skips_server_with_missing_reference(self, caplog):
+        servers = [
+            STDIOServerConfig(name="s1", command="cmd", env={"K": "${A}"}),
+            STDIOServerConfig(name="s2", command="cmd", env={"K": "${MISSING}"}),
+        ]
+
+        with patch("mcpm.fastmcp_integration.proxy.FastMCP") as mock_fastmcp:
+            await make_factory().create_proxy_for_servers(servers)
+            config = mock_fastmcp.as_proxy.call_args[0][0]
+
+        assert list(config.mcpServers) == ["s1"]
+        assert "s2" in caplog.text
+        assert "MISSING" in caplog.text
+
+    @pytest.mark.asyncio
+    async def test_proxy_shared_variable_only_failing_server_skipped(self):
+        servers = [
+            STDIOServerConfig(name="s1", command="cmd", env={"K": "${A}"}),
+            STDIOServerConfig(name="s2", command="cmd", env={"K": "${A}", "L": "${MISSING}"}),
+        ]
+
+        with patch("mcpm.fastmcp_integration.proxy.FastMCP") as mock_fastmcp:
+            await make_factory().create_proxy_for_servers(servers)
+            config = mock_fastmcp.as_proxy.call_args[0][0]
+
+        assert list(config.mcpServers) == ["s1"]
+        assert config.mcpServers["s1"].env["K"] == "alpha_value_1"
+
+    @pytest.mark.asyncio
+    async def test_proxy_all_missing_raises(self):
+        servers = [STDIOServerConfig(name="s1", command="cmd", env={"K": "${MISSING}"})]
+
+        with pytest.raises(ValueError, match="No supported servers to proxy") as exc:
+            await make_factory().create_proxy_for_servers(servers)
+
+        assert "unresolved secret references" in str(exc.value)
+        assert "s1" in str(exc.value)
+
+    @pytest.mark.asyncio
+    async def test_proxy_does_not_mutate_input(self):
+        server = STDIOServerConfig(name="s1", command="cmd", env={"K": "${A}"})
+
+        with patch("mcpm.fastmcp_integration.proxy.FastMCP"):
+            await make_factory().create_proxy_for_servers([server])
+
+        assert server.env["K"] == "${A}"
+
+    @pytest.mark.asyncio
+    async def test_proxy_logs_contain_no_values(self, caplog):
+        caplog.set_level(logging.DEBUG)
+        servers = [
+            STDIOServerConfig(name="s1", command="cmd", env={"K": "${A}"}),
+            RemoteServerConfig(name="r1", url="https://h/mcp?key=${B}", headers={"X": "${MISSING}"}),
+            RemoteServerConfig(name="r2", url="https://h/mcp", headers={"Authorization": "Bearer ${C}"}),
+        ]
+
+        with patch("mcpm.fastmcp_integration.proxy.FastMCP"):
+            await make_factory().create_proxy_for_servers(servers)
+
+        for value in SECRET_VALUES.values():
+            assert value not in caplog.text

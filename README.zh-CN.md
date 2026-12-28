@@ -140,6 +140,16 @@ mcpm share SERVER_NAME        # 通过安全隧道分享服务器进行远程访
 mcpm usage                    # 显示全面的分析和使用数据
 ```
 
+### 🔐 密钥引用
+
+在 stdio 服务的 `env` 值，或远程服务的 `url` 和 `headers` 中写 `${NAME}`，就不必把 API 密钥明文写进 `servers.json`：
+
+```bash
+mcpm edit myserver --env 'API_KEY=${MY_API_KEY}' --force
+```
+
+MCPM 启动该服务时，先在自身进程的环境变量中查找 `MY_API_KEY`，找不到再查 `~/.config/mcpm/secrets.env`（每行一个 `NAME=value`，建议对该文件执行 `chmod 600`；可用 `MCPM_SECRETS_FILE` 指定其他路径）。引用取不到值的服务会被跳过，错误信息只列出缺失的变量名。已解析的值在 MCPM 的日志和返回给 MCP 客户端的错误信息中会被替换为 `***`，但服务进程自己的输出不做替换。需要保留字面量 `${` 时写成 `$${`。详见 [Secret References](examples/proxy_transport_types.md#secret-references)。
+
 ### 📂 配置文件管理
 
 配置文件是将服务器组织成不同工作流的逻辑组的虚拟标签：
