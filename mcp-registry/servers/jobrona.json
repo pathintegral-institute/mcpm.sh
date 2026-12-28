@@ -1,0 +1,52 @@
+{
+  "name": "jobrona",
+  "display_name": "Jobrona",
+  "description": "Search 8M+ live employer ATS jobs by skill, role, country, salary, and remote filters, match resumes, and inspect salary benchmarks via remote Streamable HTTP MCP (public search tools + optional OAuth 2.1 DCR).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lightsmite/jobrona-mcp"
+  },
+  "homepage": "https://app.jobrona.com/chatgpt-claude",
+  "author": {
+    "name": "Jobrona",
+    "url": "https://app.jobrona.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Productivity",
+    "Web Services",
+    "Professional Apps"
+  ],
+  "tags": [
+    "jobs",
+    "job-search",
+    "ats",
+    "career",
+    "remote-mcp",
+    "streamable-http",
+    "salary"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://app.jobrona.com/mcp",
+      "description": "Connect directly to the hosted Streamable HTTP MCP server (5 public read tools require no auth; optional OAuth 2.1 DCR for personal saved matches).",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Search remote engineering jobs",
+      "description": "Find live remote backend engineering roles in Europe with stated salary.",
+      "prompt": "Find remote senior Rust or Python backend jobs in Germany paying over $100,000."
+    },
+    {
+      "title": "Compare salary ranges",
+      "description": "Check compensation benchmarks by role and country.",
+      "prompt": "What is the salary range for a Staff Frontend Engineer in the UK?"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false,
+  "docker_url": ""
+}
