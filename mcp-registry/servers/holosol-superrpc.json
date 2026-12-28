@@ -1,0 +1,71 @@
+{
+  "name": "holosol-superrpc",
+  "display_name": "Holosol SuperRPC",
+  "description": "Remote Streamable HTTP MCP server for Solana and 13 EVM chains (Ethereum, Base, Arbitrum, Optimism, Polygon, Avalanche, BNB, Monad, Sei, X Layer, HyperEVM, Elysium, Robinhood). Zero API keys required to start: includes free chain catalog, live dynamic break-even x402 v2 fee quotes, free RPC probes, cross-chain bridge quotes, verifiable EV arena routing, and built-in trial reads with optional zero-SDK session claims at holosol.xyz/x402/claim.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staccDOTsol/holosol-iaas"
+  },
+  "homepage": "https://holosol.xyz",
+  "author": {
+    "name": "Holosol",
+    "url": "https://holosol.xyz"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Finance",
+    "Web Services"
+  ],
+  "tags": [
+    "solana",
+    "evm",
+    "rpc",
+    "x402",
+    "blockchain",
+    "web3",
+    "streamable-http",
+    "defi"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://holosol.xyz/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP MCP endpoint. Zero API keys required to start (free catalog, quotes, health probes, and 5-call trial)."
+    },
+    "mcp-remote": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://holosol.xyz/mcp"
+      ],
+      "description": "Stdio bridge via mcp-remote for clients that require local stdio transport."
+    }
+  },
+  "examples": [
+    {
+      "title": "List supported chains",
+      "description": "Inspect all 14 supported Solana and EVM chains with CAIP-2 IDs and endpoints",
+      "prompt": "Use holosol_chains to list all 14 supported Solana and EVM chains and their uncapped RPC methods."
+    },
+    {
+      "title": "Quote a JSON-RPC call",
+      "description": "Compute a live break-even x402 v2 fee quote for any Solana or EVM method",
+      "prompt": "Use holosol_quote to compute the exact live x402 quote for getMultipleAccounts on Solana."
+    },
+    {
+      "title": "Run a free Solana RPC probe",
+      "description": "Execute a free live node health/version probe with zero API keys",
+      "prompt": "Use holosol_rpc_call to run getVersion on Solana mainnet."
+    },
+    {
+      "title": "Compare cross-chain bridge quotes",
+      "description": "Compare live Relay.link and deBridge DLN bridge quotes between Solana and EVM chains",
+      "prompt": "Use holosol_bridge_quote to compare bridging 100 USDC from Base to Solana."
+    }
+  ],
+  "is_official": true
+}
