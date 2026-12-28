@@ -1,0 +1,69 @@
+{
+  "name": "agent-desk",
+  "display_name": "Agent Desk",
+  "description": "Open-source MCP server for lead intake at U.S. insurance agencies. It evaluates outreach by channel, looks up local calling windows, and estimates the cost of a bound policy. Contact and calling-window results cite the rules they use.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yellowstake/agent-desk"
+  },
+  "homepage": "https://yellowstake.com/tools/agent-desk",
+  "author": {
+    "name": "Yellow Stake",
+    "url": "https://yellowstake.com/tools/agent-desk"
+  },
+  "license": "MIT",
+  "categories": ["Professional Apps", "Knowledge Base"],
+  "tags": ["insurance", "compliance", "calling-hours", "mcp", "read-only"],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://yellowstake.com/mcp",
+      "description": "Hosted Streamable HTTP endpoint. No account or API key required.",
+      "recommended": true
+    },
+    "npm": {
+      "type": "npm",
+      "package": "@yellowstake/agent-desk",
+      "command": "npx",
+      "args": ["-y", "@yellowstake/agent-desk"],
+      "description": "Run the local stdio server with Node.js 20.10 or later."
+    }
+  },
+  "tools": [
+    {
+      "name": "check_lead_contact",
+      "description": "Check the supplied consent wording, Do Not Call information, and contact timing for each channel."
+    },
+    {
+      "name": "check_lead_data",
+      "description": "Flag potentially invalid lead details and draft the reason for a return request."
+    },
+    {
+      "name": "check_outreach_message",
+      "description": "Check an outreach draft for issues specific to its channel."
+    },
+    {
+      "name": "state_telemarketing_rules",
+      "description": "Look up cited telemarketing rules for a U.S. state."
+    },
+    {
+      "name": "check_calling_window",
+      "description": "Check a time against the calling window in a state and identify the next opening."
+    },
+    {
+      "name": "insurance_lead_cost",
+      "description": "Estimate cost per bound policy and break-even lead price from funnel rates."
+    },
+    {
+      "name": "lookup_phone",
+      "description": "Look up numbering details such as area code, line type, or carrier when available."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check a planned call",
+      "description": "Look up a state's calling window and underlying source before scheduling a call.",
+      "prompt": "For a manual sales call to an insurance lead in Pennsylvania at 7:30 p.m. local time, check the calling window and show the source behind the result."
+    }
+  ]
+}
