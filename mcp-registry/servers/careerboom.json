@@ -1,0 +1,71 @@
+{
+  "name": "careerboom",
+  "display_name": "CareerBoom",
+  "description": "AI job search workspace MCP server: manage your Career Profile, discover global jobs with match scoring, create and tailor ATS-optimized resumes and cover letters, track applications, manage interviews and job emails, and run Auto Apply.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/careerboomAI/careerboom-mcp"
+  },
+  "homepage": "https://careerboom.ai/en/us/features/mcp-connect",
+  "author": {
+    "name": "CareerBoom Team"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Professional Apps",
+    "Productivity"
+  ],
+  "tags": [
+    "jobs",
+    "career",
+    "resume",
+    "cover-letter",
+    "job-search",
+    "auto-apply",
+    "remote",
+    "oauth"
+  ],
+  "tools": [
+    {
+      "name": "search_jobs",
+      "description": "Search global job listings with filters and personalized match scoring against your Career Profile."
+    },
+    {
+      "name": "create_resume",
+      "description": "Generate an ATS-optimized resume tailored to a target role or job description from your Career Profile."
+    },
+    {
+      "name": "create_cover_letter",
+      "description": "Generate a tailored cover letter for a target job using your Career Profile."
+    },
+    {
+      "name": "list_tracked_jobs",
+      "description": "List and manage jobs across stages in your Apply Tracker."
+    },
+    {
+      "name": "start_auto_apply",
+      "description": "Prepare and submit job applications via CareerBoom Auto Apply (with review or automatic mode)."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.careerboom.ai",
+      "description": "Hosted remote MCP server over Streamable HTTP with OAuth sign-in",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Find matching remote roles",
+      "description": "Search for matching jobs and score them against your Career Profile",
+      "prompt": "Find remote Senior Backend Engineer jobs in Europe and rank them by match score."
+    },
+    {
+      "title": "Tailor a resume for a job",
+      "description": "Create an ATS-optimized resume tailored to a specific saved job",
+      "prompt": "Create a tailored ATS resume for my top saved job in CareerBoom."
+    }
+  ],
+  "is_official": true
+}
