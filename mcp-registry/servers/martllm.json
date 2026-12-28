@@ -1,7 +1,7 @@
 {
   "name": "martllm",
   "display_name": "MartLLM",
-  "description": "Hosted MCP server and OpenAI-compatible API over 340+ image, video, music, speech and text models from third-party sellers. Every call is quoted before it runs and can be capped with max_cost, which refuses the call over the ceiling. Media jobs are asynchronous and their links expire, so finished files must be downloaded. Paid: prepaid credit from $5, no free tier. A keyless /mcp/public endpoint exposes model discovery and quotes only.",
+  "description": "Hosted MCP server and OpenAI-compatible API over 1,500+ image, video, music, speech and text models from third-party sellers. Every call is quoted before it runs and can be capped with max_cost, which refuses the call over the ceiling. Media jobs are asynchronous and their links expire, so finished files must be downloaded. Paid: prepaid credit from $5, no free tier. A keyless /mcp/public endpoint exposes model discovery and quotes only.",
   "license": "MIT",
   "tags": [
     "image-generation",
@@ -30,14 +30,22 @@
       "type": "http",
       "url": "https://api.martllm.com/mcp/public",
       "recommended": true,
-      "description": "Keyless read-only endpoint: list_models, get_model, quote. Point at https://api.martllm.com/mcp with an account key to generate."
+      "description": "Keyless read-only endpoint: list_models, get_model, quote. No account needed; nothing is charged."
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://api.martllm.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MARTLLM_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP with your MartLLM account key, for the generation tools. Generation uses prepaid account credit."
     }
   },
   "arguments": {
     "MARTLLM_API_KEY": {
-      "description": "Account API key from https://martllm.com, required for generation tools",
+      "description": "MartLLM account key (starts with mart_) from https://martllm.com/dashboard/keys, used by the http-api-key installation for generation. Never commit your key.",
       "required": false,
-      "example": "mlm_live_..."
+      "example": "mart_..."
     }
   },
   "examples": [
