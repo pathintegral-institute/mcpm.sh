@@ -21,6 +21,7 @@ from mcpm.clients.managers.gemini_cli import GeminiCliManager
 from mcpm.clients.managers.goose import GooseClientManager
 from mcpm.clients.managers.opencode import OpenCodeManager
 from mcpm.clients.managers.qwen_cli import QwenCliManager
+from mcpm.clients.managers.rovo_cli import RovoCliManager
 from mcpm.clients.managers.trae import TraeManager
 from mcpm.clients.managers.vscode import VSCodeManager
 from mcpm.clients.managers.windsurf import WindsurfManager
@@ -54,6 +55,7 @@ class ClientRegistry:
         "codex-cli": CodexCliManager,
         "opencode": OpenCodeManager,
         "qwen-cli": QwenCliManager,
+        "rovo-cli": RovoCliManager,
     }
 
     @classmethod
