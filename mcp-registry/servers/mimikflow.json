@@ -1,0 +1,42 @@
+{
+  "name": "mimikflow",
+  "display_name": "MimikFlow",
+  "description": "Official MimikFlow remote MCP server. Work your hot leads from your AI assistant: buying signals, multichannel follow-up (LinkedIn, email, WhatsApp), who to call first, replies to approve and booked meetings. MimikFlow is an AI SDR that finds hot leads (buying signals, post engagers, profile visitors), works them across LinkedIn, email and WhatsApp, finds their phone numbers for a call list, and books the meetings. Hosted Streamable HTTP server with OAuth sign-in; no API key.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mohamedalani/mimikflow-mcp"
+  },
+  "homepage": "https://mimikflow.com/features/mcp",
+  "author": {
+    "name": "MimikFlow",
+    "email": "hello@mimikflow.com",
+    "url": "https://mimikflow.com"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Professional Apps",
+    "Productivity"
+  ],
+  "tags": [
+    "sales",
+    "lead-generation",
+    "crm",
+    "prospecting",
+    "outreach",
+    "email",
+    "whatsapp",
+    "ai-sdr",
+    "remote",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mimikflow.com/api/mcp",
+      "description": "Hosted Streamable HTTP server. Your MCP client discovers OAuth 2.1 and opens a one-time sign-in on mimikflow.com; requires a MimikFlow account (14-day free trial).",
+      "recommended": true
+    }
+  },
+  "is_official": true,
+  "is_archived": false
+}
