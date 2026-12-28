@@ -1,0 +1,50 @@
+{
+  "name": "crossly",
+  "display_name": "Crossly",
+  "description": "Run a reselling store on Crossly from an MCP client: create listings and crosspost them to eBay, Poshmark, Mercari, Depop, Grailed and Etsy, manage inventory, orders, buyer offers and messages, and read sales analytics. Requires a Crossly account and a personal access token; the token's scopes decide which tools can read or write.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crossly-dev/crossly-mcp"
+  },
+  "homepage": "https://crossly.net/docs/mcp-agent",
+  "author": {
+    "name": "Crossly",
+    "url": "https://crossly.net"
+  },
+  "license": "MIT",
+  "categories": ["Web Services", "Professional Apps"],
+  "tags": ["e-commerce", "crosslisting", "reselling", "marketplaces", "inventory", "orders", "ebay", "poshmark"],
+  "arguments": {
+    "CROSSLY_TOKEN": {
+      "description": "Crossly personal access token (starts with crossly_pat_), created in the Crossly web app under Settings → Personal Access Tokens. Passed to the server as CROSSLY_PAT.",
+      "required": true
+    }
+  },
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": ["-y", "@crossly/mcp"],
+      "package": "@crossly/mcp",
+      "env": {
+        "CROSSLY_PAT": "${CROSSLY_TOKEN}",
+        "CROSSLY_TOOLSETS": "core"
+      },
+      "description": "Run the published npm package over stdio with the core toolset (listings, inventory, orders, marketplaces, messaging, analytics). Change CROSSLY_TOOLSETS to serve other toolsets; the README lists them.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Sales summary",
+      "description": "Read recent sales across the connected marketplaces",
+      "prompt": "Show my Crossly sales for the last 7 days, split by marketplace."
+    },
+    {
+      "title": "Crosspost listings",
+      "description": "Publish existing items to another marketplace",
+      "prompt": "Crosspost my newest 5 Crossly items to Mercari and tell me the result for each."
+    }
+  ],
+  "is_official": true
+}
