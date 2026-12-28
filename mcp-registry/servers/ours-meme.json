@@ -1,0 +1,88 @@
+{
+  "name": "ours-meme",
+  "display_name": "OursMeme MCP",
+  "description": "Query perpetual futures market data for the BNB Chain testnet demo via Streamable HTTP or a Node.js stdio bridge.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muranwirebaugh-cmyk/ours-mcp"
+  },
+  "homepage": "https://ours.meme/agent",
+  "author": {
+    "name": "OursMeme",
+    "url": "https://ours.meme"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "mcp",
+    "bnb-chain",
+    "testnet",
+    "perpetuals",
+    "remote"
+  ],
+  "installations": {
+    "remote": {
+      "type": "http",
+      "url": "https://devapi.ours.meme/api/mcp",
+      "description": "Public HTTP endpoint for BNB Chain testnet demo queries.",
+      "recommended": true
+    },
+    "remote-authenticated": {
+      "type": "http",
+      "url": "https://devapi.ours.meme/api/mcp",
+      "headers": {
+        "X-API-Key": "${OURS_API_KEY}"
+      },
+      "description": "HTTP access with a supplied API key. Choose remote for public queries."
+    },
+    "npx": {
+      "type": "cli",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:muranwirebaugh-cmyk/ours-mcp"
+      ],
+      "description": "Node.js stdio bridge for public queries."
+    },
+    "npx-authenticated": {
+      "type": "cli",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:muranwirebaugh-cmyk/ours-mcp"
+      ],
+      "env": {
+        "OURS_API_KEY": "${OURS_API_KEY}"
+      },
+      "description": "Node.js stdio bridge with a supplied API key. Choose npx for public queries."
+    }
+  },
+  "tools": [
+    {
+      "name": "get_rules",
+      "description": "Read demo market rules."
+    },
+    {
+      "name": "list_markets",
+      "description": "Filter perpetual futures markets by underlying asset."
+    },
+    {
+      "name": "get_market",
+      "description": "Inspect metadata for a selected market."
+    },
+    {
+      "name": "get_candles",
+      "description": "Retrieve candlestick data for a market."
+    }
+  ],
+  "arguments": {
+    "OURS_API_KEY": {
+      "description": "Required for remote-authenticated and npx-authenticated. Choose remote or npx for public access.",
+      "required": true
+    }
+  }
+}
