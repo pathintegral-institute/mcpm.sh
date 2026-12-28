@@ -1,0 +1,153 @@
+{
+  "name": "carsxe",
+  "display_name": "CarsXE",
+  "description": "Official CarsXE MCP server. Vehicle data for AI agents: decode VINs and license plates, get specs, market value, history reports, lien and theft checks, safety recalls (by VIN, by year/make/model, or bulk batches), vehicle images, OBD-II code diagnosis, and VIN or plate recognition from photos. Hosted Streamable HTTP endpoint with OAuth 2.1 or a CarsXE API key.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/carsxe/carsxe-mcp-server"
+  },
+  "homepage": "https://docs.carsxe.com/docs/integrations/mcp",
+  "author": {
+    "name": "CarsXE",
+    "url": "https://carsxe.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services"
+  ],
+  "tags": [
+    "vehicle",
+    "vin",
+    "license-plate",
+    "automotive",
+    "recalls",
+    "market-value",
+    "obd",
+    "remote"
+  ],
+  "arguments": {
+    "CARSXE_API_KEY": {
+      "description": "Your CarsXE API key, from the CarsXE developer dashboard (https://api.carsxe.com/dashboard/developer). Sent as the X-API-Key header.",
+      "required": true,
+      "example": "your-carsxe-api-key"
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.carsxe.com/mcp?source=mcpm",
+      "headers": {
+        "X-API-Key": "${CARSXE_API_KEY}"
+      },
+      "description": "Hosted CarsXE MCP server (Streamable HTTP) with your CarsXE API key",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "get_vehicle_specs",
+      "description": "Get comprehensive vehicle specifications by VIN"
+    },
+    {
+      "name": "decode_license_plate",
+      "description": "Decode a vehicle's license plate to get VIN and basic vehicle info"
+    },
+    {
+      "name": "decode_international_vin",
+      "description": "Decode an international VIN and get detailed vehicle info"
+    },
+    {
+      "name": "get_market_value",
+      "description": "Get the estimated market value for a vehicle by VIN"
+    },
+    {
+      "name": "get_vehicle_history",
+      "description": "Get a comprehensive vehicle history report by VIN"
+    },
+    {
+      "name": "get_vehicle_images",
+      "description": "Get vehicle images by make, model, and optional filters"
+    },
+    {
+      "name": "get_vehicle_recalls",
+      "description": "Get vehicle recall information by VIN"
+    },
+    {
+      "name": "extract_vin_from_image",
+      "description": "Recognize and extract the VIN from a vehicle image URL using OCR"
+    },
+    {
+      "name": "get_year_make_model",
+      "description": "Get comprehensive vehicle info by year, make, model, and optional trim"
+    },
+    {
+      "name": "decode_obd_code",
+      "description": "Decode an OBD-II diagnostic trouble code (DTC) such as P0115 and get diagnosis information"
+    },
+    {
+      "name": "read_license_plate_from_image",
+      "description": "Recognize and extract license plate(s) from a vehicle image URL"
+    },
+    {
+      "name": "check_lien_and_theft",
+      "description": "Get lien and theft information for a vehicle by VIN"
+    },
+    {
+      "name": "get_recalls_by_ymm",
+      "description": "Get safety recall information by year, make, and model (no VIN required)"
+    },
+    {
+      "name": "submit_recalls_batch",
+      "description": "Submit an async bulk recall check for up to 10,000 VINs (JSON list, inline CSV, and/or CSV URL)"
+    },
+    {
+      "name": "get_recalls_batch_status",
+      "description": "Check the status of a previously submitted recalls batch"
+    },
+    {
+      "name": "get_recalls_batch_results",
+      "description": "Fetch completed bulk recall results as JSON (use after status is completed or partial)"
+    },
+    {
+      "name": "download_recalls_batch",
+      "description": "Download completed bulk recall results as CSV (use after status is completed or partial)"
+    },
+    {
+      "name": "get_ymm_options",
+      "description": "List cascading year, make, model, trim, or variant options for dropdowns. Omit filters to list years; add year for makes, make for models, then model for variants."
+    },
+    {
+      "name": "render_vehicle_card",
+      "description": "Render a visual vehicle identity card (VIN + key specs). Always call get_vehicle_specs first, then pass that tool's structured result."
+    },
+    {
+      "name": "render_market_value",
+      "description": "Render a visual market-value card with retail and trade-in bands. Always call get_market_value first, then pass that tool's structured result."
+    },
+    {
+      "name": "render_recalls",
+      "description": "Render a visual open-recalls card. Always call get_vehicle_recalls first, then pass that tool's structured result."
+    }
+  ],
+  "resources": [],
+  "prompts": [],
+  "examples": [
+    {
+      "title": "Pre-purchase due diligence",
+      "description": "Decode a plate, then check history, recalls and value",
+      "prompt": "Decode plate 7XER187 in California, then get its full history, check for open recalls, and tell me what it's worth today."
+    },
+    {
+      "title": "Mechanic / service shop",
+      "description": "Read a VIN from a photo and diagnose a trouble code",
+      "prompt": "Decode this VIN from the dashboard photo: [image URL]. Get its full specs. My customer says the check engine code is P0300. What does that mean for this vehicle?"
+    },
+    {
+      "title": "Fleet recall scan",
+      "description": "Check recalls by model and in bulk",
+      "prompt": "Check recalls for a 2020 Toyota Camry, then submit a recalls batch for these inventory VINs: [list]."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
