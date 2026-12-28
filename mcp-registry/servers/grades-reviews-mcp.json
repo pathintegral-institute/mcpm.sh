@@ -1,0 +1,51 @@
+{
+  "display_name": "Grades.com Reviews MCP",
+  "license": "Apache-2.0",
+  "tags": [
+    "reviews",
+    "review-management",
+    "google-reviews",
+    "marketing",
+    "customer-feedback"
+  ],
+  "name": "grades-reviews-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smart-sites/grades-reviews-mcp"
+  },
+  "homepage": "https://www.grades.com/product/reviews-mcp",
+  "author": {
+    "name": "Grades.com",
+    "url": "https://www.grades.com"
+  },
+  "description": "Official hosted MCP server for Grades.com, a review management platform. Searches a business's customer reviews across sites and locations, drafts replies and posts the ones you confirm, where the review site supports replies. Needs a Grades.com account.",
+  "categories": [
+    "Professional Apps"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.grades.com/mcp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Sign in with OAuth 2.1 when your client asks."
+    }
+  },
+  "examples": [
+    {
+      "title": "Reviews that need a reply",
+      "description": "Find open reviews from this week",
+      "prompt": "Which reviews from this week still need a reply?"
+    },
+    {
+      "title": "Draft a reply",
+      "description": "Write a reply and check it before anything is posted",
+      "prompt": "Draft a reply to the newest 3-star review and show it to me first."
+    },
+    {
+      "title": "Customer insight",
+      "description": "Ask what customers say about a topic",
+      "prompt": "What do customers say about wait times?"
+    }
+  ],
+  "is_official": true
+}
