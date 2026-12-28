@@ -1,0 +1,117 @@
+{
+  "name": "edge-signals",
+  "display_name": "Edge Signals",
+  "description": "Remote MCP server for AI agents: live EVM gas fees (single-chain and multi-chain), graded ERC-20 token verdicts and honeypot risk checks, wallet balances and nonces, token prices and price history, a crypto news brief, Polymarket odds, Hyperliquid funding signals, and a composite trade preflight. Paid tools settle per call in USDC on Base via x402; the market pulse tool is free.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/konstantinbozukov/edge-signals-kits"
+  },
+  "homepage": "https://signals.edge.report",
+  "author": {
+    "name": "Konstantin Bozukov",
+    "url": "https://github.com/konstantinbozukov"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Web Services"
+  ],
+  "tags": [
+    "x402",
+    "crypto",
+    "gas",
+    "token-risk",
+    "base",
+    "usdc",
+    "market-data"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://signals.edge.report/mcp",
+      "recommended": true,
+      "description": "Connect over Streamable HTTP. Paid tool calls need an MCP client that can pay x402 with a Base wallet holding USDC."
+    }
+  },
+  "tools": [
+    {
+      "name": "token_verdict_before_buy",
+      "description": "Use when one ERC20 needs graded due-diligence ($0.01: A–F, SAFE|CAUTION|AVOID, score 0–100) before buy, bridge, or treasury. Instead of token_risk_before_buy (raw flags only) or token_verdict_batch (2–20 tokens flat fee)."
+    },
+    {
+      "name": "token_verdict_batch",
+      "description": "Use when comparing 2–20 ERC20s in one paid call (flat $0.16, not per-token). Instead of repeated token_verdict_before_buy or token_risk_before_buy. Single token: token_verdict_before_buy @ $0.01."
+    },
+    {
+      "name": "live_gas_before_submit",
+      "description": "Use when you are about to broadcast an EVM transaction and need live maxFeePerGas / maxPriorityFeePerGas in gwei (Base; Ethereum when configured). Instead of wallet_full_bundle (balances + gas) or token_risk_before_buy (honeypot scan)."
+    },
+    {
+      "name": "token_risk_before_buy",
+      "description": "Use when you need a fast honeypot / GoPlus token-risk scan before buy or approve (verdict avoid|caution|ok plus flags). Instead of token_verdict_before_buy (graded A–F due diligence) or token_verdict_batch (multi-token portfolio pass)."
+    },
+    {
+      "name": "crypto_brief",
+      "description": "Crypto news brief: latest headlines from CoinTelegraph and Bitcoin Magazine, newest first, with source URLs and heuristic sentiment. Topics: crypto, base, defi."
+    },
+    {
+      "name": "erc20_balance",
+      "description": "ERC20 balanceOf for a wallet and token contract on Base or Ethereum."
+    },
+    {
+      "name": "wallet_nonce",
+      "description": "Use when you only need the pending transaction nonce for a wallet on Base or Ethereum. Instead of wallet_balances or wallet_full_bundle (those include balances)."
+    },
+    {
+      "name": "wallet_balances",
+      "description": "Use when you need ETH + USDC balances and nonce for one wallet on Base (optional Ethereum). Instead of wallet_full_bundle (adds live gas) or erc20_balance (single token balanceOf)."
+    },
+    {
+      "name": "wallet_full_bundle",
+      "description": "Use when one wallet needs balances, nonce, and live gas in a single paid call before submit. Instead of wallet_balances (no gas) or live_gas_before_submit (fees only)."
+    },
+    {
+      "name": "polymarket_odds",
+      "description": "Polymarket prediction-market search: questions and outcome prices."
+    },
+    {
+      "name": "token_price",
+      "description": "Spot token price, market cap, and volume by CoinGecko id or Base ERC20 address."
+    },
+    {
+      "name": "token_price_history",
+      "description": "Recent USD price series for one token (default ethereum, last 24h, up to 7 days) with min, max and change. Instead of repeated token_price spot calls."
+    },
+    {
+      "name": "signals_bundle",
+      "description": "Use when you want funding, spreads, DEX arb, and Aave liquidation snapshots in one call. Instead of signals_funding_extremes or signals_funding_spreads alone."
+    },
+    {
+      "name": "signals_funding_extremes",
+      "description": "Use when you need Hyperliquid funding APR outliers only. Instead of signals_funding_spreads (HL vs Bitget) or signals_bundle (full research pack)."
+    },
+    {
+      "name": "signals_funding_spreads",
+      "description": "Use when you need Hyperliquid vs Bitget funding spread scan only. Instead of signals_funding_extremes (HL-only) or signals_bundle."
+    },
+    {
+      "name": "gas_multi_chain",
+      "description": "Use when you need live gas fees on multiple EVM chains (Base, Ethereum, Arbitrum, Optimism) before choosing where to submit. Instead of live_gas_before_submit (Base-focused single chain @ $0.001)."
+    },
+    {
+      "name": "trade_preflight",
+      "description": "Use when you need one paid bundle before a swap: live gas on a chain, graded token verdict, and optional wallet gas/nonce readiness ($0.05). Instead of separate gas, token_verdict_before_buy, and wallet_full_bundle calls."
+    },
+    {
+      "name": "edge_signals_market_pulse",
+      "description": "Free coarse gas bands on Base/Ethereum and the paid SKU catalog. Exact gwei requires GET /v1/gas ($0.001)."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Graded token verdict",
+      "description": "Get a graded due-diligence verdict for one ERC-20 before buying.",
+      "prompt": "Use token_verdict_before_buy on Base USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 and show the grade, band, score and reasons."
+    }
+  ]
+}
