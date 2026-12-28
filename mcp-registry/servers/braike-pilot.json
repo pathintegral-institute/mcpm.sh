@@ -1,0 +1,87 @@
+{
+  "name": "braike-pilot",
+  "display_name": "Pilot by Braike",
+  "description": "Reads campaigns, spend and results from 16 ad platforms (Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads and others), GA4 and Search Console, and runs cross-platform analyses such as wasted spend and budget pacing. Free, read-only plan for one ad account; the paid plan can also change campaigns.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BRAIKERS/pilot-mcp"
+  },
+  "homepage": "https://pilot.braike.com/en/pilot-mcp",
+  "author": {
+    "name": "Braike",
+    "url": "https://braike.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Analytics"
+  ],
+  "tags": [
+    "advertising",
+    "paid-media",
+    "google-ads",
+    "meta-ads",
+    "tiktok-ads",
+    "linkedin-ads",
+    "google-analytics",
+    "search-console",
+    "marketing"
+  ],
+  "arguments": {},
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@braike/pilot",
+        "mcp"
+      ],
+      "package": "@braike/pilot",
+      "description": "Local bridge to Pilot's hosted server. Requires Node.js 20 or later. Sign in once with: npx @braike/pilot login",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "search",
+      "description": "Finds campaigns of the workspace by name."
+    },
+    {
+      "name": "fetch",
+      "description": "Returns the details and recent results of a campaign found with search."
+    },
+    {
+      "name": "pilot_data_freshness",
+      "description": "Shows how recent the data of each ad platform is, and why some is missing."
+    },
+    {
+      "name": "pilot_cross_platform_overview",
+      "description": "Spend and results of all connected ad platforms, with ratios computed on the totals."
+    },
+    {
+      "name": "pilot_diagnose_wasted_spend",
+      "description": "Lists campaigns that spend without converting and those with an outlier cost per acquisition."
+    },
+    {
+      "name": "pilot_budget_pacing",
+      "description": "Lists campaigns that hit their budget cap and campaigns that underdeliver."
+    },
+    {
+      "name": "pilot_account_concentration",
+      "description": "Shows how much of the spend a few campaigns carry."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Compare platforms",
+      "description": "Spend and results across the connected ad platforms.",
+      "prompt": "Compare last week's spend and conversions across Google Ads, Meta and TikTok."
+    },
+    {
+      "title": "Find wasted spend",
+      "description": "Campaigns that spend without converting.",
+      "prompt": "Which campaigns spent money without any conversion in the last 30 days?"
+    }
+  ],
+  "is_official": true
+}
