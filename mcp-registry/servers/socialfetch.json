@@ -1,0 +1,43 @@
+{
+  "name": "socialfetch",
+  "display_name": "Social Fetch",
+  "description": "Read public social media data: profiles, posts, comments, search and transcripts from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and other platforms.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/social-freak-ltd/socialfetch-mcp"
+  },
+  "homepage": "https://www.socialfetch.dev/docs/integrations/mcp",
+  "author": {
+    "name": "Social Fetch",
+    "url": "https://www.socialfetch.dev"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services"
+  ],
+  "tags": [
+    "social-media",
+    "tiktok",
+    "instagram",
+    "youtube",
+    "reddit",
+    "transcripts"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.socialfetch.dev/mcp",
+      "transport": "streamablehttp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. OAuth 2.1 sign-in in the browser."
+    }
+  },
+  "examples": [
+    {
+      "title": "Profile lookup",
+      "description": "Read a public profile",
+      "prompt": "How many followers does @mrbeast have on TikTok?"
+    }
+  ],
+  "is_official": true
+}
