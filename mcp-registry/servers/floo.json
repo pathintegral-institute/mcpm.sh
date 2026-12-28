@@ -1,0 +1,68 @@
+{
+  "name": "floo",
+  "display_name": "Floo",
+  "description": "Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/getfloo/floo-mcp"
+  },
+  "homepage": "https://getfloo.com",
+  "author": {
+    "name": "Floo",
+    "url": "https://getfloo.com"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Dev Tools",
+    "Databases"
+  ],
+  "tags": [
+    "hosting",
+    "deployment",
+    "postgres",
+    "auth",
+    "cron",
+    "scheduled-jobs",
+    "storage",
+    "web-apps",
+    "production",
+    "remote"
+  ],
+  "arguments": {
+    "FLOO_KEY": {
+      "description": "floo API key, sent as Authorization: Bearer <key>. Not required for the http installation when signing in with OAuth instead.",
+      "required": false,
+      "example": "YOUR_FLOO_KEY"
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://api.getfloo.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FLOO_KEY}"
+      },
+      "description": "Hosted Streamable HTTP endpoint. Connect with OAuth sign-in, or send a floo API key in the Authorization header as Bearer <key>. No local install.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Build and deploy an app",
+      "description": "Create a production web app and deploy it on floo",
+      "prompt": "Build a small internal dashboard app, deploy it to floo, and give me the live URL."
+    },
+    {
+      "title": "List my apps",
+      "description": "See the apps already running on floo",
+      "prompt": "List my floo apps and show the status and URL of each one."
+    },
+    {
+      "title": "Add a database and a scheduled job",
+      "description": "Give an app Postgres storage and a recurring job",
+      "prompt": "Add a Postgres table for signups to my floo app and schedule a job that emails me a summary every morning."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
