@@ -1,0 +1,53 @@
+{
+  "name": "supaseo-mcp",
+  "display_name": "SupaSEO MCP",
+  "description": "Free open-source (MIT) GEO/SEO technical audit MCP server: checks 16 AI crawlers in robots.txt, llms.txt, XML sitemaps, and SSR meta/JSON-LD/HTML structure locally with zero API key, plus optional SupaSEO cloud tools for 12-engine AI citation tracking and competitor GEO gaps.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Learnmore-smart/supaseo-mcp"
+  },
+  "homepage": "https://supaseo.dev",
+  "author": {
+    "name": "Learnmore-smart"
+  },
+  "tags": [
+    "seo",
+    "geo",
+    "aeo",
+    "robots-txt",
+    "ai-crawlers",
+    "sitemap",
+    "schema",
+    "audit",
+    "mcp"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "supaseo-mcp"
+      ],
+      "description": "Run SupaSEO MCP directly via npx (zero API key required for all 4 local audit tools)",
+      "env": {
+        "SUPASEO_API_KEY": "${SUPASEO_API_KEY}"
+      }
+    }
+  },
+  "arguments": {
+    "SUPASEO_API_KEY": {
+      "description": "Optional SupaSEO API key (sk_...) to unlock 6 cloud GEO tools (12-engine AI citation tracking, competitor GEO gaps, full-site AI Fix Packs). Leave empty for unlimited free local audits.",
+      "required": false,
+      "example": "sk_live_..."
+    }
+  },
+  "examples": [
+    {
+      "title": "Run full local GEO/SEO audit",
+      "description": "Audit robots.txt across 16 AI crawlers, llms.txt, sitemap, and SSR meta/JSON-LD",
+      "prompt": "Run a full GEO/SEO readiness audit on https://example.com and list prioritized fixes"
+    }
+  ]
+}
