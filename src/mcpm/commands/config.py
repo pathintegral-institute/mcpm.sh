@@ -158,6 +158,7 @@ def unset(name):
         mcpm config unset node_executable
     """
     config_manager = ConfigManager()
+    config_manager.exit_if_unreadable()
     current_config = config_manager.get_config()
 
     if name not in current_config:

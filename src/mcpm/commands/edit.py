@@ -63,6 +63,8 @@ def edit(server_name, new, editor, name, command, args, env, url, headers, force
         print_error("Server name is required", "Use 'mcpm edit <server>', 'mcpm edit --new', or 'mcpm edit --editor'")
         raise click.ClickException("Server name is required")
 
+    global_config_manager.exit_if_unreadable()
+
     # Check if we have CLI parameters for non-interactive mode
     has_cli_params = any([name, command, args, env, url, headers])
     force_non_interactive = is_non_interactive() or should_force_operation() or force

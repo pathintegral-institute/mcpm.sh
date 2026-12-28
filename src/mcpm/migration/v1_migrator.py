@@ -291,6 +291,7 @@ class V1ToV2Migrator:
 
     def migrate_config(self) -> bool:
         """Perform the full migration process"""
+        self.global_config.exit_if_unreadable(metadata=True)
         try:
             console.print("\n[bold cyan]🔄 Starting Migration Process[/]")
 

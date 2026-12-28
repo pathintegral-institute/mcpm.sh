@@ -31,6 +31,8 @@ def edit_profile(profile_name, name, servers, add_server, remove_server, set_ser
     Interactive by default, or use CLI parameters for automation.
     Use --add-server/--remove-server for incremental changes.
     """
+    profile_config_manager.global_config.exit_if_unreadable(metadata=True)
+
     # Check if profile exists
     existing_servers = profile_config_manager.get_profile(profile_name)
     if existing_servers is None:
