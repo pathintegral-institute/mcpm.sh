@@ -1,0 +1,33 @@
+{
+  "name": "altworthy",
+  "display_name": "Altworthy",
+  "description": "Find alternatives to Big Tech apps and compare up to four products with dated sources for ownership, pricing and licensing. Lookups are free without an account. Submitting a product or correction and checking its status require OAuth.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robertkeus/altworthy-mcp"
+  },
+  "homepage": "https://altworthy.com/agents",
+  "author": {
+    "name": "Scheduled B.V.",
+    "url": "https://altworthy.com",
+    "email": "hello@altworthy.com"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Knowledge Base"
+  ],
+  "tags": [
+    "software",
+    "alternatives",
+    "ownership",
+    "research"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://altworthy.com/mcp",
+      "transport": "streamablehttp"
+    }
+  },
+  "is_official": true
+}
