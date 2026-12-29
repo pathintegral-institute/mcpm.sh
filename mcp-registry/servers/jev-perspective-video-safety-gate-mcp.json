@@ -26,6 +26,13 @@
     "zero-key",
     "compliance"
   ],
+  "arguments": {
+    "APIFY_API_TOKEN": {
+      "description": "Apify API token from https://console.apify.com/settings/integrations (required only for the hosted http installation; omit for the zero-key npm installation).",
+      "required": false,
+      "example": "apify_api_xxxxxxxxxxxxxxxx"
+    }
+  },
   "installations": {
     "npm": {
       "type": "npm",
