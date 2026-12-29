@@ -32,7 +32,7 @@ You can install servers from this registry using:
 1. **[MCPM](https://github.com/pathintegral-institute/mcpm.sh)**: Our recommended tool
    ```bash
    # Install a server by name
-   mcpm add server-name
+   mcpm install server-name
    ```
 
 2. **Manual Configuration**: Add the server URL directly to your MCP client's configuration
