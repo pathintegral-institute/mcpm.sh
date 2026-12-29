@@ -1,0 +1,48 @@
+{
+  "name": "voice-infra",
+  "display_name": "Voice Infra",
+  "description": "Build and test AI phone agents in 10 Indian languages, run outbound calling campaigns and read the transcripts. Hosted server with OAuth sign-in.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/infinite-inference/voice-infra-mcp"
+  },
+  "homepage": "https://docs.miraiminds.co/connect-claude-chatgpt",
+  "author": {
+    "name": "mirai minds",
+    "url": "https://voice.miraiminds.co"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Messaging",
+    "Professional Apps"
+  ],
+  "tags": [
+    "voice-ai",
+    "phone-calls",
+    "campaigns",
+    "india",
+    "remote-mcp",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://console.voice.miraiminds.co/mcp",
+      "transport": "streamablehttp",
+      "description": "Hosted server with OAuth sign-in and no API key. Add this URL directly in an app that handles OAuth itself, such as Claude, Cursor, VS Code or Codex. `mcpm run` and MCPM's Claude Desktop proxy do not start the sign-in, so they cannot connect yet."
+    }
+  },
+  "examples": [
+    {
+      "title": "Build and test an agent",
+      "description": "Write a Hindi phone agent and test it by text.",
+      "prompt": "Build an agent that confirms site visits in Hindi, then test it on someone who is busy."
+    },
+    {
+      "title": "Plan a campaign",
+      "description": "See the cost and finish time before anyone is called.",
+      "prompt": "Plan a campaign for 200 people tomorrow from 10 to 1. Show me the cost first."
+    }
+  ],
+  "is_official": true
+}
