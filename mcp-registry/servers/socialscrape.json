@@ -1,0 +1,58 @@
+{
+  "name": "socialscrape",
+  "display_name": "SocialScrape",
+  "description": "Social media data for agents: profiles, posts, comments, search results, ad libraries and transcripts from 29 platforms (TikTok, Instagram, YouTube, X, Reddit, LinkedIn and more) in one JSON format",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SocialScraper/socialscrape-mcp"
+  },
+  "homepage": "https://socialscrape.dev",
+  "author": {
+    "name": "SocialScraper"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services"
+  ],
+  "tags": [
+    "social-media",
+    "tiktok",
+    "instagram",
+    "youtube",
+    "reddit",
+    "comments",
+    "ads"
+  ],
+  "examples": [
+    {
+      "title": "Read the comments on a post",
+      "description": "Summarise what people say under a video or post",
+      "prompt": "Get the comments on this TikTok video and list the three most common complaints: <video link>"
+    },
+    {
+      "title": "Look at a creator",
+      "description": "Profile and recent posts in one go",
+      "prompt": "Get the YouTube profile @nasa and its latest videos, and tell me which one got the most views"
+    }
+  ],
+  "installations": {
+    "uvx": {
+      "type": "uvx",
+      "command": "uvx",
+      "args": [
+        "socialscrape-mcp"
+      ],
+      "env": {
+        "SOCIALSCRAPE_API_KEY": "${SOCIALSCRAPE_API_KEY}"
+      }
+    }
+  },
+  "arguments": {
+    "SOCIALSCRAPE_API_KEY": {
+      "description": "Your SocialScrape API key from https://socialscrape.dev/app (100 free credits at sign-up, then paid)",
+      "required": true,
+      "example": "ss_live_..."
+    }
+  },
+  "is_official": true
+}
