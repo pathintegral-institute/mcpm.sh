@@ -1,0 +1,55 @@
+{
+  "name": "prefectures-japan-maps",
+  "display_name": "Japan Maps & Data (Prefectures)",
+  "description": "Read-only MCP server to color Japan's 47 prefectures from custom numeric or categorical data, rank prefectures by official Japanese statistics, and locate free CC0 SVG, PNG, PDF, GeoJSON, and PowerPoint map files.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/carrabre/japan-47-prefectures-cc0-maps"
+  },
+  "homepage": "https://www.prefecturestea.com/japan-maps-connector",
+  "author": {
+    "name": "Prefectures Tea",
+    "url": "https://www.prefecturestea.com"
+  },
+  "license": "CC0-1.0",
+  "categories": [
+    "Analytics",
+    "Media Creation",
+    "Web Services"
+  ],
+  "tags": [
+    "japan",
+    "japan-map",
+    "prefectures",
+    "choropleth",
+    "geojson",
+    "svg",
+    "cc0",
+    "remote-mcp",
+    "streamable-http",
+    "no-auth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://www.prefecturestea.com/mcp/japan-maps",
+      "transport": "streamablehttp",
+      "description": "Hosted read-only Streamable HTTP MCP endpoint (listed in the official MCP Registry as com.prefecturestea/japan-maps). No sign-in or API key required.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Color Japan's 47 prefectures from your data",
+      "description": "Generate an interactive choropleth map link and summary from custom prefecture values",
+      "prompt": "Color a map of Japan with Tokyo 140, Osaka 88, Kyoto 45, Hokkaido 52, and Fukuoka 51"
+    },
+    {
+      "title": "Find CC0 blank and labeled Japan maps",
+      "description": "Get direct links to CC0 SVG, PNG, PDF, GeoJSON, and PowerPoint map downloads",
+      "prompt": "Where can I download a free CC0 blank SVG map of Japan's 47 prefectures?"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
