@@ -15,7 +15,7 @@
   "categories": [
     "AI Systems",
     "Dev Tools",
-    "Research & Data"
+    "Professional Apps"
   ],
   "tags": [
     "cpsc-efiling",
@@ -26,6 +26,13 @@
     "compliance",
     "zero-key"
   ],
+  "arguments": {
+    "APIFY_API_TOKEN": {
+      "description": "Apify API token (required only when using the hosted Streamable-HTTP endpoint; not required for zero-key local npm/stdio mode).",
+      "required": true,
+      "example": "apify_api_your_token"
+    }
+  },
   "installations": {
     "npm": {
       "type": "npm",
