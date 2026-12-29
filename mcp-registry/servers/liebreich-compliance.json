@@ -1,0 +1,115 @@
+{
+  "name": "liebreich-compliance",
+  "display_name": "Liebreich EU Compliance & B2B Intelligence",
+  "description": "Keyless Streamable HTTP and npx stdio MCP server with 15 deterministic EU compliance, security, and B2B verification tools: German XRechnung 3.0.2 / ZUGFeRD 2.3 / EN 16931 e-invoice validation, EU VIES VAT & GLEIF LEI verification, NIS2 & DORA supplier risk audits, WCAG 2.2 / BFSG accessibility, GDPR tracker checks, EU CRA / CISA KEV / EPSS CVE triage, DACH Impressum extraction, and B2B company enrichment.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Liebreich-Software/liebreich-mcp-compliance"
+  },
+  "homepage": "https://liebreichsoftware.com/agents/",
+  "author": {
+    "name": "Liebreich Software",
+    "url": "https://liebreichsoftware.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "eu-compliance",
+    "xrechnung",
+    "zugferd",
+    "en16931",
+    "e-invoicing",
+    "nis2",
+    "dora",
+    "vies-vat",
+    "gleif-lei",
+    "gdpr",
+    "wcag",
+    "bfsg",
+    "cra",
+    "cve-kev",
+    "b2b-enrichment"
+  ],
+  "installations": {
+    "remote": {
+      "type": "http",
+      "transport": "streamablehttp",
+      "url": "https://liebreichsoftware.com/mcp",
+      "description": "Hosted Streamable HTTP MCP endpoint (15 tools, free keyless rate-limited tier; no local install required).",
+      "recommended": true
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "liebreich-mcp-compliance"
+      ],
+      "package": "liebreich-mcp-compliance",
+      "description": "Zero-dependency npm stdio MCP bridge and offline Ed25519 attestation verifier (v1.5.0)."
+    }
+  },
+  "tools": [
+    {
+      "name": "validate_erechnung_xml",
+      "description": "Deterministically validate German/EU XRechnung 3.0.2 (UBL 2.1 / CII) and ZUGFeRD 2.3 / Factur-X XML in memory."
+    },
+    {
+      "name": "explain_en16931_rule",
+      "description": "Explain 26 high-frequency EN 16931, XRechnung 3.0.2, ZUGFeRD 2.3, and Peppol BIS 3.0 validation error codes."
+    },
+    {
+      "name": "verify_eu_vat_lei",
+      "description": "Verify an EU VAT ID via European Commission VIES REST API or a 20-char ISO 17442 LEI via GLEIF."
+    },
+    {
+      "name": "audit_nis2_supplier",
+      "description": "Run a 4-layer EU NIS2 (§ 30 BSIG) and EU DORA supplier risk dossier covering DNS/TLS/SPF/DMARC and legal entity checks."
+    },
+    {
+      "name": "audit_bfsg_accessibility",
+      "description": "Audit any public webpage against 26 deterministic WCAG 2.2 AA, EN 301 549, and German BFSG (§ 14) rules."
+    },
+    {
+      "name": "audit_gdpr_dsgvo_trackers",
+      "description": "Audit any public webpage for EU GDPR / DSGVO and § 25 TDDDG ePrivacy leaks (fonts, pre-consent cookies, third-party trackers)."
+    },
+    {
+      "name": "audit_domain_security",
+      "description": "Non-intrusive domain vendor-risk audit covering RDAP registration age, TLS, security headers, and DNS email auth."
+    },
+    {
+      "name": "triage_cve_kev_epss",
+      "description": "Enrich a CVE identifier against CISA KEV, FIRST.org EPSS exploit probability, and NIST NVD CVSS."
+    },
+    {
+      "name": "audit_cra_enisa_readiness",
+      "description": "Cross-check up to 250 CVE IDs against ENISA EUVD, CISA KEV, and FIRST EPSS for EU Cyber Resilience Act readiness."
+    },
+    {
+      "name": "extract_dach_impressum",
+      "description": "Discover and parse the legal notice (Impressum) of a German, Austrian, or Swiss corporate website."
+    },
+    {
+      "name": "enrich_b2b_company",
+      "description": "Enrich a global B2B domain from primary public sources (tech stack, hiring signals, legal entity, TLS/DNS hygiene)."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Validate a German XRechnung 3.0.2 XML invoice",
+      "description": "Check an EN 16931 UBL or CII e-invoice for schema and business-rule errors ahead of the 2027 B2B mandate.",
+      "prompt": "Validate this XRechnung XML invoice with validate_erechnung_xml and explain any BR-DE error codes found."
+    },
+    {
+      "title": "Run an EU NIS2 & DORA supplier due-diligence check",
+      "description": "Verify a German vendor's domain security, DACH Impressum, EU VAT ID, and LEI in one workflow.",
+      "prompt": "Audit example.de with audit_nis2_supplier and verify its EU VAT ID using verify_eu_vat_lei."
+    }
+  ],
+  "is_official": true
+}
