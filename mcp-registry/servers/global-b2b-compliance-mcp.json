@@ -1,0 +1,82 @@
+{
+  "name": "global-b2b-compliance-mcp",
+  "display_name": "Global B2B Compliance MCP",
+  "description": "Zero-key B2B compliance MCP server for EU/XI VIES VAT validation, Brazil BCB PTAX FX rates, and US Federal Register tariff/customs notices. Paired with n8n Official Workflow Template #26394.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ldc861117/global-b2b-compliance-mcp"
+  },
+  "homepage": "https://n8n.io/workflows/26394-validate-vat-fx-rates-and-tariffs-with-eu-vies-brazil-bcb-and-us-fed-register/",
+  "author": {
+    "name": "ldc861117",
+    "url": "https://github.com/ldc861117"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Web Services",
+    "Dev Tools"
+  ],
+  "tags": [
+    "vat",
+    "vies",
+    "brazil-bcb",
+    "ptax",
+    "fx-rates",
+    "tariffs",
+    "customs",
+    "compliance",
+    "n8n",
+    "zero-key"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:ldc861117/global-b2b-compliance-mcp"
+      ],
+      "description": "Zero-key local stdio MCP server via npx (queries official EU VIES, Brazil BCB PTAX, and US Federal Register APIs directly).",
+      "recommended": true
+    },
+    "http": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=D38qmpKHwbjgfkySR",
+      "transport": "streamablehttp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_API_TOKEN}"
+      },
+      "description": "Hosted Streamable-HTTP MCP endpoint on Apify."
+    }
+  },
+  "tools": [
+    {
+      "name": "get_brazil_bcb_ptax",
+      "description": "Fetch official Banco Central do Brasil PTAX FX bulletins."
+    },
+    {
+      "name": "validate_eu_vies_vat",
+      "description": "Synchronous European Commission VIES EU/XI VAT number validation."
+    },
+    {
+      "name": "search_us_federal_register",
+      "description": "Search official US Federal Register tariff and customs notices."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Validate an EU VAT number",
+      "description": "Verify a European VAT registration against the official VIES service.",
+      "prompt": "Validate EU VAT number DE123456789 using validate_eu_vies_vat."
+    },
+    {
+      "title": "Check Brazil BCB PTAX FX rates",
+      "description": "Retrieve official PTAX exchange rate bulletins from Banco Central do Brasil.",
+      "prompt": "Get the latest USD/BRL PTAX bulletin via get_brazil_bcb_ptax."
+    }
+  ],
+  "is_official": false,
+  "is_archived": false,
+  "docker_url": ""
+}
