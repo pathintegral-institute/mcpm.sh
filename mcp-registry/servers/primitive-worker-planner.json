@@ -1,0 +1,52 @@
+{
+  "name": "primitive-worker-planner",
+  "display_name": "Background Worker Planner",
+  "description": "Choose where to run your first background job and compare queue delays for different worker counts. Plans locally without starting jobs. First use downloads First Worker 0.66.0 via npx. Requires Node 24.24+ on 24.x or 26.15.1+ on 26.x and npm 11.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/primitivesystemsdev/examples"
+  },
+  "homepage": "https://github.com/primitivesystemsdev/examples/tree/main/examples/worker-planner",
+  "author": {
+    "name": "Primitive Systems"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools"
+  ],
+  "tags": [
+    "job queue",
+    "capacity planning",
+    "CSV export"
+  ],
+  "tools": [
+    {
+      "name": "choose_worker_placement",
+      "description": "Choose where a calculation can run given request limits, existing infrastructure and storage."
+    },
+    {
+      "name": "compare_worker_counts",
+      "description": "Replay arrival and run times to estimate queue waits and missed deadlines."
+    }
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "--workspaces=false",
+        "--ignore-scripts",
+        "--yes",
+        "@primitivesystemsdev/first-worker@0.66.0",
+        "--mcp"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "title": "Two exports due in two minutes",
+      "description": "Use synthetic timings only. Your client may send tool inputs and replies to a model.",
+      "prompt": "Use compare_worker_counts for two CSV exports that arrive together at 0 ms and take 90 seconds each. Compare one and two workers with a two-minute deadline. What changes if the deadline is one minute?"
+    }
+  ]
+}
