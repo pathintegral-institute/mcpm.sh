@@ -1,0 +1,71 @@
+{
+  "name": "mint",
+  "display_name": "Mint",
+  "description": "Official Mint MCP server. The default zero-auth endpoint (https://mcp.mint.gg/mcp/library) is read-only and searches 700+ free CC0 3D models with direct GLB links. The authenticated OAuth 2.1 endpoint (https://mcp.mint.gg/mcp) adds paid Credits-based 3D model, image, video, and audio generation and account asset tools.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mintdotgg/mint-agent-skills"
+  },
+  "homepage": "https://docs.mint.gg/integrations/mcp",
+  "author": {
+    "name": "Mint",
+    "email": "ac@mint.gg",
+    "url": "https://mint.gg"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation"
+  ],
+  "tags": [
+    "3d",
+    "3d-models",
+    "glb",
+    "cc0",
+    "media-generation",
+    "remote-mcp",
+    "streamable-http",
+    "oauth"
+  ],
+  "installations": {
+    "library": {
+      "type": "http",
+      "url": "https://mcp.mint.gg/mcp/library",
+      "transport": "streamablehttp",
+      "description": "Recommended default (works with proxy-based and stdio clients): read-only hosted Streamable HTTP endpoint for searching 700+ free CC0 3D models with direct GLB links. No account or API key required.",
+      "recommended": true
+    },
+    "mcp-remote": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.mint.gg/mcp"
+      ],
+      "package": "mcp-remote",
+      "description": "Full Mint MCP server (3D/image/video/audio generation, paid Credits) via mcp-remote stdio bridge with browser OAuth 2.1 (PKCE + DCR) for stdio clients such as Claude Desktop.",
+      "recommended": false
+    },
+    "http": {
+      "type": "http",
+      "url": "https://mcp.mint.gg/mcp",
+      "transport": "streamablehttp",
+      "description": "Full Mint MCP server for native OAuth 2.1 (PKCE + DCR) Streamable HTTP clients. Sign in with a Mint account; generating new assets uses paid Credits.",
+      "recommended": false
+    }
+  },
+  "examples": [
+    {
+      "title": "Search free CC0 3D models",
+      "description": "Find free CC0 3D assets with direct GLB download links (works on both the default library endpoint and the full endpoint)",
+      "prompt": "Search Mint for a low-poly pine tree 3D model and return the GLB link"
+    },
+    {
+      "title": "Inspect a free 3D model's details",
+      "description": "Look up license, triangle count, preview image, and direct GLB URL for a catalog model (read-only, no account needed)",
+      "prompt": "Find a realistic street lamp 3D model in Mint and show its triangle count, license, and GLB download URL"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
