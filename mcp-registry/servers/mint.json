@@ -1,7 +1,7 @@
 {
   "name": "mint",
   "display_name": "Mint",
-  "description": "Official Mint MCP server for searching 700+ free CC0 3D models and generating, editing, and exporting 3D models, images, video, and audio. Hosted at https://mcp.mint.gg/mcp with OAuth 2.1 (PKCE + DCR); a read-only zero-auth free 3D library endpoint is also available at https://mcp.mint.gg/mcp/library. Searching free models is free; generating new assets uses paid Mint Credits.",
+  "description": "Official Mint MCP server. The default zero-auth endpoint (https://mcp.mint.gg/mcp/library) is read-only and searches 700+ free CC0 3D models with direct GLB links. The authenticated OAuth 2.1 endpoint (https://mcp.mint.gg/mcp) adds paid Credits-based 3D model, image, video, and audio generation and account asset tools.",
   "repository": {
     "type": "git",
     "url": "https://github.com/mintdotgg/mint-agent-skills"
@@ -27,30 +27,43 @@
     "oauth"
   ],
   "installations": {
-    "http": {
-      "type": "http",
-      "url": "https://mcp.mint.gg/mcp",
-      "transport": "streamablehttp",
-      "description": "Hosted Streamable HTTP MCP server with OAuth 2.1 (PKCE + DCR). Sign in with a Mint account; no API key required. Generating new assets uses paid Credits.",
-      "recommended": true
-    },
     "library": {
       "type": "http",
       "url": "https://mcp.mint.gg/mcp/library",
       "transport": "streamablehttp",
-      "description": "Read-only hosted Streamable HTTP endpoint for searching 700+ free CC0 3D models. No account or API key required."
+      "description": "Recommended default (works with proxy-based and stdio clients): read-only hosted Streamable HTTP endpoint for searching 700+ free CC0 3D models with direct GLB links. No account or API key required.",
+      "recommended": true
+    },
+    "mcp-remote": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.mint.gg/mcp"
+      ],
+      "package": "mcp-remote",
+      "description": "Full Mint MCP server (3D/image/video/audio generation, paid Credits) via mcp-remote stdio bridge with browser OAuth 2.1 (PKCE + DCR) for stdio clients such as Claude Desktop.",
+      "recommended": false
+    },
+    "http": {
+      "type": "http",
+      "url": "https://mcp.mint.gg/mcp",
+      "transport": "streamablehttp",
+      "description": "Full Mint MCP server for native OAuth 2.1 (PKCE + DCR) Streamable HTTP clients. Sign in with a Mint account; generating new assets uses paid Credits.",
+      "recommended": false
     }
   },
   "examples": [
     {
       "title": "Search free CC0 3D models",
-      "description": "Find free CC0 3D assets with direct GLB download links",
+      "description": "Find free CC0 3D assets with direct GLB download links (works on both the default library endpoint and the full endpoint)",
       "prompt": "Search Mint for a low-poly pine tree 3D model and return the GLB link"
     },
     {
-      "title": "Generate a 3D model",
-      "description": "Generate a custom 3D model using your signed-in Mint account",
-      "prompt": "Generate a stylized wooden treasure chest 3D model in Mint"
+      "title": "Inspect a free 3D model's details",
+      "description": "Look up license, triangle count, preview image, and direct GLB URL for a catalog model (read-only, no account needed)",
+      "prompt": "Find a realistic street lamp 3D model in Mint and show its triangle count, license, and GLB download URL"
     }
   ],
   "is_official": true,
