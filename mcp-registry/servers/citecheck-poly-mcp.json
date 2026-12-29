@@ -1,0 +1,39 @@
+{
+  "name": "citecheck-poly-mcp",
+  "display_name": "CiteCheck Poly MCP",
+  "description": "Zero-dependency remote and stdio MCP server with 6 tools for deterministic academic DOI/citation verification (Crossref + OpenAlex), Hong Kong SAR government tenders (DATA.GOV.HK), read-only Polymarket spread analytics, and x402 v2 Base USDC web extraction & DNS/TLS recon.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chuktaiwai/citecheck-poly-mcp"
+  },
+  "homepage": "https://chuktaiwai.com/citecheck/",
+  "author": {
+    "name": "chuktaiwai",
+    "url": "https://chuktaiwai.com"
+  },
+  "license": "MIT",
+  "categories": ["Web Services", "Knowledge Base", "Analytics"],
+  "tags": ["academic", "doi", "citations", "hong-kong", "tenders", "polymarket", "x402", "remote"],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://vps.chuktaiwai.com/mcp",
+      "transport": "streamablehttp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP MCP endpoint (v1.2.2). No API key required for core tools."
+    }
+  },
+  "examples": [
+    {
+      "title": "Verify academic DOI",
+      "description": "Check an academic DOI against Crossref and OpenAlex metadata",
+      "prompt": "Verify DOI 10.1038/nature12373 and return canonical title, authors, journal, and year."
+    },
+    {
+      "title": "Query Hong Kong government tenders",
+      "description": "Search live DATA.GOV.HK and HKSAR tender notices",
+      "prompt": "Find recent Hong Kong government IT and software tender notices."
+    }
+  ],
+  "is_official": true
+}
