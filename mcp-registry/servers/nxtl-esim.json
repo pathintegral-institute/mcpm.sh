@@ -1,0 +1,75 @@
+{
+  "name": "nxtl-esim",
+  "display_name": "NXTL eSIM",
+  "description": "Official remote Streamable HTTP MCP server for NXTL eSIM: look up travel mobile data rates and partner networks across 180+ countries, estimate trip data budgets, check phone eSIM compatibility, and inspect connected NXTL balance and usage via OAuth 2.1.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nxtlsim/nxtl-esim-mcp"
+  },
+  "homepage": "https://nxtlsim.com/mcp/",
+  "author": {
+    "name": "NXTL eSIM",
+    "url": "https://nxtlsim.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Productivity"
+  ],
+  "tags": [
+    "esim",
+    "travel",
+    "roaming",
+    "mobile-data",
+    "connectivity",
+    "oauth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://nxtlsim.com/wp-json/nxtl-ai/v1/mcp",
+      "transport": "streamablehttp",
+      "description": "Connect directly to the hosted NXTL eSIM Streamable HTTP MCP server. Public tools work without sign-in; account tools use OAuth 2.1 dynamic client registration.",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "nxtl_destination_rates",
+      "description": "Look up NXTL per-GB mobile data rates and partner networks for a destination"
+    },
+    {
+      "name": "nxtl_trip_data_estimate",
+      "description": "Estimate how much mobile data a trip needs and what it would cost"
+    },
+    {
+      "name": "nxtl_device_check",
+      "description": "Check whether a phone, tablet, laptop or hotspot supports eSIM"
+    },
+    {
+      "name": "nxtl_knowledge",
+      "description": "Answer setup and roaming questions from NXTL help documentation"
+    },
+    {
+      "name": "nxtl_account_summary",
+      "description": "Read connected NXTL account balance and benefits (OAuth 2.1 read-only)"
+    },
+    {
+      "name": "nxtl_usage_history",
+      "description": "Read mobile data used per day, country and network (OAuth 2.1 read-only)"
+    }
+  ],
+  "examples": [
+    {
+      "title": "Trip data & cost estimate",
+      "description": "Estimate mobile data needed and cost for an upcoming trip without signing in",
+      "prompt": "I am spending 10 days in Japan. How much mobile data will I need and what would it cost with NXTL?"
+    },
+    {
+      "title": "Device eSIM check",
+      "description": "Check whether a specific phone model supports eSIM",
+      "prompt": "Does a Pixel 8 support eSIM, and are there any regional exceptions?"
+    }
+  ],
+  "is_official": true
+}
