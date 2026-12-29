@@ -1,0 +1,123 @@
+{
+  "name": "dataroute",
+  "display_name": "DataRoute",
+  "description": "Read public webpages as Markdown, capture screenshots, check domain signals and explore search suggestions or public social posts. The default hosted endpoint offers 15 data tools and a balance check. Discovery is free. Data calls use prepaid USD credits.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dataroute-dev/dataroute-mcp"
+  },
+  "homepage": "https://dataroute.dev/mcp-docs",
+  "author": {
+    "name": "DataRoute",
+    "url": "https://dataroute.dev"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "web-extraction",
+    "markdown",
+    "search",
+    "public-data",
+    "domain-intelligence"
+  ],
+  "arguments": {
+    "DATAROUTE_API_KEY": {
+      "required": true,
+      "description": "DataRoute API key for tool calls. See https://dataroute.dev/mcp-docs for setup and route prices."
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://dataroute.dev/mcp",
+      "transport": "streamablehttp",
+      "recommended": true,
+      "headers": {
+        "Authorization": "Bearer ${DATAROUTE_API_KEY}"
+      },
+      "description": "Hosted Streamable HTTP endpoint with the default set of 16 tools."
+    }
+  },
+  "tools": [
+    {
+      "name": "social_x_tweet",
+      "description": "Fetch a single public X (Twitter) post by numeric tweet ID with normalized author metadata, engagement metrics, media, and quote references."
+    },
+    {
+      "name": "social_x_user",
+      "description": "Resolve a public X account handle into canonical numeric ID, display name, bio, verified status, and follower counts."
+    },
+    {
+      "name": "social_x_timeline",
+      "description": "Read recent public posts from an X user timeline with optional reply inclusion and cursor pagination."
+    },
+    {
+      "name": "social_x_following",
+      "description": "Inspect a bounded slice of public accounts followed by a given X handle."
+    },
+    {
+      "name": "social_x_search",
+      "description": "Search public X posts using query operators, sort mode (latest or top), and bounded cursor pagination."
+    },
+    {
+      "name": "social_reddit_posts",
+      "description": "Fetch public Reddit posts by subreddit (hot, new, top, rising) or keyword query with normalized scores, comment counts, permalinks, and pagination cursor."
+    },
+    {
+      "name": "social_reddit_thread",
+      "description": "Fetch a public Reddit discussion thread by post ID including the original post body and bounded nested comment tree."
+    },
+    {
+      "name": "social_youtube_video",
+      "description": "Fetch public YouTube video metadata, channel attribution, duration, view count, chapters, and optional timestamped transcript segments."
+    },
+    {
+      "name": "social_youtube_channel",
+      "description": "Resolve a public YouTube channel handle or UC ID and return recent public videos, shorts, or streams with cursor pagination."
+    },
+    {
+      "name": "site_profile",
+      "description": "Inspect public domain DNS records, TLS certificate validity, RDAP registration details, nameservers, hosting ASN, and public site metadata."
+    },
+    {
+      "name": "site_ranks",
+      "description": "Query public domain authority ranks including Tranco global rank, Majestic Million link rank, TLD rank, and referring IP/subnet counts."
+    },
+    {
+      "name": "web_to_markdown",
+      "description": "Extract clean, boilerplate-free Markdown, final URL, HTTP status, and content hash from a public web page."
+    },
+    {
+      "name": "web_screenshot",
+      "description": "Capture a deterministic desktop or mobile viewport screenshot of a public page with SHA-256 hash and authenticated artifact URL."
+    },
+    {
+      "name": "web_site_dossier",
+      "description": "Assemble a 4-page verified snapshot of a public site (home, pricing, docs, about) with summary Markdown and evidence hashes."
+    },
+    {
+      "name": "search_suggest",
+      "description": "Expand a seed query into live search autocomplete suggestions scoped by country (gl) and language (hl)."
+    },
+    {
+      "name": "account_balance",
+      "description": "Check authenticated DataRoute workspace slug, active API key prefix, and remaining prepaid USD credit balance ($0.00 charge)."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check the connection",
+      "description": "Verify access with a zero-cost call.",
+      "prompt": "Call account_balance once and report only the available USD balance."
+    },
+    {
+      "title": "Read a page as Markdown",
+      "description": "Extract one public page with a single billable call.",
+      "prompt": "Use web_to_markdown once for https://example.com/ and return the title and final URL."
+    }
+  ],
+  "is_official": true
+}
