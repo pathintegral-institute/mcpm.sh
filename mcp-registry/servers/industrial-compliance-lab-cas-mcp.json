@@ -1,0 +1,82 @@
+{
+  "name": "industrial-compliance-lab-cas-mcp",
+  "display_name": "Industrial Compliance Lab & CAS MCP",
+  "description": "CPSC eFiling accredited laboratory scope checker and multi-region CAS Registry Number compliance lookup (EU REACH SVHC, CA Prop 65, US EPA TSCA 6(h) PBT) with zero-key local stdio mode.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ldc861117/industrial-compliance-lab-cas-mcp"
+  },
+  "homepage": "https://glama.ai/mcp/servers/ldc861117/industrial-compliance-lab-cas-mcp",
+  "author": {
+    "name": "ldc861117",
+    "url": "https://github.com/ldc861117"
+  },
+  "license": "MIT",
+  "categories": [
+    "AI Systems",
+    "Dev Tools",
+    "Professional Apps"
+  ],
+  "tags": [
+    "cpsc-efiling",
+    "cas-registry",
+    "reach-svhc",
+    "prop-65",
+    "tsca",
+    "compliance",
+    "zero-key"
+  ],
+  "arguments": {
+    "APIFY_API_TOKEN": {
+      "description": "Apify API token (required only when using the hosted Streamable-HTTP endpoint; not required for zero-key local npm/stdio mode).",
+      "required": true,
+      "example": "apify_api_your_token"
+    }
+  },
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:ldc861117/industrial-compliance-lab-cas-mcp"
+      ],
+      "description": "Zero-key CPSC eFiling lab scope & multi-region CAS compliance stdio MCP server via npx.",
+      "recommended": true
+    },
+    "http": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=6y6BITgggZjCfXxIc",
+      "transport": "streamablehttp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_API_TOKEN}"
+      },
+      "description": "Hosted Streamable-HTTP MCP endpoint on Apify."
+    }
+  },
+  "tools": [
+    {
+      "name": "check_cpsc_lab_scope",
+      "description": "Search CPSC-accepted laboratories and verify required CFR/ASTM accreditation scope codes."
+    },
+    {
+      "name": "lookup_cas_multireg",
+      "description": "Validate CAS Registry Number check digits and screen against EU REACH SVHC, CA Prop 65, and US EPA TSCA 6(h) PBT baselines."
+    }
+  ],
+  "examples": [
+    {
+      "title": "CPSC eFiling lab scope verification",
+      "description": "Check whether a testing lab holds active CPSC accreditation for required 16 CFR / ASTM scopes.",
+      "prompt": "Run check_cpsc_lab_scope for lab ID 1001 with required scope 16 CFR 1303."
+    },
+    {
+      "title": "Multi-region CAS compliance lookup",
+      "description": "Validate a CAS Registry Number and screen against REACH SVHC, Prop 65, and TSCA baselines.",
+      "prompt": "Run lookup_cas_multireg for CAS 117-81-7."
+    }
+  ],
+  "is_official": false,
+  "is_archived": false,
+  "docker_url": ""
+}
