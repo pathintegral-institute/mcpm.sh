@@ -1,0 +1,71 @@
+{
+  "name": "searchapi",
+  "display_name": "SearchApi",
+  "description": "Hosted MCP server for real-time search results from Google (Web, Maps, News, Shopping, Flights, Hotels, Scholar, Jobs), Bing, YouTube, Amazon and other engines, with one tool per engine or use case.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SearchApi/searchapi-mcp"
+  },
+  "homepage": "https://www.searchapi.io/integrations/mcp",
+  "author": {
+    "name": "SearchApi",
+    "url": "https://www.searchapi.io"
+  },
+  "license": "MIT",
+  "categories": ["Web Services", "Knowledge Base"],
+  "tags": ["search", "web", "google", "maps", "shopping", "news", "youtube"],
+  "arguments": {
+    "SEARCHAPI_MCP_TOKEN": {
+      "description": "MCP integration token from the SearchApi dashboard (see https://www.searchapi.io/integrations/mcp). This is not the SearchApi API key.",
+      "required": true,
+      "example": "YOUR_SEARCHAPI_MCP_TOKEN"
+    }
+  },
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://www.searchapi.io/mcp",
+      "transport": "streamablehttp",
+      "headers": {
+        "X-MCP-Token": "${SEARCHAPI_MCP_TOKEN}"
+      },
+      "description": "Hosted Streamable HTTP server, authenticated with an MCP integration token. Clients that support OAuth can connect to the same URL without the header.",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {"name": "google_search_light", "description": "Run a fast Google web search and return organic results, related searches, and pagination."},
+    {"name": "google_ai_mode", "description": "Get Google AI Mode answers with source citations and reference links."},
+    {"name": "google_news_light", "description": "Search Google News for recent articles."},
+    {"name": "google_maps_search", "description": "Search Google Maps for local businesses and places, with addresses, ratings, and hours."},
+    {"name": "google_shopping_search", "description": "Search Google Shopping for product listings with prices, sellers, and ratings."},
+    {"name": "google_flights_round_trip", "description": "Search round-trip Google Flights with airline, time, price, and booking details."},
+    {"name": "google_hotels", "description": "Search Google Hotels for prices, ratings, amenities, and availability."},
+    {"name": "google_scholar", "description": "Search Google Scholar for papers, with authors, citation counts, and PDF links."},
+    {"name": "google_jobs", "description": "Search Google Jobs for job postings with descriptions and apply links."},
+    {"name": "google_resolve", "description": "Turn Google redirect links from another tool's results into their destination URLs."},
+    {"name": "bing_search", "description": "Search the web with Bing and return organic results and related searches."},
+    {"name": "youtube_search", "description": "Search YouTube for videos."},
+    {"name": "youtube_transcript", "description": "Get the transcript of a YouTube video as text or timestamped segments."},
+    {"name": "amazon_search", "description": "Search Amazon for product listings with prices, ratings, and availability."}
+  ],
+  "examples": [
+    {
+      "title": "Search the web",
+      "description": "Find current pages on a topic with a Google web search.",
+      "prompt": "Search Google for the latest stable PostgreSQL release and link the source."
+    },
+    {
+      "title": "Compare local places",
+      "description": "Look up businesses on Google Maps and compare their ratings.",
+      "prompt": "Find five coffee shops near Pike Place Market in Seattle on Google Maps and compare their ratings."
+    },
+    {
+      "title": "Summarize a video",
+      "description": "Find a YouTube video and read its transcript.",
+      "prompt": "Find a YouTube talk about Rust error handling and summarize its transcript."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
