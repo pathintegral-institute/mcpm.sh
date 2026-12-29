@@ -12,15 +12,24 @@
     "url": "https://voice.miraiminds.co"
   },
   "license": "Proprietary",
-  "categories": ["Messaging", "Professional Apps"],
-  "tags": ["voice-ai", "phone-calls", "campaigns", "india", "remote-mcp", "oauth"],
+  "categories": [
+    "Messaging",
+    "Professional Apps"
+  ],
+  "tags": [
+    "voice-ai",
+    "phone-calls",
+    "campaigns",
+    "india",
+    "remote-mcp",
+    "oauth"
+  ],
   "installations": {
     "http": {
       "type": "http",
       "url": "https://console.voice.miraiminds.co/mcp",
       "transport": "streamablehttp",
-      "description": "Connect to the hosted server and sign in with your work email. No API key.",
-      "recommended": true
+      "description": "Hosted server with OAuth sign-in and no API key. Add this URL directly in an app that handles OAuth itself, such as Claude, Cursor, VS Code or Codex. `mcpm run` and MCPM's Claude Desktop proxy do not start the sign-in, so they cannot connect yet."
     }
   },
   "examples": [
