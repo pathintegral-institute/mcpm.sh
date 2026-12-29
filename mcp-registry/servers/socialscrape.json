@@ -50,8 +50,7 @@
   "arguments": {
     "SOCIALSCRAPE_API_KEY": {
       "description": "Your SocialScrape API key from https://socialscrape.dev/app (100 free credits at sign-up, then paid)",
-      "required": true,
-      "example": "ss_live_..."
+      "required": true
     }
   },
   "is_official": true
