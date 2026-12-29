@@ -1,0 +1,62 @@
+{
+  "name": "prefectures-tea",
+  "display_name": "Prefectures Tea & Caffeine",
+  "description": "Read-only Japanese tea brewing plans, caffeine bedtime half-life cutoffs, cafe drink caffeine lookup, Japanese tea kanji label decoder, and matcha ratio calculator. No API key or account required.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/carrabre/prefectures-tea-mcp"
+  },
+  "homepage": "https://www.prefecturestea.com/agents",
+  "author": {
+    "name": "Prefectures Tea",
+    "url": "https://www.prefecturestea.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Knowledge Base",
+    "Web Services"
+  ],
+  "tags": [
+    "japanese-tea",
+    "matcha",
+    "caffeine",
+    "brewing",
+    "japan",
+    "remote-mcp",
+    "streamable-http",
+    "no-auth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://www.prefecturestea.com/mcp",
+      "transport": "streamablehttp",
+      "description": "Hosted read-only Streamable HTTP MCP endpoint (listed in the official MCP Registry as com.prefecturestea/prefectures-tea). No sign-in or API key required.",
+      "recommended": true
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:carrabre/prefectures-tea-mcp"
+      ],
+      "description": "Local stdio MCP server & CLI for Japanese tea brewing, caffeine half-life calculations, kanji label decoding, and MAFF tea production data.",
+      "recommended": false
+    }
+  },
+  "examples": [
+    {
+      "title": "Plan a Japanese tea steep",
+      "description": "Get exact leaf weight, water temperature, and 1st–3rd infusion times with a link to an interactive timer",
+      "prompt": "Give me a brewing plan for 200 ml of gyokuro"
+    },
+    {
+      "title": "Calculate caffeine left at bedtime",
+      "description": "Estimate remaining caffeine at sleep time from coffee, matcha, or green tea servings",
+      "prompt": "If I drink a grande matcha latte at 2 PM, how much caffeine is left at 10:30 PM?"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}

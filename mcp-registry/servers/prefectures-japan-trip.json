@@ -1,0 +1,53 @@
+{
+  "name": "prefectures-japan-trip",
+  "display_name": "Japan Trip Check (Prefectures)",
+  "description": "23 read-only Japan 2027 travel planning tools backed by official Japanese government and operator data: JMA weather, cherry blossom odds, JR Pass vs Shinkansen fares, 2027 hotel taxes, visas/JESTA, customs allowances, tax-free refunds, ATM fees, airport transfers, luggage rules, and attraction ticket drop windows.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/carrabre/japan-2027-holidays-and-sakura-open-data"
+  },
+  "homepage": "https://www.prefecturestea.com/japan-trip-connector",
+  "author": {
+    "name": "Prefectures Tea",
+    "url": "https://www.prefecturestea.com"
+  },
+  "license": "CC-BY-4.0",
+  "categories": [
+    "Knowledge Base",
+    "Web Services"
+  ],
+  "tags": [
+    "japan",
+    "japan-travel",
+    "jr-pass",
+    "shinkansen",
+    "cherry-blossom",
+    "customs",
+    "remote-mcp",
+    "streamable-http",
+    "no-auth"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://www.prefecturestea.com/mcp/japan-trip",
+      "transport": "streamablehttp",
+      "description": "Hosted read-only Streamable HTTP MCP endpoint (listed in the official MCP Registry as com.prefecturestea/japan-trip). No sign-in or API key required.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Compare Japan travel dates and cherry blossom odds",
+      "description": "Check 1991–2020 JMA weather, 20-year sakura odds, and 2027 holiday crowds",
+      "prompt": "We are in Kyoto from April 1 to April 8, 2027. What weather, sakura odds, and hotel taxes should we expect?"
+    },
+    {
+      "title": "Compare JR Pass vs point-to-point Shinkansen tickets",
+      "description": "Calculate 2027 national and regional JR pass breakeven across Japanese stations",
+      "prompt": "Is a 7-day JR Pass worth it for Tokyo to Kyoto to Hiroshima and back to Tokyo?"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
