@@ -29,6 +29,13 @@
     "n8n",
     "zero-key"
   ],
+  "arguments": {
+    "APIFY_API_TOKEN": {
+      "description": "Apify API token from https://console.apify.com/settings/integrations (required only for the hosted http installation; local npm installation is zero-key).",
+      "required": true,
+      "example": "apify_api_xxxxxxxxxxxxxxxx"
+    }
+  },
   "installations": {
     "npm": {
       "type": "npm",
