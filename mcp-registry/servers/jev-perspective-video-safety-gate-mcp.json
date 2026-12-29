@@ -1,0 +1,75 @@
+{
+  "name": "jev-perspective-video-safety-gate-mcp",
+  "display_name": "JEV Perspective & Video Safety Gate MCP",
+  "description": "Drop-in Google Perspective API shutdown (2026-12-31) migration & multimodal short-video safety gate MCP server with zero-key deterministic offline moderation and Perspective-compatible attributeScores.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ldc861117/jev-perspective-video-safety-gate-mcp"
+  },
+  "homepage": "https://glama.ai/mcp/servers/ldc861117/jev-perspective-video-safety-gate-mcp",
+  "author": {
+    "name": "ldc861117",
+    "url": "https://github.com/ldc861117"
+  },
+  "license": "MIT",
+  "categories": [
+    "AI Systems",
+    "Dev Tools",
+    "Media Creation"
+  ],
+  "tags": [
+    "ai-safety",
+    "guardrails",
+    "moderation",
+    "perspective-api",
+    "video-safety",
+    "zero-key",
+    "compliance"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:ldc861117/jev-perspective-video-safety-gate-mcp"
+      ],
+      "description": "Zero-key deterministic offline moderation stdio MCP server via npx.",
+      "recommended": true
+    },
+    "http": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=TUBVxrYgaqw6C8bE2",
+      "transport": "streamablehttp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_API_TOKEN}"
+      },
+      "description": "Hosted Streamable-HTTP MCP endpoint on Apify."
+    }
+  },
+  "tools": [
+    {
+      "name": "moderate_text_perspective_compat",
+      "description": "Drop-in Google Perspective API attributeScores replacement (TOXICITY, SEVERE_TOXICITY, IDENTITY_ATTACK, INSULT, PROFANITY, THREAT)."
+    },
+    {
+      "name": "gate_video_safety_batch",
+      "description": "Multimodal short-video and UGC safety gate for batch pre-flight compliance checks."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Perspective API compatible text moderation",
+      "description": "Score UGC text with Perspective-compatible toxicity attributes without external API keys.",
+      "prompt": "Run moderate_text_perspective_compat on this user comment before publishing."
+    },
+    {
+      "title": "Batch video UGC safety gate",
+      "description": "Screen short-video metadata and captions for policy compliance.",
+      "prompt": "Check this batch of short-video captions with gate_video_safety_batch."
+    }
+  ],
+  "is_official": false,
+  "is_archived": false,
+  "docker_url": ""
+}
