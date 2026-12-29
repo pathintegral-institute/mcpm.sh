@@ -1,0 +1,60 @@
+{
+  "name": "atlas-cloud",
+  "display_name": "Atlas Cloud",
+  "description": "Use one Atlas Cloud API key to generate images, videos, 3D assets and audio, and to chat with LLMs, through MCP tools that discover models, build parameters and run generation jobs.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AtlasCloudAI/mcp-server"
+  },
+  "homepage": "https://www.atlascloud.ai?utm_source=github&utm_medium=link&utm_campaign=mcpm.sh",
+  "author": {
+    "name": "Atlas Cloud",
+    "url": "https://www.atlascloud.ai?utm_source=github&utm_medium=link&utm_campaign=mcpm.sh"
+  },
+  "license": "MIT",
+  "categories": [
+    "Media Creation",
+    "AI Systems"
+  ],
+  "tags": [
+    "image-generation",
+    "video-generation",
+    "3d",
+    "llm",
+    "text-to-speech",
+    "remote-mcp"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "atlascloud-mcp"
+      ],
+      "env": {
+        "ATLASCLOUD_API_KEY": "${ATLASCLOUD_API_KEY}"
+      },
+      "recommended": true
+    }
+  },
+  "arguments": {
+    "ATLASCLOUD_API_KEY": {
+      "description": "Atlas Cloud API key (create one at https://www.atlascloud.ai/console/api-keys?utm_source=github&utm_medium=link&utm_campaign=mcpm.sh).",
+      "required": true,
+      "example": "your-api-key-here"
+    }
+  },
+  "examples": [
+    {
+      "title": "Generate an image",
+      "description": "Pick an image model and generate a picture",
+      "prompt": "Make a hero image for my blog post about sustainable architecture using an Atlas Cloud image model."
+    },
+    {
+      "title": "Turn a photo into a short video",
+      "description": "Image-to-video generation",
+      "prompt": "Turn this product photo into a 5-second video ad with an Atlas Cloud video model."
+    }
+  ]
+}
