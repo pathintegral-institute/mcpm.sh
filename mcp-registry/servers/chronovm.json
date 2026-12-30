@@ -13,8 +13,9 @@
   },
   "license": "MIT",
   "categories": [
-    "Developer Tools",
-    "Cloud Platforms"
+    "Dev Tools",
+    "System Tools",
+    "AI Systems"
   ],
   "tags": [
     "sandbox",
