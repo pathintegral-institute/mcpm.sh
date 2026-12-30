@@ -32,8 +32,17 @@
       "type": "http",
       "transport": "streamablehttp",
       "url": "https://chronovm.com/mcp",
-      "description": "Hosted Streamable HTTP MCP endpoint. Zero-auth playground & ROI tools work immediately; pass Bearer CHRONOVM_API_KEY (free $5 starter credit via GitHub OAuth) for live KVM microVMs and swarms.",
+      "headers": {
+        "Authorization": "Bearer ${CHRONOVM_API_KEY}"
+      },
+      "description": "Authenticated Streamable HTTP MCP endpoint for live KVM microVMs, 3-way parallel coding swarms, and Tier-0 Wasm isolates ($5 free starter credit via GitHub OAuth).",
       "recommended": true
+    },
+    "remote-playground": {
+      "type": "http",
+      "transport": "streamablehttp",
+      "url": "https://chronovm.com/mcp",
+      "description": "Zero-auth Streamable HTTP MCP endpoint for read-only playground traces (playground_swarm_merge, playground_wasm_erp) and cost calculator tools without an API key."
     }
   },
   "tools": [
@@ -81,5 +90,12 @@
       "description": "Fan out sibling KVM microVMs from one base snapshot and 3-way merge their workspace edits.",
       "prompt": "Fork two ChronoVM microVMs from a base snapshot, run tests and lint in parallel, and 3-way merge the changes."
     }
-  ]
+  ],
+  "arguments": {
+    "CHRONOVM_API_KEY": {
+      "description": "ChronoVM API key for authenticated KVM microVMs and parallel coding swarms (instant $5 free starter credit via 1-click GitHub OAuth at https://chronovm.com/edge/auth/github/start).",
+      "required": false,
+      "example": "cvm_live_example"
+    }
+  }
 }
