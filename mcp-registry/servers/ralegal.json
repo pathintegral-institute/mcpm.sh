@@ -1,0 +1,62 @@
+{
+  "name": "ralegal",
+  "display_name": "RA Legal: Turkish Citizenship by Investment",
+  "description": "Turkish citizenship by investment: cost calculator, route comparison, document checklist and timeline check, with programme rules and guides from an Istanbul law firm.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ralegal/ralegal-mcp-npm"
+  },
+  "homepage": "https://ralegal.com.tr/tools/ai-assistant",
+  "author": {
+    "name": "Ra Legal",
+    "url": "https://ralegal.com.tr"
+  },
+  "license": "Proprietary",
+  "categories": [
+    "Professional Apps",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "legal",
+    "citizenship",
+    "turkey",
+    "remote",
+    "streamable-http"
+  ],
+  "tools": [
+    { "name": "calculate_citizenship_cost", "description": "Turkish citizenship cost calculator" },
+    { "name": "compare_investment_routes", "description": "Compare Turkish citizenship routes" },
+    { "name": "generate_document_checklist", "description": "Turkish citizenship document checklist" },
+    { "name": "check_citizenship_timeline", "description": "Turkish citizenship timeline check" },
+    { "name": "calculate_investment_return", "description": "Turkish investment returns in US dollars" },
+    { "name": "get_citizenship_program_facts", "description": "Turkish citizenship programme rules" },
+    { "name": "search_citizenship_guides", "description": "Search Ra Legal citizenship guides" }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.ralegal.com.tr/mcp",
+      "transport": "streamablehttp",
+      "description": "Hosted Streamable HTTP endpoint. No sign-in and no API key.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Family cost of Turkish citizenship",
+      "description": "",
+      "prompt": "What does Turkish citizenship by investment cost for a family of four buying a USD 450,000 apartment?"
+    },
+    {
+      "title": "Documents and apostille for my nationality",
+      "description": "",
+      "prompt": "We have Pakistani passports and two children, 12 and 19. Which documents do we need for Turkish citizenship?"
+    },
+    {
+      "title": "Is my citizenship file late?",
+      "description": "",
+      "prompt": "Our Turkish citizenship file has waited 8 months for the decision. Is that normal?"
+    }
+  ],
+  "is_official": true
+}
