@@ -1,0 +1,84 @@
+{
+  "name": "chronovm",
+  "display_name": "ChronoVM",
+  "description": "Bare-metal Linux 6.12 KVM microVM and Tier-0 WebAssembly sandbox MCP server for parallel AI coding swarms: millisecond Merkle CoW state forking, host-side 3-way workspace merges (~50 ms), live zero-reboot CPU/RAM scaling, and $0/hr idle freeze. Zero-auth playground and cost-calculator tools; $5 free starter credit via GitHub OAuth for authenticated microVMs.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/apenugon/chronovm"
+  },
+  "homepage": "https://chronovm.com/docs/mcp",
+  "author": {
+    "name": "ChronoVM",
+    "url": "https://chronovm.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Developer Tools",
+    "Cloud Platforms"
+  ],
+  "tags": [
+    "sandbox",
+    "microvm",
+    "kvm",
+    "wasm",
+    "agent-swarms",
+    "code-execution",
+    "remote",
+    "streamable-http"
+  ],
+  "installations": {
+    "remote": {
+      "type": "http",
+      "transport": "streamablehttp",
+      "url": "https://chronovm.com/mcp",
+      "description": "Hosted Streamable HTTP MCP endpoint. Zero-auth playground & ROI tools work immediately; pass Bearer CHRONOVM_API_KEY (free $5 starter credit via GitHub OAuth) for live KVM microVMs and swarms.",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "playground_swarm_merge",
+      "description": "Run a live zero-auth 3-way Merkle swarm merge trace directly on the ChronoVM edge and return a SHA-256 execution receipt."
+    },
+    {
+      "name": "playground_wasm_erp",
+      "description": "Execute a zero-auth deterministic Tier-0 ChronoWasm capability isolate (<0.5 ms) with fuel metering."
+    },
+    {
+      "name": "agent_swarm_cost_calculator",
+      "description": "Compare monthly active-CPU vs $0/hr idle-freeze swarm economics across sandbox providers."
+    },
+    {
+      "name": "get_pricing_and_pro_upgrade",
+      "description": "Inspect Free Starter ($5 credit), Builder ($29/mo), and Pro ($149/mo) tiers and upgrade links."
+    },
+    {
+      "name": "vm_fork",
+      "description": "Fork a live Linux 6.12 KVM microVM snapshot in milliseconds via content-addressed Merkle CoW."
+    },
+    {
+      "name": "vm_exec",
+      "description": "Execute shell commands inside an isolated KVM microVM with idempotency keys."
+    },
+    {
+      "name": "chronofs_merge",
+      "description": "Perform a host-side 3-way Merkle workspace merge across parallel coding worker forks (~50 ms)."
+    },
+    {
+      "name": "wasm_run",
+      "description": "Run a fuel-metered Tier-0 WebAssembly isolate with zero sockets and zero filesystem access."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Zero-auth live swarm merge trace",
+      "description": "Test ChronoVM's 3-way Merkle workspace merge on the live edge with no signup.",
+      "prompt": "Run playground_swarm_merge on ChronoVM and show the measured latency and SHA-256 receipt."
+    },
+    {
+      "title": "Fork parallel coding workers",
+      "description": "Fan out sibling KVM microVMs from one base snapshot and 3-way merge their workspace edits.",
+      "prompt": "Fork two ChronoVM microVMs from a base snapshot, run tests and lint in parallel, and 3-way merge the changes."
+    }
+  ]
+}
