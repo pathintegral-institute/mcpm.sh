@@ -1,0 +1,53 @@
+{
+  "name": "marsedge",
+  "display_name": "MarsEdge Perpetual Arbitrage",
+  "description": "Read-only 1-second perpetual futures spread arbitrage, 13-venue 8h-normalized bilateral funding-carry APR, <=45m FUNDING_TRAP detection, 30-day ClickHouse order-book percentiles, tokenized US stock/gold perps (NVDA, TSLA, AAPL, MSTR, QQQ, PAXG, XAUT), and 4-leg net PnL simulation via zero-auth Streamable HTTP MCP.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akgod/marsedge-mcp"
+  },
+  "homepage": "https://marsedge.vip/en/spread/mcp/",
+  "author": {
+    "name": "MarsEdge",
+    "url": "https://marsedge.vip"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "crypto",
+    "perpetual-futures",
+    "funding-rate-arbitrage",
+    "hyperliquid",
+    "lighter",
+    "quant",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://marsedge.vip/mcp",
+      "description": "Connect directly to the public read-only Streamable HTTP MCP server (no API key or authentication required).",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Scan cross-venue perpetual spread & funding opportunities",
+      "description": "Find positive after-fee perpetual spreads and bilateral funding carry across 15 CEX & Perp DEX venues.",
+      "prompt": "Scan live delta-neutral perpetual spread and funding-carry opportunities across Binance, Hyperliquid, and 0%-fee Lighter excluding <=45m funding traps."
+    },
+    {
+      "title": "Simulate 4-leg round-trip arbitrage net PnL",
+      "description": "Compute exact 4-fill exchange fees, L1 depth slippage, discrete funding settlements, and net ROE.",
+      "prompt": "Simulate 4-leg net PnL in USDT for a $10,000 ETH hedge (Long Lighter, Short Binance) held for 24 hours at 2x leverage."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false,
+  "docker_url": ""
+}
