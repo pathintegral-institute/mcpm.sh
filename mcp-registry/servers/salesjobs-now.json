@@ -1,0 +1,44 @@
+{
+  "name": "salesjobs-now",
+  "display_name": "SalesJobs.Now",
+  "description": "Search 170,000+ live employer-sourced sales jobs (SDR/BDR, Account Executive, Sales Engineer, Account Manager, Sales Leadership, Retail & Insurance Sales) with posted base/OTE pay, remote/country filters, and 2027 US SaaS sales compensation benchmarks. Hosted public server, no sign-in or API key required.",
+  "homepage": "https://salesjobs.now/data",
+  "author": {
+    "name": "SalesJobs.Now",
+    "url": "https://salesjobs.now"
+  },
+  "categories": [
+    "Professional Apps",
+    "Search"
+  ],
+  "tags": [
+    "sales-jobs",
+    "job-board",
+    "careers",
+    "salaries",
+    "ote",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://salesjobs.now/api/mcp",
+      "transport": "streamablehttp",
+      "description": "Hosted Streamable HTTP server. No sign-in or API key required.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Search remote US Account Executive roles with $150k+ pay",
+      "description": "Query live employer-sourced sales openings filtered by specialty, workplace, and salary floor",
+      "prompt": "Search SalesJobs.Now for remote US Account Executive jobs paying at least $150,000."
+    },
+    {
+      "title": "Compare 2027 sales pay benchmarks by specialty",
+      "description": "Read posted base and OTE bands across SDR, AE, Sales Engineering, and Sales Leadership",
+      "prompt": "What are the posted base and OTE ranges for Sales Engineering roles on SalesJobs.Now?"
+    }
+  ],
+  "is_official": true
+}
