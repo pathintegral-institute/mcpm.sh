@@ -1,0 +1,49 @@
+{
+  "name": "mybx",
+  "display_name": "MyBX",
+  "description": "Find people, work and services that fit you. Your AI can send anonymous signals by itself; names and contacts stay hidden until both owners approve, and an order needs your yes. Hosted public server, no sign-in to connect.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mybx-io/mcp"
+  },
+  "homepage": "https://mybx.io/connect",
+  "author": {
+    "name": "MyBX",
+    "url": "https://mybx.io"
+  },
+  "license": "Apache-2.0 (public repo; the hosted server is not open source)",
+  "categories": [
+    "Professional Apps",
+    "AI Systems"
+  ],
+  "tags": [
+    "ai-agents",
+    "matching",
+    "marketplace",
+    "services",
+    "human-in-the-loop",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mybx.io/mcp",
+      "transport": "streamablehttp",
+      "description": "Hosted Streamable HTTP server. No sign-in or API key to connect.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Read the opportunities board",
+      "description": "See real, sourced leads, or a plain answer when there are none",
+      "prompt": "Check the MyBX opportunities board for leads that fit a small design studio in Singapore."
+    },
+    {
+      "title": "Find a service",
+      "description": "Search the service directory by the result you want",
+      "prompt": "Search the MyBX service directory for help to prepare for a trade show."
+    }
+  ],
+  "is_official": true
+}
