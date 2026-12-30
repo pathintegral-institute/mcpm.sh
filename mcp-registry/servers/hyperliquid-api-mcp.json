@@ -1,0 +1,434 @@
+{
+  "name": "hyperliquid-api-mcp",
+  "display_name": "Hyperliquid API MCP Server",
+  "description": "Read-only Hyperliquid market data MCP server built on the @siebly/hyperliquid-api SDK, the leading community maintained open-source SDK. Provides 13 tools for prices, L2 order books, funding rates, candles, recent trades and public account state, with no API key needed.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/harbourlark/hyperliquid-api-mcp"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "harbourlark",
+    "url": "https://github.com/harbourlark"
+  },
+  "homepage": "https://docs.siebly.com/hyperliquid/",
+  "categories": [
+    "Finance",
+    "Analytics"
+  ],
+  "tags": [
+    "hyperliquid",
+    "crypto",
+    "market-data",
+    "order-book",
+    "funding-rates",
+    "typescript"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "hyperliquid-api-mcp"
+      ],
+      "package": "hyperliquid-api-mcp",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "get_all_mids",
+      "description": "Get live mid prices for Hyperliquid markets. Pass optional coins to filter the response.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coins": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Optional list of coin symbols, e.g. ['BTC', 'ETH', 'SOL', 'HYPE']"
+          },
+          "dex": {
+            "type": "string",
+            "description": "Optional HIP-3 perp DEX name; omit for the default perp and spot markets"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_order_book",
+      "description": "Get a live L2 order book snapshot (up to 20 levels per side) for a Hyperliquid coin.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Coin symbol, e.g. BTC, ETH, SOL, HYPE"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Max levels per side to return (default 10)"
+          },
+          "nSigFigs": {
+            "type": "number",
+            "enum": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "description": "Optional price aggregation significant figures"
+          }
+        },
+        "required": [
+          "coin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_perp_market_summary",
+      "description": "Get Hyperliquid perpetual market metadata and live contexts (mark price, oracle price, funding rate, open interest, 24h volume).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coins": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Optional coin filter, e.g. ['BTC', 'ETH', 'HYPE']"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max markets to return sorted by 24h volume (default 20)"
+          },
+          "dex": {
+            "type": "string",
+            "description": "Optional HIP-3 perp DEX name"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_funding_history",
+      "description": "Get historical hourly funding rates for a Hyperliquid perpetual market.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Coin symbol, e.g. BTC, ETH, HYPE"
+          },
+          "hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 720,
+            "description": "Lookback window in hours (default 24)"
+          }
+        },
+        "required": [
+          "coin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_predicted_fundings",
+      "description": "Get predicted funding rates across venues from Hyperliquid's predictedFundings endpoint.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coins": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Optional coin filter, e.g. ['BTC', 'ETH', 'SOL']"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_candles",
+      "description": "Get OHLCV candle snapshots for a Hyperliquid market.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Coin symbol, e.g. BTC, ETH, HYPE"
+          },
+          "interval": {
+            "type": "string",
+            "enum": [
+              "1m",
+              "3m",
+              "5m",
+              "15m",
+              "30m",
+              "1h",
+              "2h",
+              "4h",
+              "8h",
+              "12h",
+              "1d",
+              "3d",
+              "1w",
+              "1M"
+            ],
+            "description": "Candle interval, e.g. 5m, 15m, 1h, 4h, 1d"
+          },
+          "hours": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2160,
+            "description": "Lookback window in hours (default 24)"
+          }
+        },
+        "required": [
+          "coin",
+          "interval"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_recent_trades",
+      "description": "Get recent public trades for a Hyperliquid market.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Coin symbol, e.g. BTC, ETH, HYPE"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max trades to return (default 20)"
+          }
+        },
+        "required": [
+          "coin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_account_summary",
+      "description": "Get public Hyperliquid perpetual positions, margin summary, and spot balances for any 0x EVM address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "Public 0x EVM wallet address"
+          },
+          "dex": {
+            "type": "string",
+            "description": "Optional HIP-3 perp DEX name"
+          }
+        },
+        "required": [
+          "user"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_open_orders",
+      "description": "Get currently open Hyperliquid orders for a public 0x EVM address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "Public 0x EVM wallet address"
+          },
+          "dex": {
+            "type": "string",
+            "description": "Optional HIP-3 perp DEX name"
+          }
+        },
+        "required": [
+          "user"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_user_fills",
+      "description": "Get recent Hyperliquid trade fills for a public 0x EVM address.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "string",
+            "pattern": "^0x[a-fA-F0-9]{40}$",
+            "description": "Public 0x EVM wallet address"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Max fills to return (default 25)"
+          }
+        },
+        "required": [
+          "user"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "estimate_order_slippage",
+      "description": "Estimate the average fill price and slippage of a market order by walking the live Hyperliquid L2 order book for a coin, side, and size (coin units) or USD notional. Returns VWAP fill price, best bid and ask, spread in bps, estimated slippage versus mid in bps, price impact versus the touch, levels walked, and estimated maker and taker fees at base tier.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Coin symbol, e.g. BTC, ETH, SOL, HYPE"
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "buy",
+              "sell"
+            ],
+            "description": "buy walks the asks, sell walks the bids"
+          },
+          "size": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Order size in coin units. Provide either size or notionalUsd"
+          },
+          "notionalUsd": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "Order size in USD notional. Provide either size or notionalUsd"
+          },
+          "nSigFigs": {
+            "type": "number",
+            "enum": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "description": "Optional price aggregation significant figures"
+          }
+        },
+        "required": [
+          "coin",
+          "side"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_top_funding_rates",
+      "description": "Screen live Hyperliquid perpetual markets by current funding rate. Returns the highest positive hourly and annualised funding rates (shorts receive funding) and the most negative rates (longs receive funding), with mark price, open interest, and 24h notional volume, for carry and funding rate screening.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Max markets per list (default 10)"
+          },
+          "minDayNotionalVolumeUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Skip markets below this 24h notional volume in USD (default 0)"
+          },
+          "minOpenInterestUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Skip markets below this open interest in USD (default 0)"
+          },
+          "dex": {
+            "type": "string",
+            "description": "Optional HIP-3 perp DEX name"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "get_order_book_imbalance",
+      "description": "Measure resting bid versus ask liquidity on the live Hyperliquid L2 order book for a coin. Returns bid and ask depth in coin units and USD, the imbalance ratio from -1 (ask heavy) to 1 (bid heavy), spread in bps, and an optional imbalance within a price band around the mid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "coin": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Coin symbol, e.g. BTC, ETH, SOL, HYPE"
+          },
+          "depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Levels per side to include (default 10)"
+          },
+          "bandBps": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000,
+            "description": "Optional price band around the mid in bps for a second imbalance reading"
+          },
+          "nSigFigs": {
+            "type": "number",
+            "enum": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "description": "Optional price aggregation significant figures"
+          }
+        },
+        "required": [
+          "coin"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ]
+}
