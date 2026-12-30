@@ -94,8 +94,7 @@
   "arguments": {
     "CHRONOVM_API_KEY": {
       "description": "ChronoVM API key for authenticated KVM microVMs and parallel coding swarms (instant $5 free starter credit via 1-click GitHub OAuth at https://chronovm.com/edge/auth/github/start).",
-      "required": false,
-      "example": "cvm_live_example"
+      "required": true
     }
   }
 }
