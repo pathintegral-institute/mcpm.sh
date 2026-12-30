@@ -1,0 +1,122 @@
+{
+  "name": "newscience",
+  "display_name": "NewScience Biotech & Clinical Evidence",
+  "description": "Primary-source biotech event, FDA PDUFA decision, ClinicalTrials.gov trial outcome, SEC Form 13F specialist biotech fund holdings, and J.P. Morgan Healthcare Conference 2027 catalyst MCP server across 655 US-listed drug companies.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/biotech-event-data"
+  },
+  "homepage": "https://newscience.ac/mcp",
+  "author": {
+    "name": "NewScience (O-mega Enterprise, Inc.)",
+    "url": "https://newscience.ac"
+  },
+  "license": "CC-BY-4.0",
+  "categories": [
+    "Databases",
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "biotech",
+    "clinical trials",
+    "FDA",
+    "PDUFA",
+    "pharma",
+    "JPM Healthcare Conference",
+    "SEC Form 13F",
+    "drug pipelines",
+    "biotech catalysts",
+    "life sciences"
+  ],
+  "installations": {
+    "remote": {
+      "type": "http",
+      "url": "https://newscience.ac/api/mcp",
+      "description": "Hosted Streamable HTTP MCP endpoint (no API key required for public clinical, FDA, JPM 2027 catalyst, and 13F tools).",
+      "recommended": true
+    }
+  },
+  "tools": [
+    {
+      "name": "look_up",
+      "description": "Start here when someone asks about one drug, biotech company, stock ticker or clinical trial. Returns the drug's stage, its first FDA approval and what it is approved for, trial results and what AI did for it with the source's sentence; the"
+    },
+    {
+      "name": "search_programs",
+      "description": "Find drugs and medical AI tools by name, disease, company, stage or kind, and see how far each got: in trials, approved by the FDA or stopped. Covers drugs in which AI played a part, gene, RNA and cell therapies, and the ordinary drugs they"
+    },
+    {
+      "name": "get_program_dossier",
+      "description": "Return everything held on one drug or medical AI tool: what it is, what AI did for it, how its trials went, how many people had a serious health problem (serious adverse events), its dates, its FDA approval and its papers, each with the sou"
+    },
+    {
+      "name": "get_method_dossier",
+      "description": "Return everything held on one AI model or method for biology: what it does, whether you may use it, how often it is cited, how it did in tests, where it falls short, and the drugs it was used for. Takes the slug that search_methods returns."
+    },
+    {
+      "name": "search_methods",
+      "description": "Find AI models and methods for biology, such as models that predict a protein's shape or design new proteins, with their citations, test results and known weaknesses."
+    },
+    {
+      "name": "get_empirical_scoreboard",
+      "description": "Return the overall count: how many drugs in which AI played a part are in trials, approved by the FDA or stopped, next to other drugs, and how often people in the trials had a serious health problem (serious adverse events) for each kind of"
+    },
+    {
+      "name": "get_readout_calendar",
+      "description": "Return upcoming primary completion estimates for active trials on ClinicalTrials.gov, by phase or disease area. Preserve month-only dates. This is when data collection for the main outcome is expected to end. For results a company has annou"
+    },
+    {
+      "name": "find_trial_publications",
+      "description": "Find journal references and registry results dates by NCT number. Distinguishes sponsor-listed result papers from automatic PubMed links and mentions in titles or abstracts. A mention alone does not establish that the paper reports results."
+    },
+    {
+      "name": "inspect_paper_evidence",
+      "description": "Look up a PubMed ID or DOI. Check up to 5 trials named in the PubMed record, how each cites the paper and the first primary outcome by group if posted and small enough. Find papers citing it in Europe PMC over 90 days. Includes links to the"
+    },
+    {
+      "name": "find_trials_for_publications",
+      "description": "Group medical papers by exact NCT numbers in PubMed. Shows where each trial is mentioned, how its record cites the PMID and when results were posted on ClinicalTrials.gov. A mention alone does not establish that a paper reports results or t"
+    },
+    {
+      "name": "check_companies",
+      "description": "Return what comes next for each company of a list, such as a portfolio, a watchlist or a client list: its FDA decision dates, the trial results it said it expects, its talk at the J.P. Morgan conference, how many Phase 2 and 3 trials it run"
+    },
+    {
+      "name": "get_biotech_catalysts_this_week",
+      "description": "Return what can move a biotech share this week and next week, day by day, for all companies at once: FDA decisions that are due, trial results a company promised by then, lock-ups that end, stock exchange deadlines and the J.P. Morgan confe"
+    },
+    {
+      "name": "get_fda_decision_dates",
+      "description": "Return when the FDA is due to decide on drug applications (PDUFA target action dates), each with the company's own sentence word for word, its source URL, and the trial number where known. Also returns recent approvals and refusals. Filter "
+    },
+    {
+      "name": "get_fda_refusal_letters",
+      "description": "Return why the FDA refused a drug: its published complete response letters (CRLs), each with the drug, company, date, the reasons in the FDA's own sentences word for word, whether another trial was asked for, what was approved later, and th"
+    },
+    {
+      "name": "get_expected_trial_results",
+      "description": "Return Phase 2 and Phase 3 trial results that companies said they expect in 2027 (topline readouts, biotech catalysts): drug, company, ticker, disease, trial, phase, the time the company named, its own sentence word for word and the source "
+    },
+    {
+      "name": "get_drugs_in_development",
+      "description": "Return every drug that companies test in people for one disease (the competitive landscape), every drug that acts on one target whatever the disease (GLP-1, PD-1, KRAS), every drug of one kind (antibody-drug conjugates, bispecific antibodie"
+    },
+    {
+      "name": "search_drug_pipeline",
+      "description": "Search every drug that companies test in people by any mix of conditions: diseases, what it acts on, what kind of drug it is, phase, company, an FDA decision or trial result ahead, a company that looks for a partner or buyer, speaks at J.P."
+    },
+    {
+      "name": "get_head_to_head_trials",
+      "description": "Find randomized Phase 3 studies with different active drugs in separate groups of the same trial. Selected comparisons in obesity, type 2 diabetes, psoriasis, multiple sclerosis and schizophrenia. Distinguishes active references from direct"
+    },
+    {
+      "name": "get_jpm_2027_schedule",
+      "description": "Return which company speaks when at the 45th J.P. Morgan Healthcare Conference in San Francisco (Monday, January 11 to Thursday, January 14, 2027), from each company's own announcement: day, time in San Francisco and New York, speaker, webc"
+    },
+    {
+      "name": "get_jpm_week_events",
+      "description": "List the events around the J.P. Morgan Healthcare Conference in San Francisco, January 9 to 15, 2027: receptions, breakfasts, panels, pitch days and partnering conferences, each with its host, day, Pacific time, place, price and whether one"
+    }
+  ]
+}
