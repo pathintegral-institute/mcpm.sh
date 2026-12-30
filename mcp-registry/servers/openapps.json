@@ -1,0 +1,48 @@
+{
+  "display_name": "OpenApps",
+  "license": "MIT",
+  "tags": [
+    "app-stores",
+    "rankings",
+    "analytics",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://theopenapps.com/mcp/directory",
+      "transport": "streamablehttp"
+    }
+  },
+  "examples": [
+    {
+      "title": "Top charts",
+      "description": "",
+      "prompt": "Use OpenApps to show the top Productivity apps in the ChatGPT app store"
+    },
+    {
+      "title": "New launches",
+      "description": "",
+      "prompt": "Use OpenApps to list the Claude connectors launched this week"
+    },
+    {
+      "title": "MCP tools of an app",
+      "description": "",
+      "prompt": "Use OpenApps to show which tools an app's MCP server exposes"
+    }
+  ],
+  "name": "openapps",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theopenapps/openapps-mcp"
+  },
+  "homepage": "https://theopenapps.com",
+  "author": {
+    "name": "The Open Apps, Inc."
+  },
+  "description": "Charts, launches, featuring and MCP tools across the ChatGPT, Claude, Grok Build, Grok Bot, Perplexity and Muse app stores, from OpenApps data. No account needed.",
+  "categories": [
+    "Analytics"
+  ],
+  "is_official": true
+}
