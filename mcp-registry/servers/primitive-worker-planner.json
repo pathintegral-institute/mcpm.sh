@@ -1,7 +1,7 @@
 {
   "name": "primitive-worker-planner",
   "display_name": "Background Worker Planner",
-  "description": "Choose where to run your first background job and compare queue delays for different worker counts. Plans locally without starting jobs. First use downloads First Worker 0.66.0 via npx. Requires Node 24.24+ on 24.x or 26.15.1+ on 26.x and npm 11.",
+  "description": "Choose where to run your first background job and compare queue delays for different worker counts. Plans locally without starting jobs. First use downloads First Worker 0.72.0 via npx. Requires Node 24.24+ on 24.x or 26.15.1+ on 26.x and npm 11.",
   "repository": {
     "type": "git",
     "url": "https://github.com/primitivesystemsdev/examples"
@@ -37,7 +37,7 @@
         "--workspaces=false",
         "--ignore-scripts",
         "--yes",
-        "@primitivesystemsdev/first-worker@0.66.0",
+        "@primitivesystemsdev/first-worker@0.72.0",
         "--mcp"
       ]
     }
@@ -47,6 +47,11 @@
       "title": "Two exports due in two minutes",
       "description": "Use synthetic timings only. Your client may send tool inputs and replies to a model.",
       "prompt": "Use compare_worker_counts for two CSV exports that arrive together at 0 ms and take 90 seconds each. Compare one and two workers with a two-minute deadline. What changes if the deadline is one minute?"
+    },
+    {
+      "title": "Monthly Next.js orders report",
+      "description": "For a new report on live PostgreSQL rows. If a save may have succeeded, check the original request in your app instead.",
+      "prompt": "Call choose_worker_placement once with these synthetic facts. Show the recovery step and route check, then stop. Do not read files, run commands or start a job. {\"mayRunInRequest\": false, \"existingQueueMeetsDeadline\": false, \"mayRunInBrowser\": false, \"sharedPrivateDisk\": false, \"calculation\": \"other\", \"jobSize\": \"unknown\", \"data\": \"sensitive\", \"exampleFor\": \"nextjs_monthly\"}"
     }
   ]
 }
