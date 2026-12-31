@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "cmdproof",
+  "display_name": "CmdProof",
+  "description": "Static, version-aware validator for terminal commands. Type-checks proposed CLI commands (flags, subcommands, option values, version compatibility) against built-in specs for git, docker, kubectl, gh, npm, pnpm, pytest, uv and python before an agent executes them; never executes or approves a command.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MajidAsghariTabrizi/cmdproof"
+  },
+  "homepage": "https://majidasgharitabrizi.github.io/cmdproof/",
+  "author": {
+    "name": "MajidAsghariTabrizi",
+    "url": "https://github.com/MajidAsghariTabrizi"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools"
+  ],
+  "tags": [
+    "cli",
+    "validation",
+    "lint",
+    "developer-tools",
+    "mcp",
+    "terminal",
+    "commands"
+  ],
+  "installations": {
+    "uvx": {
+      "type": "uvx",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "cmdproof==0.3.1",
+        "cmdproof",
+        "mcp",
+        "serve",
+        "--transport",
+        "stdio"
+      ],
+      "description": "Run the CmdProof MCP server (stdio) from PyPI (v0.3.1).",
+      "recommended": true
+    },
+    "python": {
+      "type": "python",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "cmdproof==0.3.1",
+        "cmdproof",
+        "mcp",
+        "serve",
+        "--transport",
+        "stdio"
+      ],
+      "description": "Alias of the uvx install (Python package from PyPI).",
+      "recommended": false
+    }
+  }
+}
