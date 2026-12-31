@@ -1,0 +1,40 @@
+{
+  "name": "warerushai",
+  "display_name": "WareRushAI",
+  "description": "Official remote MCP server for European multichannel e-commerce operations: automated parcel tracking, AWB generation, and uncollected-parcel alerts across 60+ EU couriers alongside real-time inventory and order management.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gastom1987-prog/warerushai-mcp"
+  },
+  "homepage": "https://warerushai.com/guide/developers/mcp-connector",
+  "author": {
+    "name": "WareRushAI",
+    "url": "https://warerushai.com"
+  },
+  "license": "Commercial",
+  "categories": [
+    "Web Services",
+    "Productivity",
+    "MCP Tools"
+  ],
+  "tags": [
+    "ecommerce",
+    "parcel-tracking",
+    "eu-couriers",
+    "logistics",
+    "erp",
+    "wms",
+    "oauth2"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://warerushai.com/api/mcp",
+      "transport": "streamablehttp",
+      "description": "Hosted OAuth 2.1 Streamable HTTP remote MCP endpoint (com.warerushai/warerushai).",
+      "recommended": true
+    }
+  },
+  "is_official": true,
+  "is_archived": false
+}
