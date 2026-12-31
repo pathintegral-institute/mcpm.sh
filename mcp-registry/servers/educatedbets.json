@@ -1,0 +1,59 @@
+{
+  "name": "educatedbets",
+  "display_name": "EducatedBets",
+  "description": "Sports betting research over a hosted Streamable HTTP server: today's games, odds at named US sportsbooks, line moves, injuries, scores, and a publicly graded track record of past leans. Eight tools need no account; member tools use OAuth. It never places a bet. 21+, research, not advice.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/educatedbets/educatedbets-mcp"
+  },
+  "homepage": "https://educatedbets.net/mcp",
+  "author": {
+    "name": "EducatedBets",
+    "url": "https://educatedbets.net"
+  },
+  "license": "MIT",
+  "categories": [
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "sports",
+    "sports-betting",
+    "odds",
+    "injuries",
+    "nfl",
+    "nba",
+    "nhl",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://educatedbets.net/mcp",
+      "transport": "streamablehttp",
+      "description": "Connect to the hosted server. No key is needed for the eight public tools; member tools ask you to sign in with OAuth.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Tonight's games",
+      "description": "Start times, status and scores.",
+      "prompt": "What NHL games are on tonight?"
+    },
+    {
+      "title": "Odds by sportsbook",
+      "description": "Moneyline, spread and total at named sportsbooks.",
+      "prompt": "What are the odds on tonight's Bills game, and at which sportsbooks?"
+    },
+    {
+      "title": "Public track record",
+      "description": "Past leans, graded wins and losses.",
+      "prompt": "How have EducatedBets leans done over the last 30 days?"
+    }
+  ],
+  "is_official": true,
+  "is_archived": false,
+  "docker_url": ""
+}
