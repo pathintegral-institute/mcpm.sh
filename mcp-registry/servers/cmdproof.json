@@ -31,14 +31,14 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0",
+        "cmdproof",
         "cmdproof",
         "mcp",
         "serve",
         "--transport",
         "stdio"
       ],
-      "description": "Run the CmdProof MCP server (stdio) from the pinned v0.3.0 release tag. After PyPI publication this becomes `uvx cmdproof mcp serve --transport stdio`.",
+      "description": "Run the CmdProof MCP server (stdio) from PyPI (v0.3.1).",
       "recommended": true
     },
     "python": {
@@ -46,14 +46,14 @@
       "command": "uvx",
       "args": [
         "--from",
-        "git+https://github.com/MajidAsghariTabrizi/cmdproof@v0.3.0",
+        "cmdproof",
         "cmdproof",
         "mcp",
         "serve",
         "--transport",
         "stdio"
       ],
-      "description": "Alias of the uvx install (Python package; no PyPI release yet).",
+      "description": "Alias of the uvx install (Python package from PyPI).",
       "recommended": false
     }
   }
