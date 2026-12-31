@@ -48,7 +48,10 @@
       "type": "http",
       "url": "https://mcp.xfeedapi.com/mcp",
       "transport": "streamablehttp",
-      "description": "Connect directly over Streamable HTTP. Configure X-API-Key for this endpoint in the client before calling tools."
+      "headers": {
+        "X-API-Key": "${XFEEDAPI_API_KEY}"
+      },
+      "description": "Connect over Streamable HTTP using your XFeedAPI API key."
     }
   },
   "tools": [
