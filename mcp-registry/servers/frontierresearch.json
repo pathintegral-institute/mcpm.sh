@@ -1,0 +1,139 @@
+{
+  "name": "frontierresearch",
+  "display_name": "Frontier Research",
+  "description": "Read-only scientific literature and citation intelligence MCP server backed by OpenAlex, ORCID, Crossref, Semantic Scholar, and Europe PMC. Check paper FWCI and retractions, researcher h-index percentiles across 249 subfields, co-author-excluded independent citations for grants/tenure/EB-1A/NIW/O-1A petitions, BibTeX verification, and expert-witness / KOL diligence with no API key required.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/frontierresearch-mcp"
+  },
+  "homepage": "https://frontierresearch.co/assistants?utm_source=mcpm&utm_medium=registry&utm_campaign=jan2027-partner-unlock",
+  "author": {
+    "name": "Frontier",
+    "url": "https://frontierresearch.co"
+  },
+  "license": "MIT",
+  "categories": [
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "academic-research",
+    "citations",
+    "fwci",
+    "openalex",
+    "orcid",
+    "bibliometrics",
+    "scientific-literature"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://frontierresearch.co/api/mcp",
+      "transport": "streamablehttp",
+      "recommended": true,
+      "description": "Keyless Streamable HTTP MCP endpoint with live read-only research and citation tools."
+    }
+  },
+  "tools": [
+    {
+      "name": "search_breakthroughs",
+      "description": "Search Frontier's evidence-scored index of new research from the top scientific journals. Matches the query against titles, plain-language summaries, authors and topics, optionally within one field, and returns the matching entries ranked b"
+    },
+    {
+      "name": "latest_breakthroughs",
+      "description": "What Frontier added most recently: the entries listed in the last N days (the index adds a few new papers from the top journals every day), newest first, optionally within one field."
+    },
+    {
+      "name": "get_breakthrough",
+      "description": "Everything Frontier holds on one entry: the plain-language summary, why it matters and what to watch, authors and institutions, the full Frontier Score breakdown (each pillar and what drives it, recency and confidence) and the sources behin"
+    },
+    {
+      "name": "list_fields",
+      "description": "The research fields Frontier covers, with how many entries each holds and its median Frontier Score."
+    },
+    {
+      "name": "explain_frontier_score",
+      "description": "The Frontier Score method: its three pillars and what each measures, recency, the integrity rule, tiers and confidence."
+    },
+    {
+      "name": "check_paper",
+      "description": "Reads one paper's citation impact from OpenAlex and the open citation sources Frontier uses: citations, field-weighted citation impact (FWCI: its citations against papers of the same field, year and type, where 1.0 is the world average), it"
+    },
+    {
+      "name": "check_researcher",
+      "description": "Reads a researcher's whole publication record from OpenAlex (and their public ORCID record): how many papers, total citations, mean and median field-weighted citation impact (FWCI, where 1.0 is the world average), h-index, papers in their f"
+    },
+    {
+      "name": "check_independent_citations",
+      "description": "Calculates h-index excluding self-citations. Checks the citing works of up to 100 papers in OpenAlex and sorts them into self-citations, citations by their own co-authors (everyone who wrote a paper with them), and independent citations. Re"
+    },
+    {
+      "name": "vet_expert_witness",
+      "description": "Audits a scientific, medical, or technical expert witness's public bibliographic record from OpenAlex, ORCID, and USPTO PatentsView for litigation retention, Daubert / Federal Rule of Evidence 702 review, FRCP 26(a)(2)(B)(iv) 10-year public"
+    },
+    {
+      "name": "vet_investigator_kol",
+      "description": "Audits a scientific founder, principal investigator (PI), Key Opinion Leader (KOL), or Scientific Advisory Board (SAB) candidate's public bibliographic and patent record from OpenAlex, ORCID, and USPTO PatentsView for biotech/deep-tech VC d"
+    },
+    {
+      "name": "check_references",
+      "description": "Checks a reference list in any citation style, BibTeX or RIS, up to 50 references. Looks each one up in OpenAlex, Crossref, Europe PMC (PubMed), dblp, DataCite (arXiv), Semantic Scholar and Open Library, and returns which works cannot be fo"
+    },
+    {
+      "name": "check_retraction",
+      "description": "Says whether one paper was retracted, retracted and reinstated, corrected, or put under an expression of concern, with the date and the DOI of each notice. Reads Crossref (which carries the Retraction Watch database), OpenAlex and PubMed. T"
+    },
+    {
+      "name": "suggest_reviewers",
+      "description": "Finds up to 8 researchers who could peer-review a manuscript or grant proposal in any field, from its title and abstract (any language). Reads the papers of the last seven years on its subject in OpenAlex and Semantic Scholar, ranks who led"
+    },
+    {
+      "name": "find_researchers",
+      "description": "Lists the researchers who publish in a field from one university, institute or company now, highest h-index first, each with an OpenAlex author id that check_researcher takes. Someone is listed when their recent papers name the institution "
+    },
+    {
+      "name": "grant_visa_percentile_lookup",
+      "description": "Returns 2027 field- and career-stage-normalized OpenAlex h-index percentiles (25th, 50th median, 75th, 90th top-10%, and 95th top-5%) plus 2022/2024 paper-level top-10% and top-1% citation thresholds across 26 disciplines and 249 OpenAlex s"
+    },
+    {
+      "name": "paper_citation_benchmark",
+      "description": "Says how many citations a journal article (or, in computer science, a conference paper) needs to be in the top 1%, 5%, 10%, 25% or 50% of its field and publication year, and where a given citation count stands. 26 fields and 117 subfields, "
+    },
+    {
+      "name": "check_citation_percentile",
+      "description": "Places an h-index among the researchers of one OpenAlex subfield who have a similar number of works (10-19, 20-39 or 40-79). Returns the percentile, how many researchers it is counted among, the median, 75th and 90th percentile, and the Ope"
+    },
+    {
+      "name": "get_uscis_field_benchmark",
+      "description": "Returns the median, 75th and 90th percentile h-index of researchers in one field at three levels of output, read from OpenAlex, and what the USCIS Policy Manual says about citations and the h-index for the petition asked about, word for wor"
+    },
+    {
+      "name": "get_uscis_rfe_rebuttal_guide",
+      "description": "Returns the sentences of the USCIS Policy Manual about citations, the h-index, published papers, judging the work of others, letters, critical role, salary, the proposed endeavor or answering a request for evidence, for an EB-1A, EB-1B, EB-"
+    },
+    {
+      "name": "get_specialty_visa_benchmarks",
+      "description": "For one of ten occupations (AI and machine learning, biotech and pharma, software, finance, robotics, cybersecurity, physicians, semiconductors and hardware, clean energy, product and design) returns the h-index figures of its research fiel"
+    },
+    {
+      "name": "match_research_grants",
+      "description": "Lists the US and European programmes that give researchers and companies free GPU and supercomputer time (ACCESS, NAIRR Pilot, Oak Ridge, INCITE, ALCC, EuroHPC, EU AI Factories): who can apply, how much, when and what to send, each from the"
+    },
+    {
+      "name": "check_journal",
+      "description": "Facts about one of 22,103 scholarly journals, by name, abbreviation or ISSN: its 2-year mean citedness from OpenAlex (the open counterpart of the impact factor), Clarivate's Impact Factor where Wikipedia states it, its rank and quarter (Q1 "
+    },
+    {
+      "name": "rank_journals",
+      "description": "The scholarly journals of one field in order of their 2-year mean citedness on OpenAlex, with each one's quarter (Q1 to Q4), publication fee and weeks from submission to publication. Can be narrowed to one quarter, to journals that charge a"
+    },
+    {
+      "name": "talent_visa_requirements",
+      "description": "Quotes, word for word from the official page, what a talent visa outside the United States asks of a researcher's publication record: the United Arab Emirates, Australia, the United Kingdom, Japan, Taiwan, Singapore, Hong Kong, France, Saud"
+    },
+    {
+      "name": "fellow_nomination",
+      "description": "For someone nominating a colleague for Fellow of a learned society. Quotes, word for word from the society's own pages, what it asks of papers and evidence, what it says of citation counts, its deadline and its rules: IEEE (closes February "
+    }
+  ]
+}
