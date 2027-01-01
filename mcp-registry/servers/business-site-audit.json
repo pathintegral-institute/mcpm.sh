@@ -1,0 +1,42 @@
+{
+  "name": "business-site-audit",
+  "display_name": "Business Site Audit",
+  "description": "Checks one public page, its robots.txt and its sitemap for crawl and indexing problems, and returns each finding with its source URL and a fix. Read-only.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mthburnsbarber-web/black-label-plugins"
+  },
+  "homepage": "https://github.com/mthburnsbarber-web/black-label-plugins/tree/main/business-site-audit-mcp",
+  "author": {
+    "name": "Black Label Tech",
+    "url": "https://blacklabeltec.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "seo",
+    "website-audit",
+    "crawling",
+    "remote-mcp"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://audit-mcp.blacklabelbots.com/mcp",
+      "transport": "streamablehttp",
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint."
+    }
+  },
+  "examples": [
+    {
+      "title": "Audit a page",
+      "description": "Find the first things to fix on a page you own",
+      "prompt": "Audit https://example.com/ and show the evidence behind each finding."
+    }
+  ],
+  "is_official": true
+}
