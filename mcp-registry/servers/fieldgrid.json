@@ -1,0 +1,800 @@
+{
+  "name": "fieldgrid",
+  "display_name": "FieldGrid Web Data MCP",
+  "description": "Key-free remote Streamable HTTP MCP server with 20 read-only public web data tools (Google Ads Transparency Center, Apple App Store, Google Play, Shopify stores & App Store, Chrome Web Store, Greenhouse/Lever/Ashby jobs, Y Combinator, Hacker News, Bluesky), native Skills over MCP, and 3 workflow prompts. Free 15 calls/day per IP, no API key required.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fieldgridapi/fieldgrid-mcp"
+  },
+  "homepage": "https://fieldgrid-mcp.pages.dev",
+  "author": {
+    "name": "FieldGrid",
+    "email": "listings@viewcourier.com",
+    "url": "https://fieldgrid-mcp.pages.dev"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "mcp",
+    "streamable-http",
+    "web-data",
+    "google-ads",
+    "app-store",
+    "shopify",
+    "jobs",
+    "ycombinator",
+    "bluesky"
+  ],
+  "arguments": {
+    "FIELDGRID_API_KEY": {
+      "description": "Optional paid FieldGrid Bearer API key ($9 one-time 5,000-call Credit Pack or $19/mo Pro from https://fieldgrid-mcp.pages.dev/#pricing). Never commit your key; not required for the key-free http method (15 free calls/day per IP).",
+      "required": true,
+      "example": "YOUR_FIELDGRID_API_KEY"
+    }
+  },
+  "tools": [
+    {
+      "name": "app_store_reviews",
+      "description": "Get customer reviews (rating, title, text, author, date, version) for an Apple App Store app by numeric id or URL. Returns {count, items[]} newest first by default. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "App Store numeric app id (e.g. 310633997 for WhatsApp) or an apps.apple.com URL."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter store country code, default \"us\".",
+            "default": "us"
+          },
+          "sort": {
+            "type": "string",
+            "description": "\"mostrecent\" (default) or \"mosthelpful\".",
+            "enum": [
+              "mostrecent",
+              "mosthelpful"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "name": "app_store_app",
+      "description": "Get Apple App Store app metadata: name, developer, price, rating and rating count, categories, version, release notes, screenshots. Returns {item}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "App Store numeric app id or apps.apple.com URL."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter store country code, default \"us\".",
+            "default": "us"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "name": "app_store_search",
+      "description": "Search the Apple App Store by keyword. Returns {count, items[]} with app id, name, developer, rating, price and category for each match. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search term, e.g. \"habit tracker\"."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter store country code, default \"us\".",
+            "default": "us"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 10, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "required": [
+        "q"
+      ]
+    },
+    {
+      "name": "google_play_app",
+      "description": "Get Google Play app metadata by package name: title, developer, rating, installs, price, category, description, version, updated date. Returns {item}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Android package name, e.g. \"com.whatsapp\"."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter country code, default \"us\".",
+            "default": "us"
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language code, default \"en\".",
+            "default": "en"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "name": "google_play_reviews",
+      "description": "Get recent user reviews (score, text, author, date, thumbs-up, app version, developer reply) for a Google Play app. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Android package name, e.g. \"com.whatsapp\"."
+          },
+          "sort": {
+            "type": "string",
+            "description": "\"newest\" (default), \"rating\" or \"helpful\".",
+            "enum": [
+              "newest",
+              "rating",
+              "helpful"
+            ]
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter country code, default \"us\".",
+            "default": "us"
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language code, default \"en\".",
+            "default": "en"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "name": "shopify_store",
+      "description": "Get public info about a Shopify store from its domain: name, currency, product count, collections, social links, theme and detected apps. Returns {item}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Store domain, e.g. \"allbirds.com\" or \"shop.myshopify.com\"."
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "required": [
+        "domain"
+      ]
+    },
+    {
+      "name": "shopify_app_store_app",
+      "description": "Get a Shopify App Store listing by handle: name, developer, rating, review count, pricing plans, categories and description. Returns {item}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "description": "App handle from the apps.shopify.com URL, e.g. \"klaviyo-email-marketing\"."
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "required": [
+        "handle"
+      ]
+    },
+    {
+      "name": "ats_jobs",
+      "description": "List open jobs from a company's public Greenhouse, Lever or Ashby job board: title, department, location, remote flag, URL, posted date. Returns {total, matched, count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "ats": {
+            "type": "string",
+            "description": "Applicant tracking system.",
+            "enum": [
+              "greenhouse",
+              "lever",
+              "ashby"
+            ]
+          },
+          "company": {
+            "type": "string",
+            "description": "Board slug (last part of the careers URL), e.g. \"stripe\"."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional keyword filter on title/department."
+          },
+          "location": {
+            "type": "string",
+            "description": "Optional location filter."
+          },
+          "remote": {
+            "type": "boolean",
+            "description": "Only remote jobs."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "ats",
+          "company"
+        ]
+      },
+      "required": [
+        "ats",
+        "company"
+      ]
+    },
+    {
+      "name": "yc_companies",
+      "description": "Search Y Combinator companies: name, one-liner, batch, industry, team size, status, hiring flag, website and location. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword to search, e.g. \"developer tools\"."
+          },
+          "batch": {
+            "type": "string",
+            "description": "Optional batch, e.g. \"W24\" or \"Summer 2024\"."
+          },
+          "industry": {
+            "type": "string",
+            "description": "Optional industry filter, e.g. \"B2B\"."
+          },
+          "hiring": {
+            "type": "boolean",
+            "description": "Only companies that are hiring."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "hn_hiring",
+      "description": "Search job posts from the monthly Hacker News \"Ask HN: Who is hiring?\" thread: company, text, links and posted date. Returns {month, count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Keyword filter, e.g. \"rust\" or \"machine learning\"."
+          },
+          "month": {
+            "type": "string",
+            "description": "\"latest\" (default) or a month like \"2026-11\".",
+            "default": "latest"
+          },
+          "remote": {
+            "type": "boolean",
+            "description": "Only remote posts."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "required": [
+        "query"
+      ]
+    },
+    {
+      "name": "shopify_app_store_reviews",
+      "description": "Get merchant reviews (rating, text, store name, country, time using app, date, developer reply) for a Shopify App Store app by handle. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "description": "App handle from the apps.shopify.com URL, e.g. \"klaviyo-email-marketing\"."
+          },
+          "sort": {
+            "type": "string",
+            "description": "\"newest\" (default) or \"helpful\".",
+            "enum": [
+              "newest",
+              "helpful"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "handle"
+        ]
+      },
+      "required": [
+        "handle"
+      ]
+    },
+    {
+      "name": "shopify_app_store_search",
+      "description": "Search Shopify App Store apps by keyword: name, handle, developer, rating, review count, pricing summary and tagline. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search keyword, e.g. \"email marketing\" or \"reviews\"."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max apps to return (default 20, max 50).",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "required": [
+        "q"
+      ]
+    },
+    {
+      "name": "google_play_search",
+      "description": "Search Android apps on Google Play by keyword: package id, title, developer, rating and icon URL. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search keyword, e.g. \"habit tracker\"."
+          },
+          "country": {
+            "type": "string",
+            "description": "2-letter country code, default \"us\".",
+            "default": "us"
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language code, default \"en\".",
+            "default": "en"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max apps to return (default 20, max 30).",
+            "minimum": 1,
+            "maximum": 30,
+            "default": 20
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "required": [
+        "q"
+      ]
+    },
+    {
+      "name": "chrome_extension",
+      "description": "Get Chrome Web Store extension metadata by extension id or URL: name, developer, user count, rating, rating count, version, size, last updated and description. Returns {item}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "32-character Chrome Web Store extension id (e.g. \"kbfnbcaeplbcioakkpcpgfkobkghlhen\") or store URL."
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language code, default \"en\".",
+            "default": "en"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "name": "chrome_reviews",
+      "description": "Get user reviews (rating, text, author, date, helpful count) for a Chrome Web Store extension by id. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "32-character Chrome Web Store extension id or store URL."
+          },
+          "sort": {
+            "type": "string",
+            "description": "\"recent\" (default) or \"helpful\".",
+            "enum": [
+              "recent",
+              "helpful"
+            ]
+          },
+          "lang": {
+            "type": "string",
+            "description": "Language code, default \"en\".",
+            "default": "en"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "required": [
+        "id"
+      ]
+    },
+    {
+      "name": "bluesky_search",
+      "description": "Search public Bluesky posts by keyword: author handle, display name, text, timestamp, likes, reposts, replies and post URL. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search query, e.g. \"mcp server\" or \"cloudflare workers\"."
+          },
+          "sort": {
+            "type": "string",
+            "description": "\"top\" (default) or \"latest\".",
+            "enum": [
+              "top",
+              "latest"
+            ]
+          },
+          "lang": {
+            "type": "string",
+            "description": "Optional 2-letter language filter, e.g. \"en\"."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "required": [
+        "q"
+      ]
+    },
+    {
+      "name": "hn_stories",
+      "description": "Get top, new, best, Ask HN or Show HN stories from Hacker News: id, title, URL, points, author, comment count and timestamp. Returns {count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Required story feed: \"top\", \"new\", \"best\", \"ask\", or \"show\".",
+            "enum": [
+              "top",
+              "new",
+              "best",
+              "ask",
+              "show"
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 25, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "required": [
+        "type"
+      ]
+    },
+    {
+      "name": "yc_company",
+      "description": "Get full Y Combinator profile for one company by slug: description, founders, batch, status, team size, tags, links and open jobs. Returns {item}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "YC company slug from ycombinator.com/companies/<slug>, e.g. \"stripe\" or \"airbnb\"."
+          }
+        },
+        "required": [
+          "slug"
+        ]
+      },
+      "required": [
+        "slug"
+      ]
+    },
+    {
+      "name": "google_ads_search",
+      "description": "Get active Google Ads creatives (format, preview/image/video URLs, first/last shown dates, advertiser profile and ad count) for a domain, company name, Transparency Center URL, or advertiser ID. Returns {advertiser, region, format, count, items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "description": "Advertiser domain (e.g. \"nike.com\", \"shopify.com\"), company name (e.g. \"HubSpot\"), Transparency Center URL, or advertiser ID (e.g. \"AR18378488041124659201\")."
+          },
+          "region": {
+            "type": "string",
+            "description": "2-letter ISO country code (e.g. \"US\", \"GB\", \"DE\", \"NL\") or \"anywhere\" (default).",
+            "default": "anywhere"
+          },
+          "format": {
+            "type": "string",
+            "description": "Creative format filter: \"ALL\" (default), \"TEXT\", \"IMAGE\", or \"VIDEO\".",
+            "enum": [
+              "ALL",
+              "TEXT",
+              "IMAGE",
+              "VIDEO"
+            ],
+            "default": "ALL"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max items to return (default 15, max 100).",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 15
+          }
+        },
+        "required": [
+          "target"
+        ]
+      },
+      "required": [
+        "target"
+      ]
+    },
+    {
+      "name": "google_ads_advertisers",
+      "description": "Search verified advertisers and domains in the Google Ads Transparency Center by brand name or domain: advertiser ID, country, verification status and ad count range. Returns {query, count, domains[], items[]}. Free tier: 15 calls/day.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Brand name or domain to search, e.g. \"Shopify\", \"Nike\", or \"hubspot.com\"."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Max advertisers to return (default 10, max 20).",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 10
+          }
+        },
+        "required": [
+          "q"
+        ]
+      },
+      "required": [
+        "q"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "uri": "skill://fieldgrid-web-data/SKILL.md",
+      "name": "fieldgrid-web-data",
+      "description": "Query live public web data across Google Ads Transparency Center, Apple App Store, Google Play, Shopify stores, Shopify App Store, Chrome Web Store, Greenhouse/Lever/Ashby job boards, Y Combinator, Hacker News, and Bluesky via FieldGrid's key-free remote MCP server. Use when researching competitors, checking active Google Ads creatives, mining app or extension reviews, checking company hiring boards, analyzing Shopify stores, or pulling structured startup and social data.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "skill://app-store-review-intelligence/SKILL.md",
+      "name": "app-store-review-intelligence",
+      "description": "Mine competitor app, extension, and plugin reviews across Apple App Store, Google Play, Chrome Web Store, and Shopify App Store using FieldGrid MCP. Use when analyzing user complaints, finding missing features, auditing stale high-install competitors, comparing cross-country ratings, or spotting post-release regressions.",
+      "mimeType": "text/markdown"
+    },
+    {
+      "uri": "skill://startup-jobs-intel/SKILL.md",
+      "name": "startup-jobs-intel",
+      "description": "Research startup hiring signals, open engineering and GTM roles, Y Combinator companies and founders, and Hacker News Who is Hiring or Show HN threads via FieldGrid MCP. Use when sourcing B2B leads, tracking competitor hiring velocity across Greenhouse, Lever, and Ashby, or analyzing YC batches and HN launches.",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "competitor_app_review_audit",
+      "description": "Mine Apple App Store, Google Play, Chrome Web Store, or Shopify App Store reviews for complaints, regressions, and willingness-to-pay signals.",
+      "arguments": [
+        {
+          "name": "niche_or_app",
+          "description": "App name, package ID, numeric App Store ID, Shopify handle, or niche keyword",
+          "required": true
+        },
+        {
+          "name": "platform",
+          "description": "ios | android | chrome | shopify (default: ios)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "startup_hiring_signals",
+      "description": "Analyze open roles across Greenhouse, Lever, Ashby, Y Combinator, and Hacker News Who is Hiring for a company or market.",
+      "arguments": [
+        {
+          "name": "company_or_topic",
+          "description": "Company slug (e.g. stripe) or market topic (e.g. developer tools)",
+          "required": true
+        },
+        {
+          "name": "ats",
+          "description": "greenhouse | lever | ashby (optional)",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "shopify_store_intel",
+      "description": "Inspect a Shopify store profile, apps, and category competitors via FieldGrid MCP.",
+      "arguments": [
+        {
+          "name": "domain",
+          "description": "Shopify store domain (e.g. allbirds.com)",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://fg-api.viewcourier.com/mcp",
+      "transport": "streamablehttp",
+      "description": "Connect directly over Streamable HTTP (15 free calls/day per IP, no API key required).",
+      "recommended": true
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://fg-api.viewcourier.com/mcp",
+      "transport": "streamablehttp",
+      "headers": {
+        "Authorization": "Bearer ${FIELDGRID_API_KEY}"
+      },
+      "description": "Connect over Streamable HTTP with a paid FieldGrid Bearer API key ($9 one-time 5,000-call Credit Pack or $19/mo Pro from https://fieldgrid-mcp.pages.dev/#pricing).",
+      "recommended": false
+    },
+    "mcp-remote": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://fg-api.viewcourier.com/mcp"
+      ],
+      "package": "mcp-remote",
+      "description": "Stdio bridge via mcp-remote for clients that only support local stdio servers (paid users can append --header \"Authorization: Bearer YOUR_KEY\").",
+      "recommended": false
+    }
+  },
+  "examples": [
+    {
+      "title": "Audit competitor iOS app reviews",
+      "description": "Fetch recent 1-star and 5-star Apple App Store reviews for any app.",
+      "prompt": "Use app_store_reviews to get the 25 most recent US reviews for WhatsApp (id 310633997) and summarize top complaints."
+    },
+    {
+      "title": "Inspect active Google Ads creatives",
+      "description": "Search active Google Ads Transparency Center creatives by domain or advertiser name.",
+      "prompt": "Use google_ads_search to list active Google Ads creatives for shopify.com in the US."
+    },
+    {
+      "title": "Query open ATS engineering roles",
+      "description": "Pull live engineering jobs from Greenhouse, Lever, or Ashby job boards.",
+      "prompt": "Use ats_jobs with ats='greenhouse' and company='stripe' to list open remote engineering roles."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false
+}
