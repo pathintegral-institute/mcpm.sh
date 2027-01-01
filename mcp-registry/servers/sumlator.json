@@ -1,0 +1,151 @@
+{
+  "name": "sumlator",
+  "display_name": "Sumlator",
+  "description": "Free zero-auth web intelligence MCP server with 20 read-only tools covering 19.3M+ ranked domains, 7,119+ detected technologies, DNS/TLS/SPF/DMARC security posture, 6,800+ aggregate web CVEs, and a 126.1M-domain Common Crawl backlink graph. No API key or signup required.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sumlator/sumlator-mcp"
+  },
+  "homepage": "https://sumlator.com",
+  "author": {
+    "name": "Sumlator",
+    "email": "hello@sumlator.com",
+    "url": "https://sumlator.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Analytics",
+    "Web Services",
+    "Dev Tools"
+  ],
+  "tags": [
+    "web-intelligence",
+    "domain-intelligence",
+    "tech-stack",
+    "security-headers",
+    "osint",
+    "backlinks",
+    "dns",
+    "cve",
+    "seo"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://sumlator.com/mcp",
+      "transport": "streamablehttp",
+      "recommended": true,
+      "description": "Free zero-auth hosted Streamable HTTP MCP server (20 tools, no API key or signup required)."
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "sumlator-mcp"
+      ],
+      "package": "sumlator-mcp",
+      "description": "Local stdio MCP server via npx (MIT licensed, no API key required)."
+    }
+  },
+  "tools": [
+    {
+      "name": "domain_profile",
+      "description": "Get multi-source global rank (CrUX, Tranco, Majestic, Umbrella, Open PageRank), infrastructure, DNS/Email, TLS, and tech stack for a domain."
+    },
+    {
+      "name": "explore_domains",
+      "description": "Search across crawled HTML, HTTP headers, body text, paths, and fingerprinted web technologies."
+    },
+    {
+      "name": "search_domains",
+      "description": "Fast prefix lookup across ranked global domains in the Sumlator catalog."
+    },
+    {
+      "name": "bulk_rank_lookup",
+      "description": "Look up global ranks, CrUX buckets, Open PageRank, and countries for up to 50 domains in one call."
+    },
+    {
+      "name": "list_cohorts",
+      "description": "List curated website intelligence cohorts such as sites with /llms.txt, /pricing, /docs, or Grade A+ security."
+    },
+    {
+      "name": "security_compliance_summary",
+      "description": "Get aggregate global adoption statistics for SPF, DMARC, DNSSEC, IPv6, Security Grades (A+..F), and /llms.txt."
+    },
+    {
+      "name": "reverse_stack_lookup",
+      "description": "Reverse-lookup websites sharing the same script, HTTP header, path, technology, or HTML snippet."
+    },
+    {
+      "name": "domain_audit",
+      "description": "Run a 5-pillar Technical, AI-SEO (GEO) and Competitor Gap audit for a domain."
+    },
+    {
+      "name": "reverse_ip_lookup",
+      "description": "Reverse IP and /24 subnet neighbors lookup across indexed DNS records and ip2asn-v4."
+    },
+    {
+      "name": "trace_infra_footprint",
+      "description": "Map the infrastructure behind a domain or public IP: subdomains, IPs, co-hosted domains, and /24 subnets."
+    },
+    {
+      "name": "lookup_brand_network",
+      "description": "Find websites sharing public ownership identifiers such as AdSense, Tag Manager, or Analytics IDs."
+    },
+    {
+      "name": "backlinks_lookup",
+      "description": "Look up Common Crawl 126.1M inbound referring domains or outbound linked domains ordered by rank."
+    },
+    {
+      "name": "list_web_cves",
+      "description": "List web-relevant CVEs with aggregate exposure telemetry across crawled websites (CISA KEV, EPSS, CVSS)."
+    },
+    {
+      "name": "lookup_cve",
+      "description": "Look up a single CVE identifier with version rules and aggregate web exposure telemetry."
+    },
+    {
+      "name": "lookup_ip_infra",
+      "description": "Look up offline infrastructure intelligence for a public IPv4/IPv6 address (ASN, Cloud/CDN service)."
+    },
+    {
+      "name": "radar_feed",
+      "description": "Inspect recent infrastructure and technology changes on ranked sites across scans."
+    },
+    {
+      "name": "get_tech_migrations",
+      "description": "Analyze which technologies ranked sites switch from and to across CMS, CDN, analytics, and frameworks."
+    },
+    {
+      "name": "get_infra_ecosystems",
+      "description": "Get market share of email providers, DNS hosts, and TLS certificate authorities across ranked websites."
+    },
+    {
+      "name": "email_exposure",
+      "description": "Check whether a website exposes email addresses to harvesting bots in its homepage HTML."
+    },
+    {
+      "name": "get_tech_alternatives",
+      "description": "Inspect what scanned websites use instead of a given technology across categories."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Audit domain tech stack and security posture",
+      "description": "Inspect global rank, hosting/CDN, DNS/SPF/DMARC, and detected technologies for a domain",
+      "prompt": "Use Sumlator to pull the full domain profile and security audit for cloudflare.com."
+    },
+    {
+      "title": "Explore Common Crawl backlinks",
+      "description": "Find top referring domains linking to a website from the 126.1M backlink graph",
+      "prompt": "List the top referring domains linking to astro.build using Sumlator backlinks_lookup."
+    },
+    {
+      "title": "Check web technology alternatives and migrations",
+      "description": "Compare market share and switching trends for a web technology",
+      "prompt": "What are the top alternatives and recent migrations away from WordPress on Sumlator?"
+    }
+  ],
+  "is_official": true
+}
