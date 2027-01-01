@@ -28,6 +28,13 @@
     "ycombinator",
     "bluesky"
   ],
+  "arguments": {
+    "FIELDGRID_API_KEY": {
+      "description": "Optional paid FieldGrid Bearer API key ($9 one-time 5,000-call Credit Pack or $19/mo Pro from https://fieldgrid-mcp.pages.dev/#pricing). Never commit your key; not required for the key-free http method (15 free calls/day per IP).",
+      "required": true,
+      "example": "YOUR_FIELDGRID_API_KEY"
+    }
+  },
   "tools": [
     {
       "name": "app_store_reviews",
@@ -562,15 +569,14 @@
         "properties": {
           "type": {
             "type": "string",
-            "description": "Story feed: \"top\", \"new\", \"best\", \"ask\", or \"show\".",
+            "description": "Required story feed: \"top\", \"new\", \"best\", \"ask\", or \"show\".",
             "enum": [
               "top",
               "new",
               "best",
               "ask",
               "show"
-            ],
-            "default": "top"
+            ]
           },
           "limit": {
             "type": "integer",
@@ -746,8 +752,18 @@
       "type": "http",
       "url": "https://fg-api.viewcourier.com/mcp",
       "transport": "streamablehttp",
-      "description": "Connect directly over Streamable HTTP (15 free calls/day per IP, no API key required). Optional paid Credit Pack ($9 once) or Pro ($19/mo) key via Authorization: Bearer.",
+      "description": "Connect directly over Streamable HTTP (15 free calls/day per IP, no API key required).",
       "recommended": true
+    },
+    "http-api-key": {
+      "type": "http",
+      "url": "https://fg-api.viewcourier.com/mcp",
+      "transport": "streamablehttp",
+      "headers": {
+        "Authorization": "Bearer ${FIELDGRID_API_KEY}"
+      },
+      "description": "Connect over Streamable HTTP with a paid FieldGrid Bearer API key ($9 one-time 5,000-call Credit Pack or $19/mo Pro from https://fieldgrid-mcp.pages.dev/#pricing).",
+      "recommended": false
     },
     "mcp-remote": {
       "type": "npm",
@@ -758,7 +774,7 @@
         "https://fg-api.viewcourier.com/mcp"
       ],
       "package": "mcp-remote",
-      "description": "Stdio bridge via mcp-remote for clients that only support local stdio servers.",
+      "description": "Stdio bridge via mcp-remote for clients that only support local stdio servers (paid users can append --header \"Authorization: Bearer YOUR_KEY\").",
       "recommended": false
     }
   },
