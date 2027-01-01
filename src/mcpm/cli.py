@@ -3,7 +3,9 @@ MCPM CLI - Main entry point for the Model Context Protocol Manager CLI
 """
 
 # Import rich-click configuration before anything else
+import io
 import os
+import sys
 from pathlib import Path
 from typing import Any, Dict
 
@@ -33,6 +35,11 @@ from mcpm.commands import (
 from mcpm.commands.share import share
 from mcpm.utils.logging_config import setup_logging
 from mcpm.utils.rich_click_config import click, get_header_text
+
+# Redirected output on Windows uses the system code page, which cannot encode the
+# emoji and block characters in our output. Print "?" for those instead of crashing.
+if isinstance(sys.stdout, io.TextIOWrapper):
+    sys.stdout.reconfigure(errors="replace")
 
 console = Console()          # stdout for regular CLI output
 err_console = Console(stderr=True)  # stderr for errors/tracebacks
