@@ -1,0 +1,58 @@
+{
+  "name": "giftback",
+  "display_name": "GiftBack",
+  "description": "Free public Streamable HTTP MCP server (14 tools, 6 guided prompts, zero auth) for planning baby, wedding & doula registries, comparing US cash-fund fees, building universal any-store wishlists, running Secret Santa draws, and generating virtual White Elephant turn orders.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JohnLemonNFT/giftback-open-data"
+  },
+  "homepage": "https://joingiftback.com/ai",
+  "author": {
+    "name": "GiftBack",
+    "url": "https://joingiftback.com"
+  },
+  "license": "CC-BY-4.0",
+  "categories": [
+    "Web Services",
+    "Productivity"
+  ],
+  "tags": [
+    "gift-registry",
+    "baby-registry",
+    "wedding-registry",
+    "wishlist",
+    "secret-santa",
+    "white-elephant",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://joingiftback.com/api/mcp",
+      "description": "Connect directly to the public Streamable HTTP MCP server (14 tools, 6 prompts, no API key or authentication required).",
+      "recommended": true,
+      "transport": "streamablehttp"
+    }
+  },
+  "examples": [
+    {
+      "title": "Compare wedding cash-fund fees",
+      "description": "Compare guest fees and couple net payout across major US wedding registries.",
+      "prompt": "Compare wedding cash-fund fees for a $5,000 honeymoon fund with 35 guests using GiftBack."
+    },
+    {
+      "title": "Build a baby registry starter list",
+      "description": "Generate a budget-aware starter checklist with a shareable link.",
+      "prompt": "Build a minimalist baby registry starter checklist under $1,200 with a 0%-fee doula fund."
+    },
+    {
+      "title": "Run a Secret Santa draw",
+      "description": "Draw names with exclusions and private reveal links.",
+      "prompt": "Run a $25 Secret Santa draw for Maya, Alex, Priya, Jordan, and Sam where Maya and Alex cannot draw each other."
+    }
+  ],
+  "is_official": true,
+  "is_archived": false,
+  "docker_url": ""
+}
