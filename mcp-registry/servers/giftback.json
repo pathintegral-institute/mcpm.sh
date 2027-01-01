@@ -31,7 +31,8 @@
       "type": "http",
       "url": "https://joingiftback.com/api/mcp",
       "description": "Connect directly to the public Streamable HTTP MCP server (14 tools, 6 prompts, no API key or authentication required).",
-      "recommended": true
+      "recommended": true,
+      "transport": "streamablehttp"
     }
   },
   "examples": [
