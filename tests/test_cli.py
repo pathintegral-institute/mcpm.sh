@@ -1,5 +1,9 @@
+import os
+import subprocess
+import sys
 from collections import deque
 
+import pytest
 from click import Group
 from click.testing import CliRunner
 
@@ -32,3 +36,22 @@ def test_cli_help():
         result = runner.invoke(cmd, ["-h"])
         assert result.exit_code == 0
         assert "Usage:" in result.output
+
+
+@pytest.mark.parametrize(
+    "args, expected",
+    [
+        (["--version"], b"Model Context Protocol Manager v"),
+        (["new", "--help"], b"Usage:"),
+        (["new", "demo", "--type", "stdio", "--command", "echo", "--force"], b"? Successfully created server 'demo'"),
+    ],
+)
+def test_output_encoding_without_emoji(tmp_path, args, expected):
+    """Characters that the output encoding lacks must not make a command fail."""
+    home = str(tmp_path)
+    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "HOME": home, "USERPROFILE": home, "LOCALAPPDATA": home}
+    result = subprocess.run([sys.executable, "-m", "mcpm.cli", *args], env=env, capture_output=True, timeout=120)
+
+    assert result.returncode == 0, result.stderr
+    assert expected in result.stdout
+    assert b"UnicodeEncodeError" not in result.stderr
