@@ -1,0 +1,40 @@
+{
+  "name": "remmap",
+  "display_name": "RemMap",
+  "description": "Local MCP server that audits AI agents, MCP configurations and agent skills for security issues and identifies opportunities to optimize agent context.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/remmapai/remmap"
+  },
+  "homepage": "https://remmap.com",
+  "author": {
+    "name": "RemMap",
+    "url": "https://remmap.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "AI Systems",
+    "Dev Tools",
+    "MCP Tools"
+  ],
+  "tags": [
+    "security",
+    "mcp",
+    "ai-agents",
+    "static-analysis",
+    "optimization"
+  ],
+  "installations": {
+    "uvx": {
+      "type": "uvx",
+      "command": "uvx",
+      "args": [
+        "remmap",
+        "mcp"
+      ],
+      "recommended": true
+    }
+  },
+  "is_official": true,
+  "is_archived": false
+}
