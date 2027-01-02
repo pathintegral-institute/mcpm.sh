@@ -1,0 +1,97 @@
+{
+  "name": "xanguard",
+  "display_name": "Xanguard",
+  "description": "Real-time Twitter/X WebSocket and REST API MCP server for live post monitoring, deleted tweet recovery, follow and profile alerts, configurable image OCR, and live latency telemetry. Start with xanguard_live_latency for a zero-credential telemetry check. Authenticated tools require a XANGUARD_API_KEY from a paid B2B plan.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xanguard-tech/xanguard-mcp-server"
+  },
+  "homepage": "https://docs.xanguard.tech/b2b/",
+  "author": {
+    "name": "Xanguard",
+    "email": "support@xanguard.tech",
+    "url": "https://xanguard.tech"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Analytics"
+  ],
+  "tags": [
+    "x",
+    "twitter",
+    "websocket",
+    "real-time",
+    "social-media",
+    "ocr"
+  ],
+  "arguments": {
+    "XANGUARD_API_KEY": {
+      "description": "Xanguard B2B API key from https://xanguard.tech/b2b/ (plans start at $49/mo for 10 tracked handles; optional REST Data from $149/mo). Optional for xanguard_live_latency.",
+      "required": false
+    }
+  },
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "github:xanguard-tech/xanguard-mcp-server"
+      ],
+      "package": "github:xanguard-tech/xanguard-mcp-server",
+      "env": {
+        "XANGUARD_API_KEY": "${XANGUARD_API_KEY}"
+      },
+      "recommended": true,
+      "description": "Local stdio MCP server for Xanguard real-time Twitter/X monitoring and REST lookups (requires Node.js 18+)."
+    }
+  },
+  "tools": [
+    {
+      "name": "xanguard_live_latency",
+      "description": "Fetch live public 7-day B2B WebSocket latency and 90-day uptime telemetry from https://xanguard.tech/speed.json with no credentials."
+    },
+    {
+      "name": "xanguard_status",
+      "description": "Check authenticated Xanguard B2B subscription status, handle quota, and stream settings."
+    },
+    {
+      "name": "xanguard_list_targets",
+      "description": "List all Twitter/X handles currently monitored on your B2B stream."
+    },
+    {
+      "name": "xanguard_add_target",
+      "description": "Add a Twitter/X handle to your real-time B2B WebSocket monitoring list."
+    },
+    {
+      "name": "xanguard_remove_target",
+      "description": "Remove a Twitter/X handle from your real-time B2B WebSocket monitoring list."
+    },
+    {
+      "name": "xanguard_configure_stream",
+      "description": "Configure real-time event filters, deleted tweet recovery, follow/profile diffs, and image OCR settings."
+    },
+    {
+      "name": "xanguard_lookup_profile",
+      "description": "Look up a public Twitter/X user profile via Xanguard REST API."
+    },
+    {
+      "name": "xanguard_get_tweet",
+      "description": "Fetch a public Twitter/X post by ID via Xanguard REST API."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Check live latency telemetry",
+      "description": "Verify MCP connectivity with zero credentials.",
+      "prompt": "Call xanguard_live_latency and report the 7-day median WebSocket latency and 90-day uptime."
+    },
+    {
+      "title": "Inspect monitored X handles",
+      "description": "List currently tracked accounts and stream settings.",
+      "prompt": "Call xanguard_status and xanguard_list_targets to show my active B2B plan limits and tracked handles."
+    }
+  ],
+  "is_official": true
+}
