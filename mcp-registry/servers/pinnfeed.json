@@ -1,0 +1,89 @@
+{
+  "name": "pinnfeed",
+  "display_name": "PinnFeed",
+  "description": "Independent hosted MCP server for reading live and prematch Pinnacle sports odds, price drops, and opening and closing odds.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pinnfeed/pinnfeed-mcp"
+  },
+  "homepage": "https://pinnfeed.io/docs/mcp",
+  "author": {
+    "name": "PinnFeed",
+    "url": "https://pinnfeed.io"
+  },
+  "license": "MIT",
+  "categories": [
+    "Analytics",
+    "Web Services"
+  ],
+  "tags": [
+    "sports",
+    "odds",
+    "pinnacle",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://pinnfeed.io/mcp",
+      "transport": "streamablehttp",
+      "headers": {
+        "Authorization": "Bearer ${PINNFEED_API_KEY}"
+      },
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint. Set PINNFEED_API_KEY to your PinnFeed API key. A free plan is available with data delayed by 30 seconds."
+    }
+  },
+  "tools": [
+    {
+      "name": "get_account",
+      "description": "Plan, sports, rate limit, daily quota, data delay and requests used today."
+    },
+    {
+      "name": "list_sports",
+      "description": "Sports with live and prematch event counts and whether each is in your plan."
+    },
+    {
+      "name": "search_events",
+      "description": "Events by sport, team or league text, live or prematch."
+    },
+    {
+      "name": "get_live_odds",
+      "description": "In-play events with decimal and American prices, no-vig fair prices, margin and max stake."
+    },
+    {
+      "name": "get_prematch_odds",
+      "description": "Upcoming events with Pinnacle prices and no-vig fair prices."
+    },
+    {
+      "name": "get_event",
+      "description": "One event with every market."
+    },
+    {
+      "name": "get_drops",
+      "description": "Biggest price drops in the last 1–60 minutes."
+    },
+    {
+      "name": "get_closing_odds",
+      "description": "Closing odds for an event. Requires Builder or above."
+    },
+    {
+      "name": "get_opening_odds",
+      "description": "First prematch price recorded for each line of an event. Requires Builder or above."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Find an event",
+      "description": "Search upcoming soccer events",
+      "prompt": "Use PinnFeed to find upcoming soccer events and show their Pinnacle prices."
+    },
+    {
+      "title": "Read recent price drops",
+      "description": "List recent price movements",
+      "prompt": "Use PinnFeed to list the biggest Pinnacle soccer price drops in the last 15 minutes."
+    }
+  ],
+  "is_official": true
+}
