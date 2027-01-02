@@ -1,0 +1,79 @@
+{
+  "name": "opendesign-mcp",
+  "display_name": "OpenDesign MCP",
+  "description": "Your coding agent picks from 200,000 design components instead of writing its own.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mishafyi/OpenDesign-MCP"
+  },
+  "homepage": "https://github.com/mishafyi/OpenDesign-MCP",
+  "author": {
+    "name": "MishaFYI",
+    "url": "https://github.com/mishafyi"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Media Creation"
+  ],
+  "tags": [
+    "ui",
+    "components",
+    "frontend",
+    "design",
+    "swift"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mishafyi/opendesign-mcp"
+      ],
+      "package": "@mishafyi/opendesign-mcp",
+      "env": {},
+      "description": "Run with npx (Node.js 22.18+). Searches work offline, as the index comes with the package. No API key. Anonymous usage events go to Google Analytics unless DO_NOT_TRACK=1.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Find a component",
+      "description": "Find a ready-made component by what it does",
+      "prompt": "Pricing cards with a toggle for yearly billing: is there something ready?"
+    },
+    {
+      "title": "Compare",
+      "description": "See candidates on one page",
+      "prompt": "Show me the best three date range pickers side by side."
+    },
+    {
+      "title": "A whole page",
+      "description": "Find parts that share one style",
+      "prompt": "I need a landing page in one style: hero, pricing, testimonials, FAQ and footer."
+    },
+    {
+      "title": "A Swift package",
+      "description": "Find a package for an iPhone or Mac app",
+      "prompt": "Find a SwiftUI package for confetti."
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_components",
+      "description": "Finds components for a need, said in words or a whole sentence. Each result says what installs it and links to its page."
+    },
+    {
+      "name": "match_parts",
+      "description": "Finds the component collections that have every part a page needs, so its parts share one design. Answers with each collection's best item per part."
+    },
+    {
+      "name": "show_components",
+      "description": "Writes one page with the chosen components side by side, a picture or a live demo each, and answers with its file."
+    }
+  ],
+  "is_official": false,
+  "is_archived": false,
+  "docker_url": ""
+}

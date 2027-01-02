@@ -1,0 +1,99 @@
+{
+  "name": "apple-docs-2-0-mcp",
+  "display_name": "Apple Docs 2.0 MCP",
+  "description": "Your agent reads Apple's docs before writing Swift, then checks its code for outdated APIs.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mishafyi/Apple-Docs-2.0-MCP"
+  },
+  "homepage": "https://github.com/mishafyi/Apple-Docs-2.0-MCP",
+  "author": {
+    "name": "MishaFYI",
+    "url": "https://github.com/mishafyi"
+  },
+  "license": "MIT",
+  "categories": [
+    "Dev Tools",
+    "Knowledge Base"
+  ],
+  "tags": [
+    "apple",
+    "swift",
+    "swiftui",
+    "documentation",
+    "wwdc"
+  ],
+  "installations": {
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "apple-docs-2.0-mcp"
+      ],
+      "package": "apple-docs-2.0-mcp",
+      "env": {},
+      "description": "Run with npx (Node.js 22.22, 24.15 or 26). No API key or account. Anonymous usage events go to Google Analytics unless DO_NOT_TRACK=1.",
+      "recommended": true
+    }
+  },
+  "examples": [
+    {
+      "title": "Check a plan",
+      "description": "See whether APIs exist and since when",
+      "prompt": "Check the Apple APIs in this plan: do they exist, since which iOS, are any deprecated?"
+    },
+    {
+      "title": "Read an API",
+      "description": "Read a page and the WWDC code that uses it",
+      "prompt": "Look up NavigationStack in Apple's docs, then show me the WWDC code that uses it."
+    },
+    {
+      "title": "Check Swift files",
+      "description": "Find outdated APIs and icon names that show nothing",
+      "prompt": "Is anything in the Swift files you changed outdated? Fix what check_swift finds."
+    },
+    {
+      "title": "A review guideline",
+      "description": "Read an App Review guideline",
+      "prompt": "Does our paywall meet App Review guideline 3.1.2? Read the guideline first."
+    }
+  ],
+  "tools": [
+    {
+      "name": "search_apple_docs",
+      "description": "Searches developer.apple.com, best match first: API reference, articles, sample code, the Human Interface Guidelines, App Store Connect Help and WWDC sessions."
+    },
+    {
+      "name": "get_apple_doc_content",
+      "description": "Reads pages of Apple's documentation and website by address or name, whole and as Markdown. A view gives one part of an API's page: related, similar, references or availability."
+    },
+    {
+      "name": "list_technologies",
+      "description": "Lists one of Apple's catalogs: frameworks and technologies, sample code, updates and release notes, or technology overviews."
+    },
+    {
+      "name": "search_docs_map",
+      "description": "Finds any page of Apple's documentation by its name or part of it, offline. Also finds SF Symbols by name or meaning, with the OS versions that have each."
+    },
+    {
+      "name": "check_swift",
+      "description": "Checks Swift files for APIs Apple calls deprecated, with Apple's replacement, and for SF Symbols that don't exist or are too new."
+    },
+    {
+      "name": "list_wwdc_videos",
+      "description": "Lists WWDC sessions since 2014 by year, topic or text in the title."
+    },
+    {
+      "name": "search_wwdc_content",
+      "description": "Searches the transcripts and code of WWDC sessions since 2014 and gives the time of each match."
+    },
+    {
+      "name": "get_wwdc_video",
+      "description": "Gives one WWDC session: its links, chapters, transcript, code examples and related sessions."
+    }
+  ],
+  "is_official": false,
+  "is_archived": false,
+  "docker_url": ""
+}
