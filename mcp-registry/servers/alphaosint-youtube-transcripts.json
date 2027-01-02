@@ -1,0 +1,66 @@
+{
+  "name": "alphaosint-youtube-transcripts",
+  "display_name": "YouTube Transcripts (AlphaOSINT, Apify)",
+  "description": "Unofficial hosted scraper that returns the transcript of one or many YouTube videos or Shorts, with timestamps and language selection. Runs the Apify Actor johnvc/YoutubeTranscripts on your own Apify account, billed per video.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/johnisanerd/alphaosint-mcp-servers"
+  },
+  "homepage": "https://apify.com/johnvc/youtubetranscripts",
+  "author": {
+    "name": "AlphaOSINT",
+    "url": "https://alphaosint.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Web Services",
+    "Media Creation"
+  ],
+  "tags": [
+    "youtube",
+    "transcripts",
+    "captions",
+    "subtitles",
+    "scraping",
+    "apify",
+    "remote-mcp",
+    "streamable-http"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=johnvc/YoutubeTranscripts",
+      "transport": "streamablehttp",
+      "headers": {
+        "Authorization": "Bearer ${APIFY_TOKEN}"
+      },
+      "recommended": true,
+      "description": "Hosted Streamable HTTP endpoint on Apify, pinned to this one tool. Needs an Apify API token."
+    }
+  },
+  "arguments": {
+    "APIFY_TOKEN": {
+      "description": "Your Apify API token, from Apify Console > Settings > API & Integrations. Runs are billed to that account.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "johnvc--YoutubeTranscripts",
+      "description": "Get the transcript of one or many YouTube videos or Shorts, with timestamps, language selection and optional video metadata."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Summarize a video",
+      "description": "Fetch a video's transcript and summarize it",
+      "prompt": "Get the transcript of https://www.youtube.com/watch?v=dQw4w9WgXcQ and summarize it in three bullet points."
+    },
+    {
+      "title": "Find a quote",
+      "description": "Find the moment something is said in a video",
+      "prompt": "Get the timestamped transcript of this YouTube video and tell me when the speaker first mentions pricing."
+    }
+  ],
+  "is_official": false
+}
