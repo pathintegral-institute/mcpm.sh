@@ -1,7 +1,7 @@
 {
   "name": "openfigma-mcp",
   "display_name": "OpenFigma MCP",
-  "description": "Claude Code, Cursor or any AI agent reads and edits your Figma files, with no monthly limit.",
+  "description": "Claude Code, Cursor or any AI agent reads and edits your Figma files, with no monthly limit. Needs its plugin in the Figma desktop app: run npx -y @mishafyi/openfigma-mcp plugin once with Figma closed, then start Plugins > Development > OpenFigma MCP in the file.",
   "repository": {
     "type": "git",
     "url": "https://github.com/mishafyi/OpenFigma-MCP"
