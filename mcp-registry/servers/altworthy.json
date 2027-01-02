@@ -7,6 +7,9 @@
     "url": "https://github.com/robertkeus/altworthy-mcp"
   },
   "homepage": "https://altworthy.com/agents",
+  "links": {
+    "homepage": "https://altworthy.com/agents"
+  },
   "author": {
     "name": "Scheduled B.V.",
     "url": "https://altworthy.com",
