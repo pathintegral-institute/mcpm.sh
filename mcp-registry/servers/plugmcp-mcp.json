@@ -1,0 +1,46 @@
+{
+  "name": "plugmcp-mcp",
+  "display_name": "PlugMCP directory",
+  "description": "Search MCP servers and agent skills, compare them, and get install configs for your client.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/plugmcp-ai/plugmcp-mcp"
+  },
+  "homepage": "https://plugmcp.ai",
+  "author": {
+    "name": "PlugMCP",
+    "url": "https://plugmcp.ai"
+  },
+  "license": "MIT",
+  "categories": [
+    "MCP Tools",
+    "Web Services"
+  ],
+  "tags": [
+    "directory",
+    "mcp servers",
+    "agent skills",
+    "search",
+    "remote"
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://plugmcp.ai/mcp-server",
+      "transport": "streamablehttp",
+      "recommended": true,
+      "description": "Remote Streamable HTTP endpoint. The server answers without an API key. A key is optional."
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "plugmcp-mcp"
+      ],
+      "package": "plugmcp-mcp",
+      "recommended": false,
+      "description": "Local stdio package that forwards tools/list and tools/call to https://plugmcp.ai/mcp-server."
+    }
+  }
+}
