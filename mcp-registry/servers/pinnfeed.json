@@ -1,7 +1,7 @@
 {
   "name": "pinnfeed",
   "display_name": "PinnFeed",
-  "description": "Independent hosted MCP server for reading live and prematch Pinnacle sports odds, price drops, and opening and closing odds.",
+  "description": "Independent hosted MCP server for reading live and prematch Pinnacle sports odds, price drops, and opening and closing odds. PinnFeed is not affiliated with Pinnacle.",
   "repository": {
     "type": "git",
     "url": "https://github.com/pinnfeed/pinnfeed-mcp"
@@ -85,5 +85,12 @@
       "prompt": "Use PinnFeed to list the biggest Pinnacle soccer price drops in the last 15 minutes."
     }
   ],
-  "is_official": true
+  "is_official": false,
+  "arguments": {
+    "PINNFEED_API_KEY": {
+      "description": "PinnFeed API key, sent as Authorization: Bearer <key>.",
+      "required": true,
+      "example": "YOUR_PINNFEED_KEY"
+    }
+  }
 }
