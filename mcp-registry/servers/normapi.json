@@ -1,0 +1,88 @@
+{
+  "name": "normapi",
+  "display_name": "NormAPI",
+  "description": "Validate, read and generate German and French e-invoices (XRechnung, ZUGFeRD, Factur-X) and Peppol BIS Billing 3.0 invoices against the official rules. Business-rule findings come with a plain-language explanation in English, German or French. Validating and reading need no account; generating needs a NormAPI API key.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/normapi-com/mcp"
+  },
+  "homepage": "https://normapi.com/en/docs/mcp",
+  "author": {
+    "name": "NormAPI",
+    "url": "https://normapi.com"
+  },
+  "license": "MIT",
+  "categories": [
+    "Finance",
+    "Professional Apps"
+  ],
+  "tags": [
+    "e-invoicing",
+    "invoice",
+    "xrechnung",
+    "zugferd",
+    "factur-x",
+    "en16931",
+    "peppol",
+    "validation"
+  ],
+  "arguments": {
+    "NORMAPI_API_KEY": {
+      "description": "NormAPI API key for the npm installation, which can also generate invoices. Free at https://normapi.com/en/account/keys.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "validate_invoice",
+      "description": "Check an XML invoice or a ZUGFeRD/Factur-X PDF against the official rules, with an explanation for each business-rule finding."
+    },
+    {
+      "name": "parse_invoice",
+      "description": "Read a received invoice into structured data and name every value that was not carried over."
+    },
+    {
+      "name": "generate_invoice",
+      "description": "Build an XRechnung, ZUGFeRD/Factur-X or Peppol BIS invoice from data, validated before it is returned. Needs an API key."
+    },
+    {
+      "name": "explain_rule",
+      "description": "Explain a rule code such as BR-DE-15 or BR-FR-10 in plain language."
+    }
+  ],
+  "installations": {
+    "http": {
+      "type": "http",
+      "url": "https://normapi.com/mcp",
+      "transport": "streamablehttp",
+      "description": "Hosted server. Validating, reading and explaining rules work without an account or a key.",
+      "recommended": true
+    },
+    "npm": {
+      "type": "npm",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@normapi/mcp"
+      ],
+      "package": "@normapi/mcp",
+      "env": {
+        "NORMAPI_API_KEY": "${NORMAPI_API_KEY}"
+      },
+      "description": "Run the npm package over stdio with your API key, to generate invoices as well."
+    }
+  },
+  "examples": [
+    {
+      "title": "Check an invoice",
+      "description": "Validate an invoice and get the fixes in plain language",
+      "prompt": "Validate this XRechnung and tell me how to fix each error."
+    },
+    {
+      "title": "Explain a rule",
+      "description": "Look up a rule code from a validation report",
+      "prompt": "What does BR-DE-15 mean and how do I fix it?"
+    }
+  ],
+  "is_official": true
+}
