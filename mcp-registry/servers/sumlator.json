@@ -1,7 +1,7 @@
 {
   "name": "sumlator",
   "display_name": "Sumlator",
-  "description": "Free zero-auth web intelligence MCP server with 20 read-only tools covering 19.3M+ ranked domains, 7,119+ detected technologies, DNS/TLS/SPF/DMARC security posture, 6,800+ aggregate web CVEs, and a 126.1M-domain Common Crawl backlink graph. No API key or signup required.",
+  "description": "Free zero-auth web intelligence MCP server with 20 read-only tools covering 19.3M+ ranked domains, 50,000++ detected technologies, DNS/TLS/SPF/DMARC security posture, 6,800+ aggregate web CVEs, and a 126.1M-domain Common Crawl backlink graph. No API key or signup required.",
   "repository": {
     "type": "git",
     "url": "https://github.com/sumlator/sumlator-mcp"
